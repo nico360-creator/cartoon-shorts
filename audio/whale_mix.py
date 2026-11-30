@@ -197,8 +197,8 @@ slow = boom(R)
 slow = np.stack([signal.resample(ch, int(len(ch) * 1.6))[: ns(4.0)] for ch in slow])
 ev("slow-mo boom", fr(1279), lp(slow, 1200) * 0.8, 0.9)
 # ketchup
-ev("shoe stomp", 46.45, thud(R, 80, 0.3, 1.0), 1.0)
-ev("packet squish", STOMP, squelch(R, 0.3), 0.6)
+ev("shoe stomp", 46.6, thud(R, 80, 0.3, 1.0), 1.0)
+ev("packet squish", 46.62, squelch(R, 0.3), 0.6)
 ev("ketchup squirt", SQUIRT, squelch(R, 0.55), 1.0, 0.3)
 ev("ketchup splat on shoe", SQUIRT + 0.25, splat(R, 0.7), 0.8, 0.5)
 # burial shovels at sunset

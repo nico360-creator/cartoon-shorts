@@ -241,6 +241,7 @@ const crowd = (id: number, t: number, tau: number, cam: CamInfo, out: Stage) => 
   for (let i = 0; i < N_CROWD; i++) {
     const [nx, nz] = nearSpot(i), [dx, dz] = duneSpot(i);
     const k = retreat(tau - hh(i, 5) * 0.35);
+    if (id === 6 && t >= 787 / 30 && t < 839 / 30 && Math.abs(dx - TVCAM[0]) < 4) continue; // keep the TV camera insert clear
     let x = lerp(nx, dx, k), z = lerp(nz, dz, k);
     const o = CROWD[i % 8], kid = i % 7 === 4;
     let mode: FrontOpts["mode"] = k > 0.02 && k < 0.98 ? "stroll" : "stand", phase = (tau * 1.8 + hh(i, 6)) % 1;
@@ -249,11 +250,12 @@ const crowd = (id: number, t: number, tau: number, cam: CamInfo, out: Stage) => 
     if (id === 2) { prop = "nose"; expr = i % 2 ? "pained" : "nervous"; }
     if (id === 5 && tau > 23.25) expr = i % 2 ? "nervous" : "shock";
     if (id === 6 && mode === "stroll") expr = i % 2 ? "nervous" : "smile";
-    if (tau >= BLAST + 0.05 && tau < 32.8) {
+    if (tau >= BLAST + 0.05 && tau < 32.82) {
       expr = "shock";
       if (tau > 31.2) { mode = "march"; phase = (t * 3 + hh(i, 7)) % 1; x += (hh(i, 8) - 0.5) * 4 * smooth((tau - 31.2) / 1.2); z += (hh(i, 9) - 0.3) * 2 * smooth((tau - 31.2) / 1.2); }
     }
-    if (tau >= 32.8) { mode = "sit"; expr = (["relief", "dazed", "relief_open", "relief"] as Expr[])[i % 4]; x += (hh(i, 8) - 0.5) * 4; z += (hh(i, 9) - 0.3) * 2; }
+    if (tau >= 32.82) { mode = "sit"; expr = (["relief", "dazed", "relief_open", "relief"] as Expr[])[i % 4]; x += (hh(i, 8) - 0.5) * 4; z += (hh(i, 9) - 0.3) * 2; }
+    if (Math.hypot(x - cam.pos.x, z - cam.pos.z) < 2.2) continue; // never walk through the lens
     const sc = kid ? 0.72 : 1, y = sandH(x, z);
     const fo: FrontOpts = { mode, phase: q2(phase), expr, prop, look: 0, blink: expr === "shock" ? 0 : lidAt(t, i + 40) };
     out.places.push(person(cam, { i: i + 40, o, okey: `c${i % 8}` }, x, y, z, { side: false, mirror: false }, fo, {}, sc));
@@ -267,7 +269,7 @@ const crowd = (id: number, t: number, tau: number, cam: CamInfo, out: Stage) => 
   if (id === 5 && t < 23.3) { vprop = "stick"; vexpr = t < 21.3 ? "stern" : "smile"; }
   if (id === 5 && t >= 23.3) vexpr = "shock";
   if (tau >= BLAST + 0.05) vexpr = "shock";
-  if (tau >= 32.8) { vmode = "sit"; vexpr = "relief"; vx += 0.6; }
+  if (tau >= 32.82) { vmode = "sit"; vexpr = "relief"; vx += 0.6; }
   out.places.push(person(cam, { i: 7, o: VET, okey: "vet" }, vx, sandH(vx, vz), vz, { side: false, mirror: false },
     { mode: vmode, phase: q2((tau * 1.8) % 1), expr: vexpr, prop: vprop, blink: lidAt(t, 7) }, {}));
   blob(out, vx, sandH(vx, vz), vz);
@@ -278,8 +280,9 @@ const workers = (id: number, t: number, tau: number, cam: CamInfo, out: Stage) =
   for (let i = 0; i < 4; i++) {
     let [x, z] = near[i], mode: FrontOpts["mode"] = "stand", expr: Expr = (["neutral", "smile", "stern", "smile_closed"] as Expr[])[i], prop: Prop = null;
     if (id === 3) { // hopping out of the truck
-      if (tau < 14.05) continue;
-      x = -15.2 + i * 1.1; z = ROAD_Z + 1.9 + (i % 2) * 0.7; expr = "smile";
+      if (tau < 14.05 + i * 0.25) continue;
+      const kk = smooth((tau - 14.05 - i * 0.25) / 0.7);
+      x = -15.9 + (0.7 + i * 1.2) * kk; z = ROAD_Z - 1.2 + (3.0 + (i % 2) * 0.8) * kk; expr = "smile"; if (kk < 0.98) mode = "stroll";
     } else if (id === 15) {
       [x, z] = [[-4.2, 3.6], [-1.2, 3.9], [1.9, 3.8], [4.6, 3.3]][i] as [number, number];
       prop = ["shovel", q2(0.5 + 0.5 * Math.sin(t * 4.2 + i * 1.9))]; expr = i % 2 ? "stern" : "neutral";
@@ -288,7 +291,7 @@ const workers = (id: number, t: number, tau: number, cam: CamInfo, out: Stage) =
       x = lerp(x, dx + 0.9, k); z = lerp(z, dz - 1.2, k);
       if (k > 0.02 && k < 0.98) mode = "stroll";
       if (tau >= BLAST + 0.05) expr = "shock";
-      if (tau >= 32.8) { mode = "sit"; expr = "dazed"; }
+      if (tau >= 32.82) { mode = "sit"; expr = "dazed"; }
     }
     const y = sandH(x, z);
     out.places.push(person(cam, { i: 20 + i, o: WORKER(i), okey: `w${i}` }, x, y, z, { side: false, mirror: false },
@@ -353,15 +356,15 @@ const gulls = (id: number, t: number, tau: number, cam: CamInfo, out: Stage) => 
 const blast = (id: number, t: number, tau: number, out: Stage) => {
   const u = (tau - BLAST) / 2.4;
   if (u >= 0 && u < 1) {
-    const k = q2(u), S = 22;
+    const k = id === 11 ? Math.round(u * 150) / 150 : q2(u), S = 22;
     out.fx.push({ key: `boom${k}`, cw: 1000, ch: 1000, draw: (p) => fxBoom(p, k), x: 0.4, y: S / 2 - 0.6, z: 2.6, w: S, h: S });
-    if (u < 0.08) out.fx.push({ key: `burst${k}`, cw: 500, ch: 500, draw: (p) => fxBurst(p, Math.min(1, u * 12)), x: 0.4, y: 1.5, z: 3.2, w: 9, h: 9 });
-    for (let j = 0; j < 2; j++) {
+    if (u < 0.1) { const bs = 9 * (u < 0.06 ? 1 : 1 - (u - 0.06) / 0.04); out.fx.push({ key: `burst${k}`, cw: 500, ch: 500, draw: (p) => fxBurst(p, Math.min(1, u * 12)), x: 0.4, y: 1.5, z: 3.2, w: bs, h: bs }); }
+    for (let j = 0; j < 0; j++) {
       const pu = q2(Math.min(0.99, u * 1.3));
       out.fx.push({ key: `puff${pu}`, cw: 300, ch: 300, draw: (p) => fxPuff(p, pu), x: -4 + j * 2.8, y: 1.2, z: 3.4 + (j % 2), w: 6, h: 6 });
     }
   }
-  if (id === 11 || id >= 14) return;
+  if (id >= 14) return;
   CHUNKS.forEach((c, i) => {
     if (c.big) return;
     const st = chunkAt(c, tau);
@@ -403,7 +406,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
   }
   if (s.place === "diner") {
     const dx = DINER[0], dz = DINER[2];
-    const press = smooth((t - 46.25) / 0.3), ySole = 0.035 + 0.36 * (1 - press) - 0.008 * clamp01((t - SQUIRT) / 0.06);
+    const press = smooth((t - 46.5) / 0.12), ySole = 0.035 + 0.36 * (1 - press) - 0.008 * clamp01((t - SQUIRT) / 0.06);
     const h = 0.2, w = 0.3;
     out.fx.push({ key: "shoeA", cw: 600, ch: 400, draw: (p) => fxShoe(p, 0), x: dx - 0.06, y: ySole + h * 0.455, z: dz, w, h });
     const sp = q2(clamp01((t - SQUIRT - 0.2) / 0.25));

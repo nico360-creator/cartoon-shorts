@@ -160,7 +160,7 @@ export const VET_DUNE: V3 = [-1.8, 0, 53.5];
 // 1 hook: low 3/4 of the whale + crate wall -> the engineer with a crate -> the crate of sticks ("dynamite")
 const S1a = (f: number) => dolly([16, 2.2, 22], [0.5, 2.0, 1], pushK(f, 0, 0.0025), { fov: 42 });
 const S1b = (f: number) => dolly([7.2, 1.7, 11.2], [3.2, 1.45, 4.8], pushK(f, 58, 0.002), { fov: 38, roll: -0.04 });
-const S1c = (f: number) => dolly([3.6, 1.35, 6.3], [2.6, 0.95, 4.6], pushK(f, 118, 0.003, 0.007, 30), { fov: 36, roll: 0.04 });
+const S1c = (f: number) => dolly([0.5, 1.35, 4.5], [0.3, 0.92, 2.6], pushK(f, 118, 0.003, 0.007, 30), { fov: 36, roll: 0.04 });
 // 2 aerial of the coast: whale small on the beach, dunes, lighthouse headland; then noses held near the whale
 const S2a = (f: number) => zoom([95, 62, 120], [-10, 0, 0], 44, pushK(f, 160, 0.0018));
 const S2b = (f: number) => zoom([60, 30, 60], [0, 1, 4], 40, pushK(f, 214, 0.002));
@@ -201,8 +201,8 @@ const S13a = (f: number) => dolly([2.8, 0.35, 6.2], [0, 0.6, 2.2], pushK(f, 1547
 const CR: V3[] = [[3, 0.6, 7], [3.5, 3.5, 9], [1, 3.2, 14]];
 const S13b = (f: number): Shot => {
   const s = glide((f - 1600) / 50), r = 1 - s, [A, B, C] = CR;
-  return { pos: [0, 1, 2].map((i) => r * r * A[i] + 2 * s * r * B[i] + s * s * C[i]) as V3,
-    look: [0, 1, 2].map((i) => [0, 0.8, 2.2][i] + ([0, 7, 55][i] - [0, 0.8, 2.2][i]) * s) as V3, fov: 40 + 4 * s, roll: 0 };
+  const pos = [0, 1, 2].map((i) => r * r * A[i] + 2 * s * r * B[i] + s * s * C[i]) as V3, look = [0, 1, 2].map((i) => [0, 0.8, 2.2][i] + ([0, 7, 55][i] - [0, 0.8, 2.2][i]) * s) as V3;
+  return zoom(pos, look, 40 + 4 * s, pushK(f, 1640, 0.003));
 };
 // 14 aftermath: the whale, barely moved, smoke drifting
 const S14a = (f: number) => dolly([15, 3.4, 20], [0, 1.5, 0], pushK(f, 1669, 0.0025, 0.005, 30), { fov: 42 });
@@ -215,7 +215,7 @@ const S17a = (f: number) => dolly([LOT[0] + 4, LOT[1] + 1.7, LOT[2] - 9.5], [LOT
 const S17b = (f: number) => dolly([LOT[0] + 3, LOT[1] + 3.5, LOT[2] - 12], [LOT[0], LOT[1] + 9.2, LOT[2] + 14], pushK(f, 1960, 0.0025, 0.006, 32), { fov: 44, roll: 0.03 });
 
 const CAMS: Record<number, Key[]> = {
-  1: [{ f: 0, s: S1a }, { f: 58, cut: true, s: S1b }, { f: 118, dur: 26, s: S1c }],
+  1: [{ f: 0, s: S1a }, { f: 58, cut: true, s: S1b }, { f: 126, cut: true, s: S1c }],
   2: [{ f: 160, s: S2a }, { f: 214, dur: 30, s: S2b }, { f: 266, cut: true, s: S2c }],
   3: [{ f: 300, s: S3a }, { f: 378, cut: true, s: S3b }],
   4: [{ f: 442, s: S4a }, { f: 520, cut: true, s: S4b }],
@@ -263,7 +263,7 @@ export type Dof = { f: number; dur?: number; cInf: number; focus?: (f: number) =
 export const DOF: Dof[] = [
   { f: 0, cInf: 0 },
   { f: 58, cInf: 12, focus: () => [3.4, 1.6, 5.2] },         // engineer MS
-  { f: 118, dur: 26, cInf: 15, focus: () => [2.6, 0.95, 4.6] }, // the crate of sticks
+  { f: 126, cInf: 15, focus: () => [0.3, 0.95, 2.6] }, // the crate of sticks
   { f: 160, cInf: 0 },                                         // aerial
   { f: 266, cInf: 13, focus: () => [-4.4, 1.6, 12.6] },        // noses
   { f: 300, cInf: 0 },                                         // road + truck
@@ -274,7 +274,7 @@ export const DOF: Dof[] = [
   { f: 787, cInf: 12 },                                        // TV camera
   { f: 839, cInf: 12 },                                        // plunger
   { f: 880, cInf: 0 },                                         // blast, sky, crowd, car
-  { f: 1126, cInf: 11, focus: () => [CAR[0] - 1.6, CAR[1] + 1.5, CAR[2] - 0.6] }, // veteran at the car
+  { f: 1126, cInf: 11, focus: () => [CAR[0] - 1.7, CAR[1] + 1.55, CAR[2] - 2.9] }, // veteran at the car
   { f: 1179, cInf: 0 },
   { f: 1394, cInf: 14 },                                       // shoe + packet macro
   { f: 1547, cInf: 13, focus: () => [0, 0.6, 2.2] },           // crates at sand level

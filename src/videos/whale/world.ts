@@ -259,7 +259,7 @@ export class World {
     const wood = lam("woodPost", () => ({ color: "#8a5a3c" }));
     b.add(boxGeo(V(-40.07, 0, ROAD_Z + 3.9), V(-39.93, 2.6, ROAD_Z + 4.04)), wood);
     const shield = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 0.95), new THREE.MeshBasicMaterial({ map: shieldTex(), alphaTest: 0.5, color: 0xe8e8e8, side: THREE.DoubleSide }));
-    shield.position.set(-40, 2.55, ROAD_Z + 3.86); shield.layers.set(NOINK); R.add(shield);
+    shield.scale.setScalar(1.4); shield.rotation.y = -1.2; shield.position.set(-40, 2.6, ROAD_Z + 3.86); shield.layers.set(NOINK); R.add(shield);
     // parking lot: white lines, other cars
     const white = lam("lineWhite", () => ({ color: "#f1efe6" }));
     for (let x = -4; x < 40; x += 3.4) b.add(quad(V(x, 3.08, 109), V(x + 0.12, 3.08, 109), V(x + 0.12, 3.08, 99), V(x, 3.08, 99)), white);
@@ -411,7 +411,7 @@ export class World {
     // dynamite sticks bundled on the top crates
     const stickM = twoTone(new THREE.MeshLambertMaterial({ color: "#d8453a" }));
     this.sticks = new THREE.Group();
-    for (let i = 0; i < 9; i++) { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.42, 10).rotateZ(Math.PI / 2), stickM); c.position.set(CRATES[0] - 0.9 + (i % 3) * 0.1 + Math.floor(i / 3) * 0.75, 1.15 + (i % 2) * 0.06, CRATES[2] + 0.1 - (i % 3) * 0.09); c.rotation.y = (hh(i, 2) - 0.5) * 0.5; c.castShadow = true; this.sticks.add(c); }
+    for (let i = 0; i < 9; i++) { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.42, 10).rotateZ(Math.PI / 2), stickM); c.position.set(CRATES[0] - 0.9 + (i % 3) * 0.1 + Math.floor(i / 3) * 0.75, 0.94 + (i % 2) * 0.07, CRATES[2] + 0.1 - (i % 3) * 0.09); c.rotation.y = (hh(i, 2) - 0.5) * 0.5; c.castShadow = true; this.sticks.add(c); }
     R.add(this.sticks);
     // smoke after the blast
     const st = smokeTex();
@@ -514,13 +514,14 @@ export class World {
         if (id === 16 && !st) { this.slab.visible = true; this.slab.position.set(CAR[0], CAR[1] + 0.95, CAR[2]); this.slab.rotation.set(0, 0.06, 0); }
         continue;
       }
-      const sc2 = st && id !== 11 ? ch.s : id === 11 && st && st.flying ? ch.s : 0;
+      const grow = st ? smooth((tau - BLAST) / 0.25) : 0;
+      const sc2 = (st ? ch.s : 0) * (st && st.flying ? grow : 1);
       e3.set(st ? st.rot : 0, st ? st.rot * 0.6 : 0, 0); q.setFromEuler(e3);
       this.chunks.setMatrixAt(ci++, this.m4.compose(this.v.set(...(st ? st.p : [0, -50, 0] as V3)), q, V(sc2, sc2 * (st && !st.flying ? 0.45 : 1), sc2)));
     }
     this.chunks.instanceMatrix.needsUpdate = true;
     // car crush
-    const crush = id === 16 ? 1 : id === 17 ? 0 : smooth((tau - SLAB_HIT) / 0.12);
+    const crush = id === 16 ? 1 : id === 17 ? 0 : smooth((tau - SLAB_HIT + 0.05) / 0.06);
     this.car.cabin.scale.set(1, 1 - 0.68 * crush, 1 + 0.08 * crush);
     this.car.grp.rotation.z = 0.02 * crush;
     // truck along the beach road
