@@ -1,0 +1,46 @@
+# Cartoon shorts studio
+
+Project for the **cartoon-3d-short** skill (`~/.claude/skills/cartoon-3d-short`).
+In Claude, say: *"Use the cartoon short skill and make a short about …"*
+
+## Layout
+| Folder | What |
+|---|---|
+| `src/videos/bridge/` | The skill's example short ("The Bridge That Fell for a Song"), the starting template for new shorts |
+| `src/Root.tsx` | Register each new short here |
+| `scripts/` | Stills, QA, merge helpers + `make_voice.py` (free voice) |
+| `audio/` | Synthesized SFX / music / mix scripts (copy per short) |
+| `voices/` | Piper voice model (`en_US-ryan-medium`) |
+| `public/bridge/kenney/` | Optional Kenney CC0 props (see below) |
+| `tmp/` | Remotion render temp; safe to empty when nothing is rendering |
+| `out/` | Renders and stills |
+
+## Versions (pinned on purpose)
+React 18 + `@react-three/fiber` 8 + `@react-three/postprocessing` 2 + three 0.170.
+The newest set (React 19 / fiber 9 / postprocessing 3) renders **blank frames** in Remotion. Don't upgrade.
+
+## Commands
+Free voice (text -> voice.wav + words.json):
+```powershell
+python scripts\make_voice.py out\<name>\script.txt out\<name>\voice
+```
+Preview stills (frame list, half size):
+```powershell
+$env:REMOTION_TMP="$PWD\tmp"; node scripts/bridge-stills.mjs out/<name>/x_ 100,400 0.5
+```
+Live preview in the browser:
+```powershell
+npm run studio
+```
+Final render (1080p first on this PC; the skill's default is 2K with `--scale 1.3333`):
+```powershell
+$env:TEMP=$env:TMP="$PWD\tmp"; npx remotion render src/index.ts <Comp> out/<name>/video.mp4 --codec h264 --crf 16 --gl=angle
+```
+
+## Kenney props (optional)
+kenney.nl blocks scripted downloads. Download by hand (free, CC0, "Continue without donating"):
+- Nature Kit: https://kenney.nl/assets/nature-kit
+- Fantasy Town Kit: https://kenney.nl/assets/fantasy-town-kit
+
+Then ask Claude to copy the needed `.glb` files into `public/bridge/kenney/`.
+Without them the world still renders, with fewer trees, bushes, stalls and lanterns.

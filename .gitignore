@@ -1,0 +1,10 @@
+node_modules/
+tmp/
+out/
+voices/
+slices/
+*.log
+__pycache__/
+.claude/settings.local.json
+# style-study reference frames from the skill must never be published
+references/

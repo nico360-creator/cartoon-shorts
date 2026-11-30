@@ -1,0 +1,100 @@
+# Cloud render: Actions tab -> "Render video" -> Run workflow.
+# Splits the video into slices rendered in parallel on GitHub's servers, joins them, adds the sound
+# (audio-final/<Composition>.wav if it exists) and uploads the MP4 as a downloadable artifact.
+name: Render video
+
+on:
+  workflow_dispatch:
+    inputs:
+      composition:
+        description: "Video to render (composition id in src/Root.tsx)"
+        required: true
+        default: "BridgeShort"
+      slices:
+        description: "Number of servers in parallel (1-20)"
+        required: true
+        default: "20"
+      scale:
+        description: "Size: 1 = 1080x1920, 1.3333 = 2K 1440x2560, 0.5 = quick test"
+        required: true
+        default: "1"
+      frames:
+        description: "Optional frame range to test only a part, e.g. 0-89 (leave empty for the whole video)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      list: ${{ steps.p.outputs.list }}
+    steps:
+      - id: p
+        run: |
+          n=${{ inputs.slices }}
+          if [ "$n" -lt 1 ] || [ "$n" -gt 20 ]; then echo "slices must be 1-20"; exit 1; fi
+          echo "list=[$(seq -s, 0 $((n-1)))]" >> "$GITHUB_OUTPUT"
+
+  slice:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: true
+      matrix:
+        i: ${{ fromJSON(needs.plan.outputs.list) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Render slice ${{ matrix.i }}
+        env:
+          GL: swangle
+          CONCURRENCY: 3
+          REMOTION_TMP: ${{ runner.temp }}/remotion
+        run: node scripts/render-chunk.mjs "${{ inputs.composition }}" ${{ matrix.i }} ${{ inputs.slices }} "slices/s_$(printf %02d ${{ matrix.i }}).mp4" "${{ inputs.scale }}" "${{ inputs.frames }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: slice-${{ matrix.i }}
+          path: slices/
+          if-no-files-found: ignore
+          retention-days: 1
+
+  join:
+    needs: slice
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: slice-*
+          path: slices
+          merge-multiple: true
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Join slices and add sound
+        run: |
+          set -e
+          ls slices/*.mp4 | sort | sed "s|^|file '$PWD/|; s|$|'|" > list.txt
+          cat list.txt
+          ffmpeg -v error -f concat -safe 0 -i list.txt -c copy video.mp4
+          name="${{ inputs.composition }}"
+          wav="audio-final/$name.wav"
+          if [ -f "$wav" ]; then
+            ffmpeg -v error -i video.mp4 -i "$wav" -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 320k -shortest "$name.mp4"
+            echo "sound added from $wav"
+          else
+            mv video.mp4 "$name.mp4"
+            echo "no $wav: video has no sound"
+          fi
+          ffprobe -v error -show_entries format=duration:stream=codec_name,width,height -of compact "$name.mp4"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.composition }}-video
+          path: ${{ inputs.composition }}.mp4
+          retention-days: 30
