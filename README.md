@@ -37,6 +37,15 @@ Final render (1080p first on this PC; the skill's default is 2K with `--scale 1.
 $env:TEMP=$env:TMP="$PWD\tmp"; npx remotion render src/index.ts <Comp> out/<name>/video.mp4 --codec h264 --crf 16 --gl=angle
 ```
 
+## Cloud render (GitHub Actions)
+Repo: https://github.com/nico360-creator/cartoon-shorts (public).
+1. Put the finished sound mix in `audio-final/<Composition>.wav`, then commit and push.
+2. GitHub > Actions > "Render video" > Run workflow (composition, slices 1-20, scale, optional frame range).
+3. When it's green, open the run and download `<Composition>-video` (a zip with the MP4).
+
+Servers have no GPU, so they render in software (`gl swangle`, about 15 s per frame at half size measured on this PC).
+Test first with `frames` = `0-89` and `scale` = `0.5`.
+
 ## Kenney props (optional)
 kenney.nl blocks scripted downloads. Download by hand (free, CC0, "Continue without donating"):
 - Nature Kit: https://kenney.nl/assets/nature-kit
