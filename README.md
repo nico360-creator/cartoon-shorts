@@ -10,7 +10,7 @@ In Claude, say: *"Use the cartoon short skill and make a short about …"*
 | `src/Root.tsx` | Register each new short here |
 | `scripts/` | Stills, QA, merge helpers + `make_voice.py` (free voice) |
 | `audio/` | Synthesized SFX / music / mix scripts (copy per short) |
-| `voices/` | Piper voice model (`en_US-ryan-medium`) |
+| `voices/` | Kokoro voice model (not in git; default narrator `am_fenrir`) + old Piper `en_US-ryan-medium` |
 | `public/bridge/kenney/` | Optional Kenney CC0 props (see below) |
 | `tmp/` | Remotion render temp; safe to empty when nothing is rendering |
 | `out/` | Renders and stills |
@@ -20,9 +20,22 @@ React 18 + `@react-three/fiber` 8 + `@react-three/postprocessing` 2 + three 0.17
 The newest set (React 19 / fiber 9 / postprocessing 3) renders **blank frames** in Remotion. Don't upgrade.
 
 ## Commands
-Free voice (text -> voice.wav + words.json):
+Free voice (text -> voice.wav + words.json). Kokoro, Apache 2.0, OK for monetized videos. Default voice `am_fenrir`:
 ```powershell
 python scripts\make_voice.py out\<name>\script.txt out\<name>\voice
+```
+Optional: `... <voice> <speed>`, e.g. `am_michael 0.95`, or a blend `am_fenrir:0.7,am_michael:0.3`.
+Compare voices: `python scripts\voice_samples.py` (writes `out\voice-samples\`).
+
+One-time setup on a new PC:
+```powershell
+pip install kokoro-onnx soundfile faster-whisper scipy
+```
+```powershell
+curl.exe -L -o voices\kokoro-v1.0.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
+```
+```powershell
+curl.exe -L -o voices\voices-v1.0.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
 ```
 Preview stills (frame list, half size):
 ```powershell
