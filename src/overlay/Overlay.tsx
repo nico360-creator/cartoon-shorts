@@ -40,7 +40,7 @@ const outline = (px: number, col = "#14101c") => {
   return s.join(", ");
 };
 
-export const Overlay: React.FC<{ words: Word[]; lead?: number }> = ({ words, lead = 0.05 }) => {
+export const Overlay: React.FC<{ words: Word[]; lead?: number; channel?: boolean }> = ({ words, lead = 0.05, channel = true }) => {
   useFont();
   const f = useCurrentFrame();
   const { fps, height } = useVideoConfig();
@@ -51,13 +51,13 @@ export const Overlay: React.FC<{ words: Word[]; lead?: number }> = ({ words, lea
   const scale = 0.86 + 0.14 * (1 - (1 - pop) ** 3);
   return (
     <AbsoluteFill style={{ pointerEvents: "none", fontFamily: FONT }}>
-      {/* channel name, top centre */}
-      <div style={{ position: "absolute", top: 92 * k, left: 0, right: 0, textAlign: "center" }}>
+      {/* channel name, top centre (off from the Pisa short on: user asked 2026-12-01) */}
+      {channel && <div style={{ position: "absolute", top: 92 * k, left: 0, right: 0, textAlign: "center" }}>
         <span style={{
           display: "inline-block", padding: `${10 * k}px ${30 * k}px ${4 * k}px`, borderRadius: 999 * k, background: "rgba(20,16,28,0.5)",
           color: "#ffffff", fontSize: 50 * k, letterSpacing: 1.5 * k, textShadow: outline(3 * k),
         }}>{CHANNEL}</span>
-      </div>
+      </div>}
       {/* captions, bottom */}
       {c && (
         <div style={{ position: "absolute", left: 60 * k, right: 60 * k, bottom: 330 * k, textAlign: "center", lineHeight: 1.08,

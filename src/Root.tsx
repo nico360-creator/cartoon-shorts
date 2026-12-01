@@ -4,6 +4,7 @@ import { BridgeShort, BRIDGE_FRAMES } from "./videos/bridge/Bridge";
 import { WhaleShort, WHALE_FRAMES } from "./videos/whale/Whale";
 import { BarberShort, BARBER_FRAMES } from "./videos/barber/Barber";
 import { HibbingShort, HIBBING_FRAMES } from "./videos/hibbing/Hibbing";
+import { PisaShort, PISA_FRAMES } from "./videos/pisa/Pisa";
 
 // Register each new short here, next to BridgeShort (the skill's example video).
 export const RemotionRoot: React.FC = () => (
@@ -11,6 +12,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="BridgeShort" component={BridgeShort} durationInFrames={BRIDGE_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="WhaleShort" component={WhaleShort} durationInFrames={WHALE_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="HibbingShort" component={HibbingShort} durationInFrames={HIBBING_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="PisaShort" component={PisaShort} durationInFrames={PISA_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="BarberShort" component={BarberShort} durationInFrames={BARBER_FRAMES} fps={30} width={1080} height={1920} />
   </>
 );
