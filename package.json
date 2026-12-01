@@ -9,6 +9,7 @@
   },
   "license": "UNLICENSED",
   "dependencies": {
+    "@fontsource/luckiest-guy": "^5.3.0",
     "@react-three/fiber": "8.18.0",
     "@react-three/postprocessing": "2.19.1",
     "@remotion/bundler": "4.0.547",
