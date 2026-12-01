@@ -229,7 +229,7 @@ const WIFE: Outfit = { jacket: "#e8c9d6", pants: "#4a4f5e", boots: "#3a2a20", ha
 const COP: Outfit = { jacket: "#2d3a5e", pants: "#2a2f45", boots: "#1d1b22", hat: "cap", cap: "#1f2742", buttons: "#e8c45a", skin: SKINS[1] };
 const COP2: Outfit = { ...COP, skin: SKINS[3], moustache: "#2a201a" };
 const CHIEF: Outfit = { ...COP, build: "stout", moustache: "#8a8a8a", skin: SKINS[0] };
-const JUDGE: Outfit = { jacket: "#1d1b22", pants: "#1d1b22", boots: "#1d1b22", hat: "hair", hair: "#e9e9e9", moustache: "#e9e9e9", build: "stout", buttons: "#1d1b22", skin: SKINS[0] };
+const JUDGE: Outfit = { jacket: "#1d1b22", pants: "#1d1b22", boots: "#1d1b22", hat: "hair", hair: "#8e8e94", moustache: "#c9c9cf", build: "stout", buttons: "#1d1b22", skin: SKINS[0] };
 const WORKER = (v: number, hard = false): Outfit => ({ jacket: ["#4a6a9a", "#5d6b4a", "#8a5a3c", "#3f5f6a"][v % 4], pants: ["#3b3f52", "#4a4436", "#2f3440"][v % 3], boots: "#3a2a20",
   hat: hard ? "hardhat" : v % 3 === 0 ? "cap" : "hair", cap: hard ? "#c9a44a" : "#5a4a3a", hair: ["#3a2a1c", "#6b4a2a", "#2a201a", "#8a8a8a"][v % 4], skin: SKINS[v % 4],
   moustache: v % 5 === 2 ? "#3a2a1c" : undefined });
@@ -281,13 +281,13 @@ export const stage = (id: number, f: number, cam: CamInfo): Stage => {
     case 1: {
       if (f < 110) { // creeping across the moonlit yard
         const k = f / 110;
-        put(out, cam, 1, PH, "ph", lerp(6.0, 9.9, k), 0, -7.3, { mode: "stroll", phase: phantomWalk(t), expr: "grin", prop: ["scissors", q2(0.4 + 0.3 * Math.sin(t * 6))] }, t, 0.92);
+        put(out, cam, 1, PH, "ph", lerp(7.3, 10.0, k), 0, -7.3, { mode: "stroll", phase: phantomWalk(t), expr: "grin", prop: ["scissors", q2(0.4 + 0.3 * Math.sin(t * 6))] }, t, 0.92);
         break;
       }
       const bx = BED_X(R0);
       bed(out, cam, t, bx, [{ o: SLEEPER, expr: "sleep", seed: 4 }], "#5a7a9a");
       const k = smooth((f - 112) / 52);
-      const x = lerp(R0 + 1.6, R0 - 2.25, k), z = lerp(-1.0, -1.25, k), passing = f >= 126 && f < 156;
+      const x = lerp(R0 + 1.6, R0 - 1.95, k), z = lerp(-1.0, -1.25, k), passing = f >= 126 && f < 156;
       put(out, cam, 1, PH, "ph", x, 0, z, {
         mode: k < 0.99 ? "stroll" : "stand", phase: phantomWalk(t), expr: passing ? "whistle" : "grin", look: passing ? -1 : 0,
         prop: f >= 160 ? ["scissors", snipK(t, SNIP1)] : null,
@@ -317,6 +317,8 @@ export const stage = (id: number, f: number, cam: CamInfo): Stage => {
       const awake: Expr = f >= 440 ? "shock" : t >= WAKE ? "stare" : "sleep";
       bed(out, cam, t, RC - 1.2, [{ o: g1, expr: awake, seed: 2, blink: awake === "sleep" ? 0 : lidAt(t, 11) }], "#8a9ab8", sit, true);
       bed(out, cam, t, RC + 1.0, [{ o: g2, expr: awake === "stare" ? "nervous" : awake, seed: 6, blink: awake === "sleep" ? 0 : lidAt(t, 12) }], "#8a9ab8", sit);
+      if (snipped) for (const [hx, c] of [[RC - 1.2 + 0.63 + 0.05, GIRL1.long!], [RC + 1.0 - 0.63 - 0.05, GIRL2.long!]] as const)
+        out.fx.push({ key: "lockrest" + c, cw: 160, ch: 240, draw: (p) => fxLock(p, c), x: hx, y: 0.9, z: BED_Z + 0.14, w: 0.11, h: 0.17, rot: 1.3, yaw: 0 });
       if (f >= 392 && f < 445) { // on the sill, waving, then gone through the window
         const out_ = smooth((f - 418) / 20);
         put(out, cam, 1, PH, "ph", RC + 2.3, 0.62 - 0.4 * out_, -2.45 - 0.7 * out_, { mode: "sit", expr: "grin", wave: q2(0.5 + 0.5 * Math.sin(t * 8)) }, t, 0.92, false);
@@ -326,8 +328,8 @@ export const stage = (id: number, f: number, cam: CamInfo): Stage => {
     case 4: {
       if (f < 575) { // the screen is sliced
         const q = smooth((t - SLICE0) / (SLICE1 - SLICE0)), len = 1.15 * q;
-        if (len > 0.01) out.fx.push({ key: "slit", cw: 16, ch: 256, draw: (p) => { p.g.fillStyle = "#07080f"; p.g.fillRect(4, 0, 8, 256); }, x: WIN_P[0] + 0.12, y: 2.1 - len / 2, z: WIN_P[2] + 0.075, w: 0.035, h: len, yaw: 0 });
-        scissorsFx(out, WIN_P[0] + 0.12, 2.1 - len - 0.08, WIN_P[2] + 0.12, 0.5 + 0.5 * Math.sin(t * 14), 0.3, Math.PI, 0);
+        if (len > 0.01) out.fx.push({ key: "slit", cw: 16, ch: 256, draw: (p) => { const g = p.g; g.fillStyle = "#05060c"; g.beginPath(); g.moveTo(8, 0); for (let y = 0; y <= 256; y += 16) g.lineTo(8 + (y % 32 ? 5 : -5), y); for (let y = 256; y >= 0; y -= 16) g.lineTo(8 + (y % 32 ? 1 : 3), y); g.fill(); g.strokeStyle = "#d9dde6"; g.lineWidth = 2; g.stroke(); }, x: WIN_P[0] + 0.12, y: 2.1 - len / 2, z: WIN_P[2] + 0.075, w: 0.06, h: len, yaw: 0 });
+        scissorsFx(out, WIN_P[0] + 0.12, 2.1 - len - 0.02, WIN_P[2] + 0.12, 0.5 + 0.5 * Math.sin(t * 14), 0.3, Math.PI, 0);
         break;
       }
       const bx = BED_X(RT), snipped = t >= SNIP2;
@@ -337,6 +339,7 @@ export const stage = (id: number, f: number, cam: CamInfo): Stage => {
         mode: leave > 0.01 && leave < 0.99 ? "stroll" : "stand", phase: phantomWalk(t), expr: "grin", prop: leave > 0.01 ? null : ["scissors", snipK(t, SNIP2)],
       }, t, 0.92);
       lock(out, t, SNIP2, headX(bx), 0.92, BED_Z, TWIN_G.long!);
+      if (t >= SNIP2 + 0.6) out.fx.push({ key: "lockrest" + TWIN_G.long, cw: 160, ch: 240, draw: (p) => fxLock(p, TWIN_G.long!), x: headX(bx) + 0.1, y: 0.62, z: BED_Z + 0.14, w: 0.11, h: 0.17, rot: 1.2, yaw: 0 });
       break;
     }
     case 5: {
@@ -394,12 +397,12 @@ export const stage = (id: number, f: number, cam: CamInfo): Stage => {
       break;
     }
     case 9: {
-      bed(out, cam, t, BED_X(RH), [{ o: { ...HUSB, bandage: true }, expr: "dazed", seed: 9 }, { o: { ...WIFE, bandage: true }, expr: t >= 39.1 ? "relief" : "pained", seed: 3, blink: lidAt(t, 15) }], "#7a8f6a", true);
+      bed(out, cam, t, BED_X(RH), [{ o: { ...HUSB, bandage: true }, expr: "dazed", seed: 9 }, { o: { ...WIFE, bandage: true }, expr: "pained", seed: 3, blink: lidAt(t, 15) }], "#7a8f6a", true);
       break;
     }
     case 10: case 15: {
       if (id === 15 && f >= 1840) {
-        put(out, cam, 50, CHEMIST, "chem", CELL - 0.25, 0.32, -1.15, { mode: "sit", expr: t >= 61.7 ? "neutral" : "stern" }, t, 1, false);
+        put(out, cam, 50, CHEMIST, "chem", CELL - 0.15, 0.32, -1.15, { mode: "sit", expr: t >= 61.7 ? "neutral" : "stern" }, t, 1, false);
         break;
       }
       const G = id === 10 ? GAVEL1 : GAVEL2;
@@ -419,7 +422,7 @@ export const stage = (id: number, f: number, cam: CamInfo): Stage => {
       break;
     }
     case 12: {
-      put(out, cam, 70, WORKER(0, true), "wk0h", 193.4, 0.035, -29.6, { mode: "stand", expr: "dazed", prop: ["hammer", q2(0.5 + 0.5 * Math.sin(t * 1.4))] }, t);
+      put(out, cam, 70, WORKER(0, true), "wk0h", 193.4, 0.035, -29.6, { mode: "stand", expr: "whistle", blink: 0.5, headTilt: -6 }, t);
       put(out, cam, 71, WORKER(1, true), "wk1h", 192.0, 0.035, -31.9, { mode: "stand", expr: "sleep", headTilt: 9 }, t);
       put(out, cam, 72, WORKER(2, true), "wk2h", 194.3, 0.035, -33.2, { mode: "stand", expr: "sleep", headTilt: -7 }, t);
       break;

@@ -330,7 +330,7 @@ export class World {
     const poleM = lam("lampPole", () => ({ color: "#2f3440" }));
     const bulbs: THREE.Vector3[] = [];
     for (let x = -100; x <= 120; x += 22) for (const z of [-4.4, 4.4]) {
-      if (Math.abs(x - SHOP[0]) < 4 && z > 0) continue;
+      if ((Math.abs(x - SHOP[0]) < 4 || Math.abs(x - 12) < 4) && z > 0) continue;
       b.add(cyl(0.07, 0.1, 4.2, x, 0, z, 8), poleM);
       B(b, poleM, x - 0.05, 4.0, z - (z > 0 ? 0.8 : 0), x + 0.05, 4.08, z + (z < 0 ? 0.8 : 0));
       bulbs.push(V(x, 3.85, z + (z > 0 ? -0.75 : 0.75)));
@@ -390,7 +390,7 @@ export class World {
     });
     view(RC, RC + 2.3);
     room(b, ROOM.twins, "#e3c9a8", "#c9a27a", [bedOf(ROOM.twins)]); view(ROOM.twins);
-    room(b, ROOM.couple, "#b9c6d6", "#8fa0b9", [bedOf(ROOM.couple)], undefined, (bb) => stand(bb, ROOM.couple + 0.6)); view(ROOM.couple);
+    room(b, ROOM.couple, "#e6d3a8", "#c9b080", [bedOf(ROOM.couple)], undefined, (bb) => stand(bb, ROOM.couple + 0.6)); view(ROOM.couple);
     room(b, ROOM.worker, "#c9b39a", "#a88f74", [[ROOM.worker - 1.8, ROOM.worker + 0.2, true]]); view(ROOM.worker);
     // courtroom
     {
@@ -413,8 +413,8 @@ export class World {
       B(b, lam("bunk", () => ({ color: "#6e5a46" })), c - 1.4, 0.2, -1.6, c + 0.8, 0.42, -0.85);
       B(b, lam("blanketG", () => ({ color: "#6b7a5c" })), c - 1.35, 0.42, -1.58, c + 0.75, 0.48, -0.88);
       for (const x of [c - 1.3, c + 0.7]) B(b, iron, x - 0.03, 0, -0.95, x + 0.03, 0.2, -0.89);
-      for (let x = c - 2.1; x <= c + 2.1; x += 0.22) b.add(cyl(0.025, 0.025, 2.9, x, 0, 0.6, 8), iron);
-      for (const y of [0.05, 1.3, 2.85]) B(b, iron, c - 2.2, y, 0.56, c + 2.2, y + 0.06, 0.64);
+      for (let x = c - 2.1; x <= c + 2.1; x += 0.3) b.add(cyl(0.025, 0.025, 2.9, x, 0, 0.6, 8), iron);
+      for (const y of [0.05, 0.72, 2.85]) B(b, iron, c - 2.2, y, 0.56, c + 2.2, y + 0.06, 0.64);
       B(b, iron, c - 0.4, 2.2, -1.62, c + 0.4, 2.8, -1.58);
       const sky = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.5), dayOut); sky.position.set(c, 2.5, -1.57); sky.layers.set(NOINK); R.add(sky);
       for (let x = c - 0.3; x <= c + 0.31; x += 0.15) b.add(cyl(0.015, 0.015, 0.5, x, 2.25, -1.55, 6), iron);
@@ -441,6 +441,12 @@ export class World {
         for (let k = 0; k < 9; k++) leaf.add(cyl(0.03, 0.03, 4.4, s * (0.12 + k * 0.24), 0, 0, 6), iron);
         for (const y of [0.3, 2.2, 4.2]) leaf.add(boxGeo(V(s > 0 ? 0 : -2.1, y, -0.04), V(s > 0 ? 2.1 : 0, y + 0.08, 0.04)), iron);
         const g = new THREE.Group(); leaf.build(g); g.position.set(gx + s * 2.15, 0, gz - 0.05); g.rotation.y = s * 1.35; R.add(g);
+      }
+      // the cell block inside the wall (seen through the gate)
+      B(b, lam("cellBlock", () => ({ map: rep(stoneHD("wallHD"), 4, 2) })), gx - 22, 0, gz + 8, gx + 22, 13, gz + 22);
+      for (let k = 0; k < 9; k++) for (const y of [3, 7, 10.5]) {
+        B(b, lam("cellWin", () => ({ color: "#1d1f2a" })), gx - 18 + k * 4.5 - 0.45, y, gz + 7.94, gx - 18 + k * 4.5 + 0.45, y + 1.2, gz + 8);
+        for (const dx of [-0.2, 0, 0.2]) B(b, iron, gx - 18 + k * 4.5 + dx - 0.03, y, gz + 7.9, gx - 18 + k * 4.5 + dx + 0.03, y + 1.2, gz + 7.94);
       }
       for (const s of [-1, 1]) { b.add(cyl(1.6, 1.6, 9, gx + s * 6, 0, gz + 0.6, 16), st); b.add(new THREE.ConeGeometry(2.0, 2.2, 16).translate(gx + s * 6, 10.1, gz + 0.6), lam("roofSlate", () => ({ color: "#5a6070" }))); }
     }

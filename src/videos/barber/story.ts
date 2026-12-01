@@ -115,12 +115,12 @@ const R0 = ROOM.hook, RC = ROOM.convent, RT = ROOM.twins, RH = ROOM.couple, RW =
 // 1 hook: the phantom crosses a moonlit front yard -> the bedroom: past the wallet -> close on the snip
 const S1a = (f: number) => dolly([5.2, 1.25, -1.2], [9.2, 1.3, -8.4], pushK(f, 0, 0.002), { fov: 42 });
 const S1b = (f: number) => dolly([R0 + 1.4, 1.6, 3.4], [R0 - 0.9, 1.0, -1.5], pushK(f, 110, 0.0025), { fov: 44, roll: -0.035 });
-const S1c = (f: number) => dolly([R0 - 1.7, 1.3, 1.0], [R0 - 1.85, 1.2, -1.6], pushK(f, 168, 0.003, 0.007, 26), { fov: 40 });
+const S1c = (f: number) => dolly([R0 - 1.6, 1.3, 1.0], [R0 - 1.7, 1.2, -1.6], pushK(f, 168, 0.003, 0.007, 26), { fov: 40 });
 // 2 day: aerial of the shipyard (hull, cranes, the bay) -> the street packed with shift workers
 const S2a = (f: number) => zoom([248, 46, 34], [196, 3, -42], 44, pushK(f, 212, 0.0018));
 const S2b = (f: number) => dolly([-31, 2.3, 0.6], [6, 1.4, 0], pushK(f, 296, 0.0025, 0.006, 30), { fov: 42, roll: 0.03 });
 // 3 convent dormitory: wide on the two beds and the window -> close on the girls sitting up
-const S3a = (f: number) => dolly([RC + 1.0, 1.6, 3.6], [RC + 1.2, 1.2, -2.0], pushK(f, 351, 0.0022), { fov: 46 });
+const S3a = (f: number) => dolly([RC + 1.3, 1.6, 3.6], [RC + 1.5, 1.2, -2.0], pushK(f, 351, 0.0022), { fov: 46 });
 const S3b = (f: number) => dolly([RC - 0.1, 1.35, 2.2], [RC - 0.1, 1.15, -1.9], pushK(f, 440, 0.003, 0.006, 30), { fov: 46, roll: 0.035 });
 // 4 outside the Peatties' window: the screen is sliced -> the twins' bed -> push to the sleeping brother
 const S4a = (f: number) => dolly([WIN_P[0] + 0.55, 1.55, WIN_P[2] + 2.0], [WIN_P[0], 1.55, WIN_P[2]], pushK(f, 512, 0.003), { fov: 40 });
@@ -155,13 +155,13 @@ const S13a = (f: number) => dolly([DOOR_C[0] + 2.4, 1.65, 1.4], [DOOR_C[0], 1.5,
 const S14a = (f: number) => dolly([CHEM[0] + 4.8, 1.6, 24.5], [CHEM[0] + 1.6, 1.3, 19.2], pushK(f, 1693, 0.0025), { fov: 42 });
 const S14b = (f: number) => dolly([CHEM[0] + 3.2, 1.6, 22.4], [CHEM[0] + 1.3, 1.65, 19.0], pushK(f, 1755, 0.003, 0.008, 26), { fov: 38, roll: 0.035 });
 // 15b the cell
-const S15b = (f: number) => dolly([CELL + 0.5, 1.35, 2.5], [CELL - 0.2, 0.95, -1.1], pushK(f, 1840, 0.0025), { fov: 40 });
+const S15b = (f: number) => dolly([CELL - 0.15, 1.3, 2.5], [CELL - 0.15, 1.0, -1.1], pushK(f, 1840, 0.0025), { fov: 40 });
 // 16 the polygraph strip; 17 golden: out of the prison gate
 const S16a = (f: number) => dolly([PGRAPH + 0.2, 1.2, 1.25], [PGRAPH + 0.05, 1.0, -0.1], pushK(f, 1900, 0.003, 0.006, 30), { fov: 40 });
 const S17a = (f: number) => dolly([GATE[0] + 2.0, 1.8, GATE[2] - 14], [GATE[0], 3.0, GATE[2]], pushK(f, 1955, 0.0025), { fov: 46 });
 // 18 night: high over the quiet street -> the barber shop: sign flips, lights out
 const S18a = (f: number) => zoom([4, 13, 22], [18, 1.5, 0], 44, pushK(f, 1995, 0.0018));
-const S18b = (f: number) => dolly([SHOP[0] + 1.6, 1.7, 2.6], [SHOP[0] + 1.6, 1.9, 10], pushK(f, 2050, 0.0022), { fov: 46 });
+const S18b = (f: number) => dolly([SHOP[0] + 2.0, 1.75, 2.4], [SHOP[0] + 2.0, 1.95, 10], pushK(f, 2050, 0.0022), { fov: 48 });
 
 const CAMS: Record<number, Key[]> = {
   1: [{ f: 0, s: S1a }, { f: 110, cut: true, s: S1b }, { f: 168, cut: true, s: S1c }],

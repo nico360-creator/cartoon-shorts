@@ -359,6 +359,10 @@ const hatBehind = (p: Pen, o: Outfit, H: Blob, cx: number, hc: number, light: nu
     const short = o.snipped && s > 0, ry = (short ? 0.42 : 0.85) * H.b, lp = ellPts(cx + s * 0.86 * H.a, hc + (short ? 0.05 : 0.42) * H.b, 0.34 * H.a, ry);
     p.shadedFill(lp, o.long, mul(o.long, SH_FELT), light, 0.34 * H.a);
     p.inkRing(lp, ow * 0.85, thick);
+    if (short) { // chopped ends: a zigzag ink cut across the bottom of the stub
+      const bx = cx + s * 0.86 * H.a, by = hc + 0.05 * H.b + ry;
+      p.stroke([[bx - 0.34 * H.a, by - 0.15 * ry], [bx - 0.17 * H.a, by - 0.45 * ry], [bx, by - 0.12 * ry], [bx + 0.17 * H.a, by - 0.45 * ry], [bx + 0.34 * H.a, by - 0.15 * ry]], ow * 0.7);
+    }
   }
   if (o.hat !== "bonnet") return;
   const bb = blobPts(cx - (side ? 12 : 0) * (H.a / 50), hc - 0.07 * 2 * H.b, { ...H, a: H.a * 1.17, b: H.b * 1.13, asym: 0, egg: 0.04, seed: H.seed + 3 });
@@ -642,13 +646,14 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     const [hx, hy] = a.pts[2];
     if (Array.isArray(prop) && prop[0] === "scissors") { drawScissors(p, hx + 2 * u, hy - 22 * u, 1.05 * u, prop[1], -0.35); p.dot(hx, hy, 5.5 * u); continue; }
     if (prop === "bundle") { drawBundle(p, hx, hy - 30 * u, u); p.dot(hx, hy, 5.5 * u); continue; }
-    if (prop === "paper") { p.poly(rotPts(rrect(hx - 4 * u, hy - 20 * u, hx + 24 * u, hy + 2 * u, 2 * u), -0.15, hx, hy), "#f4efe0", 2 * u); p.stroke([[hx + 2 * u, hy - 13 * u], [hx + 18 * u, hy - 15 * u]], 1.6 * u, "#8a8478"); p.dot(hx, hy, 5.5 * u); continue; }
+    if (prop === "paper") { p.poly(rotPts(rrect(hx - 6 * u, hy - 34 * u, hx + 40 * u, hy + 4 * u, 2 * u), -0.15, hx, hy), "#f4efe0", 2.4 * u); for (const k of [0, 1, 2]) p.stroke(rotPts([[hx + 1 * u, hy - 26 * u + k * 8 * u], [hx + 32 * u, hy - 26 * u + k * 8 * u]], -0.15, hx, hy), 1.8 * u, "#8a8478"); p.ell(hx + 30 * u, hy - 4 * u, 5 * u, 5 * u, "#c0453c", 1.4 * u); p.dot(hx, hy, 5.5 * u); continue; }
     if (Array.isArray(prop) && (prop[0] === "bar" || prop[0] === "gavel")) {
       const ang = rad(-70 + 105 * clamp(prop[1], 0, 1)), Rh = (pts: P2[]) => rotPts(pts, ang, hx, hy);
       if (prop[0] === "bar") p.band(Rh([[hx, hy + 14 * u], [hx, hy - 86 * u]]), "#4a4f5a", 6 * u, 1.6 * u, "round");
       else {
         p.band(Rh([[hx, hy + 10 * u], [hx, hy - 40 * u]]), "#8a5a34", 4.5 * u, 1.5 * u, "round");
-        p.poly(Rh(rrect(hx - 16 * u, hy - 58 * u, hx + 22 * u, hy - 40 * u, 5 * u)), "#6e4126", 2.2 * u);
+        p.poly(Rh(rrect(hx - 26 * u, hy - 66 * u, hx + 30 * u, hy - 38 * u, 9 * u)), "#7a4a2a", 2.4 * u);
+        for (const bx of [-16, 20]) p.poly(Rh(rrect(hx + (bx - 3) * u, hy - 67 * u, hx + (bx + 3) * u, hy - 37 * u, 1 * u)), "#c9a44a", 1.6 * u);
       }
       p.dot(hx, hy, 5.5 * u);
       continue;
@@ -1107,9 +1112,10 @@ const HAIRS = ["#6b4a2a", "#c99a4a", "#2a201a", "#a0522d", "#3a2a1c", "#d8b26a"]
 export const drawBundle = (p: Pen, x: number, y: number, u: number) => {
   const sv = p.ol; p.ol = 1.6 * u;
   HAIRS.forEach((c, i) => {
-    const dx = (i - 2.5) * 4.5 * u;
-    p.line([[x + dx * 0.4, y], [x + dx, y - 22 * u], [x + dx * 1.6 + 3 * u * Math.sin(i), y - 42 * u]], c, 5 * u, true);
-    p.line([[x + dx * 0.4, y], [x + dx * 1.1, y + 18 * u], [x + dx * 1.5, y + 30 * u]], c, 5 * u, true);
+    const dx = (i - 2.5) * 5 * u, w = 4 * u * (i % 2 ? 1 : -1);
+    const up: P2[] = [], dn: P2[] = [];
+    for (let k = 0; k <= 8; k++) { up.push([x + dx * (0.4 + 0.15 * k) + w * Math.sin(k * 1.3 + i), y - k * 6 * u]); dn.push([x + dx * (0.4 + 0.12 * k) + w * Math.sin(k * 1.5 + i), y + k * 4.5 * u]); }
+    p.line(up, c, 7 * u, true); p.line(dn, c, 7 * u, true);
   });
   p.ol = sv;
   p.poly(rrect(x - 12 * u, y - 4 * u, x + 12 * u, y + 4 * u, 2 * u), "#e9dcc0", 2 * u);
@@ -1135,10 +1141,9 @@ export const fxLock = (p: Pen, col: string) => {
 /** shoe print pressed into sand, seen from above, 200 x 400, toe up */
 export const fxFootprint = (p: Pen) => {
   const c = "#7d6040";
-  p.poly(ellPts(100, 130, 70, 110), c, 0);
-  p.poly(ellPts(100, 315, 58, 70), c, 0);
-  for (let i = 0; i < 5; i++) p.stroke([[52, 66 + i * 28], [148, 66 + i * 28]], 7, "#5e4730");
-  for (let i = 0; i < 3; i++) p.stroke([[62, 290 + i * 22], [138, 290 + i * 22]], 7, "#5e4730");
+  const sole: P2[] = [...ellPts(100, 120, 72, 105, 180, 360), [168, 200], [150, 250], [150, 330], ...ellPts(100, 330, 52, 62, 0, 180), [50, 330], [56, 250], [32, 160]];
+  p.poly(sole, c, 6);
+  p.clip(sole, () => { for (let i = 0; i < 12; i++) p.stroke([[20, 40 + i * 28], [180, 40 + i * 28]], 6, "#5e4730"); });
 };
 /** bloodhound, side view facing right, 600 x 400 (paws on y ~385). mode 0 = walking nose down, 1 = sitting dazed */
 export const fxDog = (p: Pen, mode: 0 | 1, ph = 0) => {
