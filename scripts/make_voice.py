@@ -24,7 +24,19 @@ if ":" in voice_arg:  # blend, e.g. "am_fenrir:0.7,am_michael:0.3"
     voice = sum(k.get_voice_style(n) * float(w) for n, w in parts)
 else:
     voice = voice_arg
-audio, sr = k.create(text, voice=voice, speed=speed, lang="en-us")
+# Hook rule (2026-12-02): the first sentence is voiced a tiny bit slower so it lands. 5th arg = factor (1.0 = off).
+hook_factor = float(sys.argv[5]) if len(sys.argv) > 5 else 0.93
+import re
+import numpy as np
+m = re.match(r"(.+?[.!?])\s+(.*)", text, re.S)
+if hook_factor != 1.0 and m:
+    a1, sr = k.create(m.group(1), voice=voice, speed=speed * hook_factor, lang="en-us")
+    a2, sr = k.create(m.group(2), voice=voice, speed=speed, lang="en-us")
+    gap = np.zeros(int(sr * 0.12), dtype=a1.dtype)  # Kokoro already trims; small breath between hook and story
+    audio = np.concatenate([a1, gap, a2])
+    print(f"hook voiced at speed {speed * hook_factor:.3f}: {m.group(1)!r}")
+else:
+    audio, sr = k.create(text, voice=voice, speed=speed, lang="en-us")
 sf.write(wav_path, audio, sr, subtype="PCM_16")
 print(f"voice ({voice_arg}, speed {speed}) ->", wav_path)
 
