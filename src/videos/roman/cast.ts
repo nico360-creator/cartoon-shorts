@@ -356,7 +356,7 @@ export const stage = (id: number, f: number, cam: CamInfo): Stage => {
       const [px, py, pz] = S.PLINY, brag = t >= S.STRONGER - 0.07;
       put(out, cam, 5, PLINY_O, "pliny", px, py, pz, { mode: "stand", expr: brag ? "laugh" : t >= S.BRAGGED - 0.07 ? "grin" : "smile", prop: "paper", wave: brag ? q2(0.6 + 0.4 * Math.sin(t * 7)) : undefined }, t);
       put(out, cam, 6, ROMAN(3), "r3", px + 1.5, py, pz - 1.0, { mode: "stand", expr: brag ? "stare" : "neutral" }, t);
-      board(out, "PLINY", px - 1.0, py + 2.6, pz, 1.2, t, S.PLINY_T - 0.05, S.STRONGER - 0.1, undefined, "#f4f0e6", "#8a3b5a");
+      board(out, "PLINY", px - 0.35, py + 2.65, pz, 1.0, t, S.PLINY_T - 0.05, S.STRONGER - 0.1, undefined, "#f4f0e6", "#8a3b5a");
       board(out, "STRONGER EVERY DAY!", px + 0.4, py + 2.9, pz - 0.3, 2.6, t, S.STRONGER - 0.07);
       break;
     }
@@ -418,7 +418,7 @@ export const stage = (id: number, f: number, cam: CamInfo): Stage => {
       const [kx, ky, kz] = S.KITCH, top = ky + S.BENCH_H;
       const sh = t >= S.CRUST - 0.05 ? q2(((t - S.CRUST) * 1.2) % 1) : 0;
       out.fx.push({ key: "kettle" + sh, cw: 600, ch: 600, draw: (p) => fxKettle(p, sh), x: kx, y: top + 0.3, z: kz - 0.2, w: 0.62, h: 0.62, yaw: 0 });
-      board(out, "KETTLE CRUST", kx + 0.05, top + 0.88, kz - 0.25, 0.8, t, S.KETTLE - 0.08);
+      board(out, "KETTLE CRUST", kx + 0.02, top + 0.7, kz - 0.25, 0.5, t, S.KETTLE - 0.08);
       break;
     }
     case 15: {
