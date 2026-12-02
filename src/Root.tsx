@@ -5,6 +5,7 @@ import { WhaleShort, WHALE_FRAMES } from "./videos/whale/Whale";
 import { BarberShort, BARBER_FRAMES } from "./videos/barber/Barber";
 import { HibbingShort, HIBBING_FRAMES } from "./videos/hibbing/Hibbing";
 import { PisaShort, PISA_FRAMES } from "./videos/pisa/Pisa";
+import { EiffelShort, EIFFEL_FRAMES } from "./videos/eiffel/Eiffel";
 import { RomanShort, ROMAN_FRAMES } from "./videos/roman/Roman";
 import { PirateShort, PIRATE_FRAMES } from "./videos/pirate/Pirate";
 
@@ -14,6 +15,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="BridgeShort" component={BridgeShort} durationInFrames={BRIDGE_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="WhaleShort" component={WhaleShort} durationInFrames={WHALE_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="HibbingShort" component={HibbingShort} durationInFrames={HIBBING_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="EiffelShort" component={EiffelShort} durationInFrames={EIFFEL_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="PisaShort" component={PisaShort} durationInFrames={PISA_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="RomanShort" component={RomanShort} durationInFrames={ROMAN_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="PirateShort" component={PirateShort} durationInFrames={PIRATE_FRAMES} fps={30} width={1080} height={1920} />
