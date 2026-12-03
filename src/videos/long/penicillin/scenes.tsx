@@ -32,10 +32,10 @@ const crowd = (f: number, rows: number[], y0: number, gap: number, h0: number, s
   rows.forEach((cnt, r) => {
     const y = y0 + r * gap, h = h0 * (1 + r * 0.16), w = 1920 / cnt;
     for (let i = 0; i < cnt; i++, n++) {
-      const v = seed0 + n * 7 + r, delay = total ? (n / (rows.reduce((a, b) => a + b, 0))) * total : n * popEvery;
+      const v = seed0 + n * 3 + r * 5, delay = total ? (n / (rows.reduce((a, b) => a + b, 0))) * total : n * popEvery;
       if (f < delay) continue;
       const jump = Math.max(0, Math.sin((f - delay) / 5 + i)) * 10 * (r % 2 ? 1 : 0.6);
-      out.push(<Char key={`${r}-${i}`} id={`p${v % 14}`} o={PERSON(v)} x={w * (i + 0.5) + ((r % 2) * w) / 3} y={y - jump} h={h}
+      out.push(<Char key={`${r}-${i}`} id={`p${v % 420}`} o={PERSON(v % 420)} x={w * (i + 0.5) + ((r % 2) * w) / 3} y={y - jump} h={h}
         expr={n % 3 ? "grin" : "laugh"} seed={v} wave={n % 2 ? wv(f + i * 3) : undefined} />);
     }
   });

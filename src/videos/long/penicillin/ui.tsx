@@ -57,8 +57,8 @@ export const Captions: React.FC<{ chunks: Chunk[]; t: number }> = ({ chunks, t }
   const age = (t - c.s) * 30;
   const sc = interpolate(age, [0, 3, 6], [0.82, 1.06, 1], { extrapolateRight: "clamp" });
   return (
-    <div style={{ position: "absolute", left: 0, right: 0, top: 848, display: "flex", justifyContent: "center", pointerEvents: "none" }}>
-      <div style={{ fontFamily: FONT, fontSize: 96, lineHeight: 1, letterSpacing: 2, transform: `scale(${sc})`, whiteSpace: "nowrap",
+    <div style={{ position: "absolute", left: 0, right: 0, bottom: 64, display: "flex", justifyContent: "center", pointerEvents: "none" }}>
+      <div style={{ fontFamily: FONT, fontSize: 96, lineHeight: 1, letterSpacing: 2, transform: `scale(${sc})`, transformOrigin: "50% 100%", whiteSpace: "nowrap",
         textShadow: outline(9) + `, 0 10px 0 ${COLORS.ink}` }}>
         {c.words.map((w, i) => (
           <span key={i} style={{ color: w.key ? COLORS.capKey : COLORS.capText, marginRight: i < c.words.length - 1 ? 26 : 0 }}>{clean(w.w)}</span>

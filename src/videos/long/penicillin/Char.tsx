@@ -41,7 +41,7 @@ export const Char: React.FC<CharProps> = (pr) => {
   const ref = useRef<HTMLCanvasElement>(null);
   const { o, id, x, y, h, expr = "neutral", mode = "stand", facing = 0, seed = 1, wave, look = 0, prop = null, side = false,
     flip = false, walk = 1.6, tilt = 0, headTilt = 0, opacity = 1 } = pr;
-  const k = Math.min(2.2, (h / 1000) * 1.4); // design body is ~0.78 of 1000: x1.4 = readable size
+  const k = Math.max(0.02, Math.min(2.2, (h / 1000) * 1.4)); // design body is ~0.78 of 1000: x1.4 = readable size
   const moving = mode === "march" || mode === "stroll";
   const phase = moving ? Math.round(((f / 30) * walk) % 1 * 16) / 16 : 0;
   const blink = Math.round(blinkAt(f, seed) * 2) / 2;
@@ -53,10 +53,12 @@ export const Char: React.FC<CharProps> = (pr) => {
       side
         ? bodySide(p, o, { phase, expr, mode: mode === "stand" ? "stand" : "march", blink, seed })
         : bodyFront(p, o, { phase, expr, mode, look, blink, prop, tilt, headTilt, wave: wq, facing, seed }));
-    const g = ref.current!.getContext("2d")!;
+    if (!ref.current || src.width < 1 || src.height < 1) return;
+    const g = ref.current.getContext("2d")!;
     g.clearRect(0, 0, ref.current!.width, ref.current!.height);
     g.drawImage(src, 0, 0);
   });
+  if (h < 8) return null; // pop-in starts at size 0: draw nothing until it has a size
   return (
     <canvas ref={ref} width={Math.ceil(W)} height={Math.ceil(H)}
       style={{ position: "absolute", left: x - (PADX + 300) * k, top: y - (PADT + 975) * k, width: Math.ceil(W), height: Math.ceil(H),
