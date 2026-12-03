@@ -1,6 +1,9 @@
 name: Ming-3.0-tts voice sample
 
 on:
+  push:
+    branches: [claude/changes]
+    paths: [.github/workflows/ming-sample.yml]
   workflow_dispatch:
     inputs:
       text:
@@ -17,7 +20,7 @@ jobs:
     timeout-minutes: 120
     env:
       MING_SHA: c88c023ea6ccc08fd1e7a1d289cb6246c21deff1
-      TEXT: ${{ inputs.text }}
+      TEXT: ${{ inputs.text || 'Microwave, fridge, touchscreen, Wi-Fi, airplane wings, credit card tap, soap, elevator, QR codes, noise-cancelling headphones. How do they actually work?' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
