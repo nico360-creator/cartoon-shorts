@@ -34,6 +34,9 @@ jobs:
         run: |
           git clone https://github.com/inclusionAI/Ming-3.0-tts.git ming
           git -C ming checkout "$MING_SHA"
+          # CPU runner: Ming's autocast is hard-wired to CUDA -> use CPU bf16 autocast instead
+          sed -i "s/device_type='cuda'/device_type='cpu'/" ming/modeling_bailingmm.py
+          grep -n "autocast" ming/modeling_bailingmm.py
       - name: Install
         run: |
           pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
