@@ -11,6 +11,7 @@ import { PirateShort, PIRATE_FRAMES } from "./videos/pirate/Pirate";
 import { PigShort, PIG_FRAMES } from "./videos/pig/Pig";
 import { LaughShort, LAUGH_FRAMES } from "./videos/laugh/Laugh";
 import { PenicillinVideo, PENICILLIN_FRAMES, CHAPTERS as PEN_CH, chapterComp as penCh } from "./videos/long/penicillin/Penicillin";
+import { LaughShort as UniverseEndVideo, LAUGH_FRAMES as UNIVERSE_END_FRAMES } from "./videos/long/universe-end/Laugh";
 
 // Register each new short here, next to BridgeShort (the skill's example video).
 export const RemotionRoot: React.FC = () => (
@@ -28,5 +29,7 @@ export const RemotionRoot: React.FC = () => (
     {/* long videos (16:9): whole video + one composition per chapter for stills */}
     <Composition id="Penicillin" component={PenicillinVideo} durationInFrames={PENICILLIN_FRAMES} fps={30} width={1920} height={1080} />
     {PEN_CH.map((c, i) => <Composition key={c.id} id={`PenicillinCh0${i + 1}`} component={penCh(i)} durationInFrames={c.frames} fps={30} width={1920} height={1080} />)}
+    <Composition id="UniverseEnd" component={UniverseEndVideo} durationInFrames={UNIVERSE_END_FRAMES} fps={30} width={1920} height={1080} />
+
   </>
 );
