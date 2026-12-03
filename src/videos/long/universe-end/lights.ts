@@ -12,7 +12,7 @@ export type LightPreset = {
   sunCol: string; sunI: number; sky: string; ground: string; hemiI: number;         // three lights (unpatched mats only)
   bias: number; normalBias: number;
 };
-export type LightName = "day" | "golden" | "night";
+export type LightName = "day" | "golden" | "night" | "space";
 export const LIGHTS: Record<LightName, LightPreset> = {
   day: {
     az: 75, el: 48,
@@ -31,6 +31,16 @@ export const LIGHTS: Record<LightName, LightPreset> = {
     top: "#6a4f8c", hor: "#ffd08a", skyCurve: [0.05, 0.6, 1.0], fog: "#efb489", fogNear: 50, fogFar: 380, sunDisc: "#ffcf9e",
     sunCol: "#ffab5e", sunI: 5.5, sky: "#d8b0b8", ground: "#8a6a60", hemiI: 0.5,
     bias: -0.0006, normalBias: 0.03,
+  },
+  // outer space (universe-end): a warm-white key from the set's star, violet shade (cartoon, never black)
+  space: {
+    az: 70, el: 35,
+    lit: [1.5, 1.42, 1.3], shade: [0.34, 0.3, 0.56], lift: [0.05, 0.05, 0.14], lambert: 0.4, sideK: 0.86, term: 0.22,
+    charTint: [1.0, 0.95, 0.96], charShade: 0.86, charGrad: 0.08, bodyGrad: 0.22, sideTint: [0.86, 0.84, 1.0],
+    blob: [0.6, 0.6, 0.8], actorShadow: false,
+    top: "#10163a", hor: "#2a2060", skyCurve: [0.0, 0.5, 0.6], fog: "#151b42", fogNear: 400, fogFar: 2600, sunDisc: "#fff2cc",
+    sunCol: "#fff3e0", sunI: 2.8, sky: "#9aa4ff", ground: "#3a2a5a", hemiI: 0.5,
+    bias: -0.00025, normalBias: 0.015,
   },
   // moonlit night (Phantom Barber): cool blue key from a high moon, deep indigo shade, warm emissive windows bloom
   night: {
@@ -70,6 +80,13 @@ export const LOOK: Record<LightName, WorldLook> = {
     cloud: { lit: "#ffd2a8", mid: "#f2a08f", shade: "#a98fc4" },
     bounce: [0.04, 0.02, 0.0],
     sat: 1.1,
+  },
+  space: {
+    sky: { c: ["#1a1d4a", "#161a44", "#12163c", "#0f1335", "#0c0f2c"], e: [0, 3, 8, 18, 45] },
+    water: { near: "#1e6fa8", mid: "#185f96", far: "#2a4f86", crest: "#8fe0f0", trough: "#0e3a66", glint: "#ffffff", shade: [0.5, 0.56, 0.8] },
+    cloud: { lit: "#8a9cc8", mid: "#5d6f9e", shade: "#3c4a78" },
+    bounce: [0, 0, 0],
+    sat: 1.12,
   },
   night: {
     sky: { c: ["#34508a", "#2a4278", "#1d3164", "#13224c", "#0a1430"], e: [0, 3, 8, 18, 45] },

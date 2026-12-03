@@ -23,6 +23,8 @@ export type Outfit = {
   mask?: string; glasses?: boolean; long?: string; snipped?: boolean; bandage?: boolean;
   /** pirate extras: eye patch over the screen-left (-1) / right (+1) eye, lifted onto the forehead; beard colour */
   patch?: number; patchUp?: boolean; beard?: string;
+  /** astronaut: glass bubble helmet (rim colour), suit badge colour */
+  helmet?: string; badge?: string;
 };
 type P2 = [number, number];
 
@@ -534,6 +536,15 @@ const footStroke = (p: Pen, a: P2, b: P2, w: number, col: string) => {
   p.stroke([a, b], w, col);
 };
 
+/** astronaut bubble helmet: an opaque rim ring (cards are alpha-tested, so no see-through glass), two glossy
+ *  highlight arcs and a collar ring at the neck */
+const helmetFront = (p: Pen, cx: number, hc: number, a: number, b: number, u: number, rim: string, chin: number) => {
+  const r = Math.max(a, b) * 1.3, g = p.g, [x, y] = p.P(cx, hc - 0.04 * b), [nx, ny] = p.P(cx, chin + 2 * u);
+  const ring = (rr: number, w: number, col: string, a0 = 0, a1 = Math.PI * 2) => { g.beginPath(); g.arc(x, y, rr, a0, a1); g.lineWidth = w; g.strokeStyle = col; g.lineCap = "round"; g.stroke(); };
+  ring(r, 12 * u, INK); ring(r, 6.5 * u, rim);
+  ring(r * 0.82, 5 * u, "#ffffff", 3.55, 4.25); ring(r * 0.82, 5 * u, "#ffffff", 4.42, 4.55);
+  g.beginPath(); g.ellipse(nx, ny, 0.82 * a, 0.16 * b, 0, 0, Math.PI * 2); g.fillStyle = rim; g.fill(); g.lineWidth = 3.2 * u; g.strokeStyle = INK; g.stroke();
+};
 export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   const { phase = 0, expr = "neutral", mode = "march", look = 0, blink = false, lift = 60, prop = null, tilt = 0, headTilt = 0, wave,
     light = DEF_LIGHT, facing = 0, seed = 1 } = opts;
@@ -787,7 +798,9 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   }
   const brim = !!o.hat && o.hat !== "hair" && o.hat !== "bonnet" && o.hat !== "cap" && o.hat !== "bandana";
   faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout", { mask: o.mask, glasses: o.glasses, patch: o.patch, patchUp: o.patchUp, beard: o.beard });
+  if (o.helmet) helmetFront(p, 300, hc, H.a, H.b, u, o.helmet, chin);
   p.rot = null;
+  if (o.badge) { const by = chin + 0.32 * Bd.torso * HH; p.ell(300 - 18 * u, by, 8 * u, 8 * u, o.badge, 2.2 * u); }
   if (prop === "nose") for (const a of arms) if (a.front) drawArm(a);
 };
 
@@ -911,6 +924,7 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
   hatOn(p, o, hp, H, hx, hc, light, seed, 1, true);
   const brim = !!o.hat && o.hat !== "hair" && o.hat !== "bonnet" && o.hat !== "cap";
   faceSide(p, hx, hc, W, expr, lid, brim, skin, o.moustache, o.build === "stout");
+  if (o.helmet) helmetFront(p, hx, hc, H.a, H.b, u, o.helmet, chin);
   p.rot = null;
 };
 

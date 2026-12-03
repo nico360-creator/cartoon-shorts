@@ -13,7 +13,7 @@ Long videos live in the same Remotion project as the shorts, so they use the sam
 | `out/long/<slug>/` | Script, facts, voice, words.json, stills (not in git) |
 
 ## Rules
-- 1920x1080, 30 fps. 2D only: no three.js in long videos.
+- 1920x1080, 30 fps. 2D characters in a 3D world, same look as the shorts (three.js toon world + flat bean-head cards). Not the old flat-2D penicillin look.
 - Captions font: Luckiest Guy (`@fontsource/luckiest-guy`, already installed). No new packages unless needed.
 - Do not upgrade React / Remotion / three versions (see README): the shorts would break.
 

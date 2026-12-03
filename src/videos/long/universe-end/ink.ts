@@ -318,7 +318,7 @@ export class InkPass extends Pass {
     this.maskRT.setSize(width, height);
     this.tmpRT.setSize(width, height);
     (this.maskMat.uniforms.texel.value as THREE.Vector2).set(1 / width, 1 / height);
-    this.maskMat.uniforms.pxScale.value = height / 1920; // widths are specified at 1080x1920
+    this.maskMat.uniforms.pxScale.value = height / 1440; // 16:9 long video: 1080 tall frames get the 1440x2560 line widths x .75 // widths are specified at 1080x1920
   }
 
   override render(renderer: THREE.WebGLRenderer, inputBuffer: THREE.WebGLRenderTarget) {

@@ -1,16 +1,12 @@
-// Our cast as cards in the 3D world for "The Laughter Epidemic" (Tanganyika, 1962): the pupils, the teachers, the
-// villagers, the doctors, plus effect cards (HA-HA bursts, boards, lab props). Cards and effects live on the NOINK layer.
+// Our cast as cards in the 3D space world of "Ways the Universe Can End": the astronaut crew (bean heads in bubble
+// helmets), three guest physicists in lab coats, plus effect cards (steam, sparks, icons, flames, crosses).
+// Cards and effects live on the NOINK layer.
 import * as THREE from "three";
-import { Pen, bodyFront, bodySide, fxContact, fxShadow, Outfit, Expr, FrontOpts, SideOpts, fxSparkle, fxBoard, fxSuitcase, fxBed, Sleeper } from "./toon";
-import { text, fxHaha, fxQuestion, fxBang, fxScream, fxTear, fxSweat2, fxScribble, fxFlagT, fxMicroscope, fxVial, fxBowl, fxJug, fxGerm, fxPoison, fxCross, fxGauge, fxBooks, fxSightArrow } from "./fx";
-import {
-  FPS, SHOTS, V3, smooth, clamp01, hh, FLAG, GATE_Z, CLASS, CLINIC, VILLAGE, REGION, ROWS, COLS, walkX, leaveZ,
-  GIGGLES, FOURTEEN, TANGA, INDEP, STRICT, KASHASHA, PERFECT, JAN, THREEG, LAUGHING, CANTSTOP, NEXT, TEN, THIRTY, NINETYFIVE,
-  NOTONE, HOURS, DAYS, CRYING, FAINTING, SCREAMING, MARCH, GIVESUP, STOPS, UNLUCKILY, TAKE,
-  NSHAMBA, N217, START, MOTHERS, BROTHERS, NEIGHBOURS, REACHES, CLOSE14, THOUSAND, BLOOD, FOOD, WATER, NOTHING, GERM, POISON,
-  WHAT, STRESS, RULES, COUNTRY, EXPECT, PRESSURE, TENSION, SYMPTOMS, SPREAD, SEEN, YAWN, YAWNS, YOU, IMAGINE, WONTSTOP,
-  PSYCHO, TODAY, HELPED, CLOSING, CURE, LAUGH,
-} from "./story";
+import { INK, Pen, bodyFront, bodySide, fxContact, fxShadow, Outfit, Expr, FrontOpts, SideOpts, fxSparkle, fxBoard } from "./toon";
+import { fxQuestion, fxBang, fxCross, fxTick, text } from "./fx";
+import { FPS, SHOTS, V3, smooth, clamp01, hh, SX, SET, SIDE, SetName } from "./story";
+import { expandAt, ballAt, crunchR, CRUNCH_C, chainDeckX, HOLE_C, holeK, ATOM_C, fadeK, bubbleR } from "./curves";
+import { fxIcon, fxSteam, fxGear, fxThermo, fxPush, fxFlame, fxGhost, fxSnail, fxSpark, fxMap, fxRing, fxFrost, fxShiver, fxEquals, fxStarBurst } from "./spacefx";
 import { NOINK } from "./ink";
 import { cardShade, blobMaterial, CARD_K } from "./cardshade";
 
@@ -74,7 +70,7 @@ export class Actor {
     this.mesh = new THREE.Mesh(geo, this.mat);
     this.mesh.customDepthMaterial = this.dmat;
     // rim width is in output pixels: tell the card shader the render height (1920 = 1080 x 1920 frame)
-    this.mesh.onBeforeRender = (r) => { const rt = r.getRenderTarget(); CARD_K.uPx.value = (rt ? rt.height : r.domElement.height) / 1920; };
+    this.mesh.onBeforeRender = (r) => { const rt = r.getRenderTarget(); CARD_K.uPx.value = (rt ? rt.height : r.domElement.height) / 1440; };
     this.mesh.castShadow = false; this.mesh.receiveShadow = true; this.mesh.visible = false;
     this.mesh.rotation.order = "YXZ"; this.mesh.renderOrder = 1; this.mesh.layers.set(NOINK);
     parent.add(this.mesh);
@@ -127,7 +123,7 @@ const tier = (d: number): [number, number, number] =>
 // ---------------- light ----------------
 const SUN = new THREE.Vector3(0.5, 0.75, -0.4).normalize();
 const tmp = new THREE.Vector3();
-let LNAME: "day" | "golden" | "night" = "day";
+let LNAME: "day" | "golden" | "night" | "space" = "space";
 const sunOf = (root: THREE.Object3D) => {
   let s: THREE.DirectionalLight | null = null;
   root.traverse((o) => { if (!s && o instanceof THREE.DirectionalLight && o.castShadow) s = o; });
@@ -197,13 +193,13 @@ const person = (cam: CamInfo, who: Who, x: number, y: number, z: number, view: {
 /** ground shadow under a standing / sitting card (review rounds 2-4), multiply, blue-violet: a TIGHT contact pool right under
  *  the feet (~.5 on screen at the core) so nobody floats, plus by day (cards cast no real shadow) a lighter soft tail
  *  stretched AWAY from the sun, length ~1.6 m / tan(sun elevation), capped. Golden: world.ts casts real card shadows. */
-const CONTACT: Record<"day" | "golden" | "night", [number, number, number]> = { day: [0.2, 0.21, 0.33], golden: [0.24, 0.2, 0.33], night: [0.3, 0.32, 0.45] };
+const CONTACT: Record<"day" | "golden" | "night" | "space", [number, number, number]> = { day: [0.2, 0.21, 0.33], golden: [0.24, 0.2, 0.33], night: [0.3, 0.32, 0.45], space: [0.3, 0.3, 0.48] };
 const TAIL: [number, number, number] = [0.42, 0.44, 0.62];
 const toSrgb = (v: number) => { const c = clamp01(v); return c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055; };
 const hexOf = (c: [number, number, number], k: number) => "#" + c.map((v) => Math.round(255 * toSrgb(1 - (1 - v) * k)).toString(16).padStart(2, "0")).join("");
 const blob = (out: Stage, x: number, y: number, z: number, sc = 1, k = 1) => {
   const hl = Math.hypot(SUN.x, SUN.z) || 1, ox = -SUN.x / hl, oz = -SUN.z / hl, rot = Math.atan2(-ox, -oz);
-  if (LNAME === "day") {
+  if (LNAME === "day" || LNAME === "space") {
     const el = Math.asin(Math.min(0.99, Math.max(0.1, SUN.y)));
     const len = Math.min(2.4, Math.max(0.5, 1.6 / Math.tan(el))) * sc, h = len + 0.55 * sc, c = 0.3 * h; // feet at v = .2 of the card
     const tc = hexOf(TAIL, k);
@@ -249,313 +245,278 @@ const pop = (out: Stage, key: string, cw: number, ch: number, draw: (p: Pen) => 
 };
 export type Stage = { places: Place[]; fx: FxPlace[] };
 const q2 = (v: number) => Math.round(v * 30) / 30;
-
-// ---------------- the laughter-epidemic cast ----------------
-const DARK = ["#7a4c34", "#5e3a28", "#8f5c3e", "#6b4430", "#a06a48"];
-const UNIFORM = "#4a86c8";
-/** a pupil: blue school dress, short dark hair (some with a headscarf), kid build drawn a little taller */
-const GIRL = (v: number): Outfit => ({ jacket: UNIFORM, dress: UNIFORM, pants: "#2f3440", boots: "#2a201a", build: "kid", skin: DARK[v % 5],
-  hat: v % 4 === 3 ? "bandana" : "hair", cap: "#f4f0e6", hair: "#1d1a1c", buttons: "#f4f0e6" });
-const TEACHER = (v: number): Outfit => ({ jacket: ["#2f3440", "#8c3b4a", "#2f6f6a", "#6a4a8a"][v % 4], dress: ["#2f3440", "#8c3b4a", "#2f6f6a", "#6a4a8a"][v % 4],
-  pants: "#2f3440", boots: "#1d1b22", skin: v % 2 ? DARK[(v + 2) % 5] : "#f0d2b4", hat: v % 2 ? "bandana" : "hair", cap: ["#f4f0e6", "#d9a441"][v % 2],
-  hair: v % 2 ? "#1d1a1c" : "#6b4a2a", glasses: v === 0 });
-const VILL = (v: number): Outfit => v % 3 === 2
-  ? { jacket: ["#d9a441", "#f4f0e6", "#5d7a3a", "#3f6fb5"][v % 4], pants: ["#3b3f52", "#5a4a3a"][v % 2], boots: "#3a2a20", skin: DARK[v % 5], hat: "hair", hair: "#1d1a1c", moustache: v % 4 === 0 ? "#1d1a1c" : undefined }
-  : { jacket: ["#c0453c", "#d9a441", "#2f8f6a", "#7b5ac9", "#e07a3a"][v % 5], dress: ["#c0453c", "#d9a441", "#2f8f6a", "#7b5ac9", "#e07a3a"][(v + 2) % 5], pants: "#3b3f52",
-    boots: "#3a2a20", skin: DARK[(v + 1) % 5], hat: "bandana", cap: ["#fcd116", "#2f8f6a", "#c0453c", "#f4f0e6"][v % 4], build: v % 7 === 4 ? "kid" : undefined };
-const DOCTOR = (v: number): Outfit => ({ jacket: "#f4f6f8", pants: "#3b3f52", boots: "#1d1b22", buttons: "#b8c0cc", skin: v % 2 ? DARK[2] : "#f0d2b4",
-  hat: v === 2 ? "bandana" : "hair", cap: "#f4f6f8", hair: v % 2 ? "#1d1a1c" : "#8a8a8a", glasses: v === 0, moustache: v === 0 ? "#8a8a8a" : undefined, dress: v === 2 ? "#f4f6f8" : undefined });
-
-/** laughing: the mouth stays open, body and head rock at ~4 Hz, each person on their own beat */
-const laughO = (t: number, i: number, lead = 0): FrontOpts => {
-  const k = Math.floor(t * 8 + hh(i, 21) * 8) % 2;
-  return { expr: k ? "laugh" : "grin", tilt: (k ? 5 : -3) * (i % 2 ? 1 : -1), headTilt: (k ? -8 : 6) * (i % 2 ? -1 : 1), wave: lead && k ? 1 : undefined };
-};
-/** HA-HA bursts floating up over someone who laughs */
-const haha = (out: Stage, i: number, x: number, y: number, z: number, t: number, w = 0.7) => {
-  const u = ((t * 0.9 + hh(i, 7)) % 1);
-  out.fx.push({ key: "haha" + (i % 3) + Math.round(Math.sin(t * 9 + i) * 2) / 2, cw: 400, ch: 200, draw: (p) => fxHaha(p, i % 3, Math.round(Math.sin(t * 9 + i) * 2) / 2), x: x + (hh(i, 8) - 0.5) * 0.4, y: y + u * 0.5, z, w: w * (0.7 + 0.3 * Math.sin(u * Math.PI)), h: w * 0.5 * (0.7 + 0.3 * Math.sin(u * Math.PI)) });
-};
-const big = (out: Stage, text: string, x: number, y: number, z: number, w: number, t: number, t0: number, bg = "#f4f0e6", fg = "#c8323a") =>
-  board(out, text, x, y, z, w, t, t0, undefined, bg, fg);
-
-/** the 24 pupils at their desks (desk boxes are in world.ts); who(i) decides each face */
-const classGirls = (out: Stage, cam: CamInfo, t: number, who: (i: number) => FrontOpts | "laugh", bubbles = true, skipRow = -1) => {
-  let i = 0;
-  for (let r = 0; r < ROWS.length; r++) for (let c = 0; c < COLS.length; c++) for (const s of [-1, 1]) {
-    const x = CLASS + COLS[c] + s * 0.27, z = ROWS[r];
-    if (r === skipRow) { i++; continue; }
-    const w = who(i);
-    const fo = w === "laugh" ? { mode: "sit" as const, ...laughO(t, i) } : { mode: "sit" as const, ...w };
-    put(out, cam, 200 + i, GIRL(i), "girl" + i, x, 0.02, z, fo, t, 1.12, false);
-    if (w === "laugh" && bubbles && (i * 7) % 3 === 0) haha(out, i, x, 1.3, z + 0.2, t, 0.55);
-    i++;
-  }
-};
-const tears = (out: Stage, x: number, y: number, z: number, t: number, i: number) => {
-  for (const s of [-1, 1]) { const k = ((t * 1.3 + (s > 0 ? 0.5 : 0) + hh(i, 3)) % 1); out.fx.push({ key: "tear", cw: 100, ch: 150, draw: fxTear, x: x + s * 0.09, y: y - 0.3 * k, z: z + 0.05, w: 0.06, h: 0.09 }); }
-};
 const card = (out: Stage, key: string, cw: number, ch: number, draw: (p: Pen) => void, x: number, y: number, z: number, w: number, mirror = false, rot = 0) =>
   out.fx.push({ key, cw, ch, draw, x, y, z, w, h: (w * ch) / cw, mirror, rot });
-/** the 2D text panel with two lines */
-const panel = (out: Stage, l1: string, l2: string, x: number, y: number, z: number, w: number, t: number, t0: number, fg = "#c8323a") => {
-  if (t < t0 - 0.02) return;
-  const s = popK(t, t0);
-  out.fx.push({ key: "panel" + l1 + l2, cw: 800, ch: 400, draw: (p) => {
-    p.g.save(); p.g.scale(800 / 600, 400 / 300); fxBoard(p, "", "#f4f0e6"); p.g.restore();
-    text(p, l1, 400, 150, 120, fg, 690, 12); text(p, l2, 400, 275, 120, fg, 690, 12);
-  }, x, y, z, w: w * s, h: (w / 2) * s });
-};
 
+
+// ---------------- the crew ----------------
+const SUITS = ["#f08a2c", "#2fa89a", "#7b5ac9", "#f2c230", "#d8453c", "#3f6fb5"];
+const SKINS = ["#f0d2b4", "#8f5c3e", "#f5c9a0", "#5e3a28", "#ecd0b6", "#c99067"];
+const HAIRS = ["#6b4a2a", "#1d1a1c", "#e0b050", "#1d1a1c", "#a8432e", "#2a201a"];
+/** astronaut v (0..5): own suit colour, white helmet ring, badge; 4 = young cadet (kid build), 5 = glasses */
+const ASTRO = (v: number): Outfit => ({ jacket: SUITS[v % 6], pants: mulHex(SUITS[v % 6], 0.78), boots: "#f4f6fb", skin: SKINS[v % 6], hat: "hair",
+  hair: HAIRS[v % 6], helmet: "#f4f6fb", badge: ["#ffd23e", "#ffffff", "#ffd23e", "#e0453c", "#ffffff", "#ffd23e"][v % 6], build: v === 4 ? "kid" : undefined, glasses: v === 5 });
+/** a physicist in a lab coat (guest cards for Caldwell / Kamionkowski / Weinberg, Hawking, Dyson, Penrose) */
+const PHYS = (v: number): Outfit => ({ jacket: "#f4f6f8", pants: ["#3b3f52", "#5a4a3a", "#2f3440"][v % 3], boots: "#1d1b22", buttons: "#b8c0cc",
+  skin: ["#f0d2b4", "#ecd0b6", "#c99067"][v % 3], hat: "hair", hair: ["#8a8a8a", "#2a201a", "#6b4a2a"][v % 3], glasses: v !== 1, moustache: v === 2 ? "#6b4a2a" : undefined });
+function mulHex(c: string, k: number) { const n = parseInt(c.slice(1), 16); const ch = (v: number) => Math.round(v * k).toString(16).padStart(2, "0"); return `#${ch((n >> 16) & 255)}${ch((n >> 8) & 255)}${ch(n & 255)}`; }
+
+type Slot = [number, number]; // x, z relative to the deck centre
+/** crew spots on the deck, front row first */
+const DECK: Slot[] = [[-1.9, 0.7], [-0.6, 1.2], [0.7, 1.0], [1.9, 0.6], [-1.2, -0.5], [1.2, -0.6]];
+type Face = (i: number) => FrontOpts;
+/** the crew standing on a deck centred at (x0, y0, z0); n people, faces per person, optional slots */
+const crew = (out: Stage, cam: CamInfo, t: number, x0: number, z0: number, n: number, face: Face, slots: Slot[] = DECK, y0 = 0.02, who: number[] = [0, 1, 2, 3, 4, 5]) => {
+  for (let k = 0; k < n && k < slots.length; k++) {
+    const v = who[k % who.length], [dx, dz] = slots[k];
+    put(out, cam, 10 + v, ASTRO(v), "astro" + v, x0 + dx, y0, z0 + dz, { mode: "stand", ...face(k) }, t, v === 4 ? 1.12 : 1);
+  }
+};
+/** floating astronauts with little jet flames under their boots */
+const floaters = (out: Stage, cam: CamInfo, t: number, spots: V3[], face: Face, who: number[] = [0, 1, 2, 3]) => {
+  spots.forEach(([x, y, z], k) => {
+    const v = who[k % who.length], bob = Math.sin(t * 1.6 + k * 1.3) * 0.12;
+    put(out, cam, 10 + v, ASTRO(v), "astro" + v, x, y + bob, z, { mode: "stand", ...face(k) }, t, v === 4 ? 1.12 : 1, false);
+    const fk = Math.round((Math.sin(t * 25 + k) * 0.5 + 0.5) * 3) / 3;
+    out.fx.push({ key: "flame" + fk, cw: 200, ch: 300, draw: (p) => fxFlame(p, fk), x, y: y + bob - 0.2, z: z + 0.02, w: 0.35, h: 0.52 });
+  });
+};
+/** expression helpers */
+const at = (t: number, t0: number) => t >= t0 - LEAD;
+const F = (expr: Expr, extra: Partial<FrontOpts> = {}): FrontOpts => ({ expr, ...extra });
+/** someone looking around: eyes drift */
+const lookAt = (k: number, t: number) => Math.sin(t * 0.7 + k * 2.1) * 0.5;
+const sparkle = (out: Stage, k: number, x: number, y: number, z: number, w: number) =>
+  out.fx.push({ key: "spk" + k, cw: 200, ch: 200, draw: (p) => fxSparkle(p, k), x, y, z, w, h: w });
+
+// ---------------- the stage: what is on the deck / in the set at time t ----------------
 export const stage = (id: number, f: number, cam: CamInfo): Stage => {
   const out: Stage = { places: [], fx: [] };
-  const s = SHOTS[id - 1], t = f / FPS;
-  LNAME = s.light;
+  const s = SHOTS[id - 1], t = f / FPS, t0 = s.a / FPS;
+  LNAME = "space";
   findSun(cam, SUN);
-  switch (id) {
-    case 1: { // chapter 1, the intro: the teacher at the board, the pupils listen, the question, the seven endings
-      // word times from words.json (chapter 1 spans 0-47.7 s)
-      const LOOK_UP = 15.6; // "So how does it end?"
-      const pupilFace = (i: number): FrontOpts => (t >= LOOK_UP && i % 3 === 0 ? { expr: "shock" } : t >= 17.7 ? { expr: i % 2 ? "grin" : "smile" } : { expr: "stare" });
-      classGirls(out, cam, t, (i) => pupilFace(i), false);
-      put(out, cam, 1, TEACHER(0), "teach0", CLASS - 1.55, 0.02, 3.3,
-        { mode: "stand", expr: t >= LOOK_UP && t < 17.7 ? "shock" : "smile", prop: "stick" }, t, 1.05);
-      // one sign at a time in the same place: each shows from its word until the next sign
-      const sign = (txt: string, t0: number, t1: number) => { if (t >= t0 - 0.02 && t < t1) big(out, txt, CLASS + 0.2, 1.85, 0.6, 2.1, t, t0); };
-      sign("THE UNIVERSE ENDS", 0.5, 10.1);            // "The universe is going to end."
-      sign("13.8 BILLION YEARS", 10.1, LOOK_UP - 0.05); // "...thirteen point eight billion years old."
-      sign("HOW DOES IT END?", LOOK_UP - 0.05, 17.7);   // "So how does it end?"
-      sign("7 WAYS", 17.7, 37.4);                       // "Physicists have seven serious answers."
-      sign("DARK ENERGY?", 37.4, 99);                   // "It is called dark energy."
-      if (t >= LOOK_UP - 0.05 && t < 17.7) pop(out, "question", 200, 300, fxQuestion, CLASS - 1.2, 2.3, 3.4, 0.4, t, LOOK_UP - 0.05);
-      break;
-    }
-    case 2: {
-      if (f < Math.round(STRICT * FPS) - 2) { // the flag goes up over a cheering crowd
-        const [gx, , gz] = FLAG, up = smooth((t - TANGA + 0.2) / 2.6);
-        card(out, "flag" + q2((t * 1.2) % 1), 600, 400, (p) => fxFlagT(p, q2((t * 1.2) % 1)), gx + 0.95, 2.6 + 3.6 * up, gz + 0.05, 1.8);
-        for (let i = 0; i < 22; i++) {
-          const row = i % 3, x = gx - 3.6 + ((i * 7) % 22) * 0.34 + row * 0.12, z = gz + 3.2 + row * 1.3 + hh(i, 4) * 0.4;
-          const cheer = t >= INDEP - 0.07;
-          const o = i % 4 === 1 ? GIRL(i) : VILL(i);
-          put(out, cam, 120 + i, o, "fc" + i, x, 0.02, z, { mode: "stand", expr: cheer ? (i % 3 ? "grin" : "laugh") : i % 2 ? "smile" : "smile_closed", wave: cheer && (i + Math.floor(t * 4)) % 2 ? 1 : i % 5 === 0 ? 1 : undefined, look: -0.3 }, t, i % 4 === 1 ? 1.12 : 1);
-        }
-        big(out, "TANGANYIKA", gx - 1.2, 6.2, gz + 1, 3.0, t, TANGA - 0.05, "#f2e3bf", "#1e8a3a");
-        if (t >= INDEP - 0.05) big(out, "INDEPENDENCE!", gx - 1.2, 4.9, gz + 1.3, 2.8, t, INDEP - 0.05, "#fcd116", "#111111");
-        break;
-      }
-      // the strict line-up in the yard
-      for (let r = 0; r < 3; r++) for (let c = 0; c < 7; c++) {
-        const i = r * 7 + c, x = -2.1 + c * 0.7 + (r % 2) * 0.3, z = 1.2 - r * 1.1;
-        put(out, cam, 220 + i, GIRL(i + 3), "ln" + i, x, 0.02, z, { mode: "stand", expr: t >= PERFECT - 0.07 ? (i % 3 ? "nervous" : "stare") : "neutral" }, t, 1.12);
-      }
-      put(out, cam, 2, TEACHER(0), "teach0", -1.9, 0.02, 3.6, { mode: "stand", expr: "stern", prop: "stick" }, t, 1.05);
-      put(out, cam, 3, TEACHER(1), "teach1", 2.1, 0.02, 3.2, { mode: "stand", expr: "stern" }, t, 1.0);
-      big(out, "KASHASHA", 0.2, 3.9, -1.5, 2.6, t, KASHASHA - 0.05, "#f2e3bf", "#1f4a8a");
-      if (t >= PERFECT - 0.05) big(out, "BE PERFECT!", 0.2, 2.9, 1.0, 2.3, t, PERFECT - 0.05);
-      break;
-    }
-    case 3: {
-      if (f < Math.round(NEXT * FPS) - 2) { // three girls start, the rest stare
-        const three = [2, 3, 4];
-        classGirls(out, cam, t, (i) => (three.includes(i) && t >= THREEG - 0.07 ? "laugh" : { expr: t >= CANTSTOP - 0.07 ? "shock" : t >= LAUGHING ? "stare" : "neutral", look: i < 9 ? 0.4 : -0.4 }));
-        big(out, "JAN 30, 1962", CLASS, 2.2, 0.6, 1.8, t, JAN - 0.05, "#f2e3bf", "#1f4a8a");
-        if (t >= CANTSTOP - 0.05) pop(out, "bang", 200, 300, fxBang, CLASS + 1.0, 1.6, 0.4, 0.35, t, CANTSTOP - 0.05);
-        break;
-      }
-      // the next day: 10, 30, then everyone (95 of 159)
-      const n = t >= NINETYFIVE - 0.07 ? 24 : t >= THIRTY - 0.07 ? 16 : t >= TEN - 0.07 ? 8 : 3;
-      const order = [9, 8, 10, 3, 14, 20, 1, 6, 16, 11, 22, 4, 13, 18, 0, 7, 2, 5, 12, 15, 17, 19, 21, 23];
-      classGirls(out, cam, t, (i) => (order.indexOf(i) < n ? "laugh" : { expr: "shock" }));
-      const label = t >= NINETYFIVE - 0.07 ? "95 OF 159" : t >= THIRTY - 0.07 ? "30" : t >= TEN - 0.07 ? "10" : "";
-      if (label) big(out, label, CLASS, 2.6, 0.2, label.length > 3 ? 2.6 : 1.3, t, t >= NINETYFIVE - 0.07 ? NINETYFIVE - 0.05 : t >= THIRTY - 0.07 ? THIRTY - 0.05 : TEN - 0.05);
-      break;
-    }
-    case 4: { // the teachers stand untouched in front of the laughing class
-      classGirls(out, cam, t, () => "laugh", false);
-      for (let i = 0; i < 4; i++) put(out, cam, 10 + i, TEACHER(i), "teach" + i, CLASS - 1.35 + i * 0.95, 0.02, 3.1 + (i % 2) * 0.3, { mode: "stand", expr: t >= NOTONE - 0.07 ? (i % 2 ? "stern" : "neutral") : "stare", prop: i === 0 ? "stick" : null }, t, 1.02);
-      big(out, "TEACHERS: 0", CLASS + 0.2, 2.75, 3.0, 2.0, t, NOTONE - 0.05, "#f4f0e6", "#1f4a8a");
-      break;
-    }
-    case 5: { // the verandah: it isn't fun
-      const cry = t >= CRYING - 0.07, faint = t >= FAINTING - 0.07, scream = t >= SCREAMING - 0.07;
-      const ppl: [number, number, number][] = [[-1.2, -4.6, 0], [-0.65, -4.9, 1], [-0.1, -4.4, 2], [0.5, -4.8, 3], [1.0, -4.5, 4], [1.6, -4.9, 5], [-1.0, -3.5, 6], [1.3, -3.6, 7]];
-      for (const [x, z, i] of ppl) {
-        if (i === 3 && faint) continue;
-        let fo: FrontOpts;
-        if (i <= 1 && cry) fo = { expr: "cry" };
-        else if (i === 5 && scream) fo = { expr: "shock", wave: 1 };
-        else if ((i === 2 || i === 4) && faint) fo = { expr: "shock", look: i === 2 ? 0.6 : -0.6 };
-        else fo = { ...laughO(t, i), expr: Math.floor(t * 8 + i) % 2 ? "laugh" : "pained" };
-        put(out, cam, 300 + i, GIRL(i + 5), "v" + i, x, 0.42, z, { mode: "stand", ...fo }, t, 1.12);
-        if (i <= 1 && cry) tears(out, x, 1.85, z, t, i);
-      }
-      if (faint) { // the fainted girl lying on the verandah boards
-        out.places.push({ ...person(cam, { i: 303, o: GIRL(8), okey: "faint" }, 0.75, 0.5, -4.6, { side: false, mirror: false }, { mode: "stand", expr: "sleep" }, {}, 1.12), roll: Math.PI / 2 });
-        pop(out, "stars", 300, 300, (p) => fxSparkle(p, 0.3), 0.2, 0.95, -4.4, 0.35, t, FAINTING - 0.05);
-      }
-      if (scream) pop(out, "scream", 400, 200, fxScream, 2.0, 2.45, -4.7, 1.0, t, SCREAMING - 0.05);
-      const lbl = t >= DAYS - 0.07 ? "FOR DAYS!" : t >= HOURS - 0.07 ? "FOR HOURS" : "";
-      if (lbl) big(out, lbl, 0.4, 3.0, -4.0, 2.4, t, t >= DAYS - 0.07 ? DAYS - 0.05 : HOURS - 0.05);
-      break;
-    }
-    case 6: { // everyone sent home through the gate
-      const z0 = leaveZ(t);
-      for (let i = 0; i < 12; i++) {
-        const x = -1.9 + (i % 6) * 0.78 + (i >= 6 ? 0.35 : 0), z = z0 - Math.floor(i / 6) * 1.6 - (i % 2) * 0.3;
-        put(out, cam, 330 + i, GIRL(i + 2), "h" + i, x, 0.02, z, { mode: "stroll", phase: q2((t * 1.7 + i * 0.37) % 1), ...(i % 3 === 0 ? laughO(t, i) : { expr: i % 2 ? "nervous" : "pained" }) }, t, 1.12);
-        if (i % 2 === 0) card(out, "case", 400, 400, (p) => fxSuitcase(p, false), x + 0.3, 0.34, z + 0.05, 0.5);
-      }
-      for (let i = 0; i < 2; i++) put(out, cam, 20 + i, TEACHER(i), "teach" + i, -1.2 + i * 2.6, 0.02, GATE_Z - 5.5, { mode: "stand", expr: "nervous", wave: 1 }, t, 1.0);
-      big(out, "MARCH 1962", 0.3, 4.6, GATE_Z + 0.4, 2.6, t, MARCH - 0.05, "#f2e3bf", "#1f4a8a");
-      if (t >= GIVESUP - 0.05) big(out, "SCHOOL CLOSED", 0.3, 3.55, GATE_Z + 0.5, 2.6, t, GIVESUP - 0.05);
-      break;
-    }
-    case 7: {
-      if (f < Math.round(UNLUCKY_F) - 2) { // the empty classroom, the teachers relieved
-        for (let i = 0; i < 3; i++) put(out, cam, 10 + i, TEACHER(i + 1), "teach" + (i + 1), CLASS - 1.2 + i * 1.2, 0.02, 2.4 - (i % 2) * 0.6, { mode: "stand", expr: t >= STOPS - 0.07 ? "relief" : "nervous" }, t, 1.02);
-        if (t >= STOPS - 0.05) big(out, "PHEW!", CLASS, 2.6, 1.0, 1.6, t, STOPS - 0.05, "#f2e3bf", "#1e8a3a");
-        break;
-      }
-      // the road home: the girls still laughing
-      const x0 = walkX(t);
-      for (let i = 0; i < 6; i++) {
-        const x = x0 - i * 0.7, z = 0.3 - (i % 2) * 0.7;
-        const k = Math.floor(t * 8 + hh(i, 21) * 8) % 2;
-        putSide(out, cam, 340 + i, GIRL(i + 4), "r" + i, x, 0.02, z, 1, { mode: "march", phase: q2((t * 1.7 + i * 0.3) % 1), stride: 0.55, expr: k ? "laugh" : "grin" }, t, 1.12);
-        if (i % 2 === 0) card(out, "case", 400, 400, (p) => fxSuitcase(p, false), x - 0.25, 0.34, z + 0.12, 0.45, true);
-        if (i % 2 === 1) haha(out, i, x, 2.0, z, t, 0.6);
-      }
-      big(out, "HOME", x0 + 1.6, 2.4, -1.5, 1.2, t, TAKE - 0.05, "#f2e3bf", "#1f4a8a");
-      break;
-    }
-    case 8: { // the village of Nshamba laughs: first a few, then mothers, brothers, neighbours
-      const [vx, , vz] = VILLAGE;
-      for (let i = 0; i < 26; i++) {
-        const ring = 3.0 + (i % 3) * 1.25 + hh(i, 2) * 0.4, a = -1.15 + (i / 26) * 2.3;
-        const x = vx + Math.sin(a) * ring, z = vz - Math.cos(a) * ring * 0.55 + 1.5;
-        const grp = i % 4; // 0 the start, 1 mothers, 2 brothers, 3 neighbours
-        const go = [START, MOTHERS, BROTHERS, NEIGHBOURS][grp];
-        const o = grp === 1 ? { ...VILL(i * 3), dress: ["#c0453c", "#d9a441", "#7b5ac9"][i % 3], hat: "bandana" as const } : grp === 2 ? { ...VILL(2), jacket: ["#3f6fb5", "#d9a441", "#5d7a3a"][i % 3], build: "kid" as const, skin: DARK[i % 5] } : VILL(i);
-        const on = t >= go - 0.07;
-        put(out, cam, 400 + i, o, "vl" + i, x, 0.02, z, { mode: "stand", ...(on ? laughO(t, i, 1) : { expr: t >= N217 ? "stare" : "neutral" }) }, t, grp === 2 ? 1.12 : 1);
-        if (on && i % 3 === 0) haha(out, i, x, 2.1, z, t, 0.7);
-      }
-      for (let i = 0; i < 3; i++) { // the girls home from school, laughing from the start
-        const x = vx - 0.7 + i * 0.7, z = vz + 5.2;
-        put(out, cam, 360 + i, GIRL(i + 6), "gh" + i, x, 0.02, z, { mode: "stand", ...laughO(t, i) }, t, 1.12);
-      }
-      if (t < N217 - 0.05) big(out, "NSHAMBA", vx, 4.0, vz - 1, 3.0, t, NSHAMBA - 0.05, "#f2e3bf", "#1e8a3a");
-      if (t >= N217 - 0.05) big(out, "217 PEOPLE", vx, 4.0, vz - 1, 3.0, t, N217 - 0.05);
-      const who = t >= NEIGHBOURS - 0.07 ? "NEIGHBOURS" : t >= BROTHERS - 0.07 ? "BROTHERS" : t >= MOTHERS - 0.07 ? "MOTHERS" : "";
-      if (who) big(out, who, vx, 2.6, vz + 3.5, 1.8, t, t >= NEIGHBOURS - 0.07 ? NEIGHBOURS - 0.05 : t >= BROTHERS - 0.07 ? BROTHERS - 0.05 : MOTHERS - 0.05, "#fcd116", "#111111");
-      break;
-    }
-    case 9: { // aerial: the laughter reaches village after village, school after school
-      const [rx, , rz] = REGION;
-      SPOTS.forEach(([dx, dz], k) => {
-        const t0 = REACHES - 0.3 + k * 0.32;
-        if (t >= t0) {
-          const u = popK(t, t0), x = rx + dx, z = rz + dz;
-          out.fx.push({ key: "haha" + (k % 3) + "0", cw: 400, ch: 200, draw: (p) => fxHaha(p, k % 3, 0), x, y: 9 + 1.5 * Math.sin(t * 3 + k), z, w: 22 * u, h: 11 * u });
-        }
-      });
-      big(out, "14 SCHOOLS CLOSED", rx, 8, rz - 26, 24, t, CLOSE14 - 0.05);
-      if (t >= THOUSAND - 0.05) big(out, "~1,000 PEOPLE", rx, 8, rz - 6, 22, t, THOUSAND - 0.05, "#fcd116", "#111111");
-      break;
-    }
-    case 10: { // the clinic: blood, food, water... nothing
-      const q = CLINIC, nothing = t >= NOTHING - 0.07;
-      put(out, cam, 30, DOCTOR(0), "doc0", q - 1.45, 0.02, -0.3, { mode: "stand", expr: nothing ? "nervous" : "stern", wave: nothing ? 1 : undefined }, t);
-      put(out, cam, 31, DOCTOR(1), "doc1", q - 0.55, 0.02, 0.3, { mode: "stand", expr: nothing ? "shock" : "neutral", prop: nothing ? null : "paper" }, t);
-      put(out, cam, 32, DOCTOR(2), "doc2", q + 0.55, 0.02, 0.9, { mode: "stand", expr: nothing ? "nervous" : "stare" }, t);
-      card(out, "micro", 300, 400, fxMicroscope, q - 1.05, 1.15, -1.0, 0.5);
-      bed(out, cam, t, q + 1.35, -1.5, 0);
-      for (const [x, z, k] of [[q + 2.3, 0.2, 0], [q - 2.4, -1.6, 1]] as const) put(out, cam, 33 + k, GIRL(10 + k), "pt" + k, x, 0.02, z, { mode: "stand", ...laughO(t, 10 + k) }, t, 1.12);
-      pop(out, "vial", 120, 300, fxVial, q - 1.3, 2.35, 0, 0.24, t, BLOOD - 0.05);
-      pop(out, "bowl", 300, 200, fxBowl, q - 0.4, 2.35, 0, 0.5, t, FOOD - 0.05);
-      pop(out, "jug", 240, 300, fxJug, q + 0.5, 2.35, 0, 0.4, t, WATER - 0.05);
-      if (nothing) for (const [x, w] of [[-1.3, 0.5], [-0.4, 0.5], [0.5, 0.5]] as const) pop(out, "tick", 300, 300, fxCross, q + x, 2.3, 0.05, w, t, NOTHING - 0.05);
-      if (t >= NOTHING - 0.05) big(out, "NOTHING!", q - 0.4, 3.05, 0.1, 1.8, t, NOTHING - 0.05);
-      if (t >= GERM - 0.05) { pop(out, "germ", 240, 240, fxGerm, q - 0.8, 1.75, 0.7, 0.55, t, GERM - 0.05); pop(out, "x1", 300, 300, fxCross, q - 0.8, 1.75, 0.75, 0.6, t, GERM + 0.1); }
-      if (t >= POISON - 0.05) { pop(out, "poison", 200, 300, fxPoison, q + 0.35, 1.75, 0.7, 0.4, t, POISON - 0.05); pop(out, "x2", 300, 300, fxCross, q + 0.35, 1.75, 0.75, 0.6, t, POISON + 0.1); }
-      break;
-    }
-    case 11: {
-      if (f < Math.round(48.2 * FPS)) { // the stressed pupil at her desk, the class around her
-        classGirls(out, cam, t, (i) => (i === 8 ? { expr: t >= STRESS - 0.07 ? "pained" : "nervous", prop: "book" } : { expr: i % 3 ? "neutral" : "nervous", prop: i % 2 ? "book" : null }), false, 0);
-        const x = CLASS + COLS[1] - 0.27, z = ROWS[1];
-        if (t >= WHAT - 0.05 && t < STRESS) pop(out, "q", 200, 300, fxQuestion, x + 0.45, 1.6, z + 0.3, 0.3, t, WHAT - 0.05);
-        if (t >= STRESS - 0.05) { big(out, "STRESS", x, 2.3, z + 0.4, 1.1, t, STRESS - 0.05); card(out, "scrib" + q2((t * 2) % 1), 300, 200, (p) => fxScribble(p, q2((t * 2) % 1)), x, 1.42, z + 0.25, 0.42); }
-        if (t >= RULES - 0.05) big(out, "STRICT RULES", x - 0.32, 1.9, z + 0.6, 0.62, t, RULES - 0.05, "#f2e3bf", "#1f4a8a");
-        if (t >= COUNTRY - 0.05) pop(out, "flagS", 600, 400, (p) => fxFlagT(p, 0.2), x + 0.78, 1.6, z + 0.6, 0.6, t, COUNTRY - 0.05);
-        if (t >= EXPECT - 0.05) { const n = Math.min(6, 1 + Math.floor((t - EXPECT) * 8)); card(out, "books" + n, 300, 400, (p) => fxBooks(p, n), x + 0.5, 1.0, z + 0.5, 0.42); }
-        break;
-      }
-      // the group in the yard: pressure, tension, then the laugh jumps from face to face
-      const g = 6, gauge = clamp01((t - PRESSURE + 0.1) / 1.4);
-      for (let i = 0; i < g; i++) {
-        const x = -1.6 + i * 0.64, z = 0.5 + (i % 2) * 0.35;
-        const t0 = i === 0 ? SYMPTOMS - 0.07 : SPREAD + (i - 1) * 0.16;
-        const on = t >= t0;
-        put(out, cam, 500 + i, GIRL(i + 1), "gp" + i, x, 0.02, z, { mode: "stand", ...(on ? laughO(t, i) : { expr: t >= TENSION - 0.07 ? "nervous" : "neutral", look: i > 0 && t >= SPREAD - 0.3 ? -0.6 : 0 }) }, t, 1.12);
-        if (t >= TENSION - 0.05 && !on) pop(out, "sweat", 200, 200, fxSweat2, x + 0.16, 1.45, z + 0.1, 0.2, t, TENSION - 0.05);
-        if (i > 0 && t >= t0 - 0.12 && t < SEEN + 0.6) pop(out, "eyeA", 400, 120, fxSightArrow, x - 0.32, 1.25, z + 0.2, 0.34, t, t0 - 0.12);
-      }
-      for (let i = 0; i < 5; i++) put(out, cam, 520 + i, GIRL(i + 9), "gb" + i, -1.3 + i * 0.66, 0.02, -1.0, { mode: "stand", ...(t >= SEEN - 0.07 ? laughO(t, i + 9) : { expr: "nervous" }) }, t, 1.12);
-      if (t >= PRESSURE - 0.05) card(out, "gauge" + q2(gauge), 300, 300, (p) => fxGauge(p, q2(gauge)), 0, 2.35, 0.6, 0.75);
-      if (t >= PRESSURE - 0.05) big(out, "PRESSURE", 0, 3.0, 0.5, 1.4, t, PRESSURE - 0.05);
-      break;
-    }
-    case 12: { // the yawn on the bench by the hut
-      const [vx, , vz] = VILLAGE;
-      const day = Math.max(1, Math.min(16, 1 + Math.floor((t - WONTSTOP + 0.05) * 22)));
-      for (let i = 0; i < 6; i++) {
-        const x = vx - 1.85 + i * 0.74, z = vz + 2.4;
-        const t0 = i === 0 ? YAWNS - 0.07 : i === 5 ? YOU - 0.07 : WONTSTOP - 0.07 + i * 0.05;
-        const yawn = t >= t0 && (t < t0 + 0.9 || t >= WONTSTOP - 0.07);
-        put(out, cam, 600 + i, i === 2 ? GIRL(3) : VILL(i + 10), "y" + i, x, 0.02, z, { mode: "sit", expr: yawn ? "yawn" : i === 5 && t >= YAWNS ? "stare" : "neutral", look: i === 5 && t >= YAWNS && t < YOU ? -0.7 : 0, wave: yawn && i % 2 ? 1 : undefined }, t, i === 2 ? 1.12 : 1);
-      }
-      if (t >= YAWNS - 0.05 && t < IMAGINE) pop(out, "eyeY", 400, 120, (p) => { p.g.translate(400, 0); p.g.scale(-1, 1); fxSightArrow(p); }, vx + 0.0, 1.55, vz + 2.6, 1.6, t, YAWNS - 0.05);
-      if (t >= WONTSTOP - 0.05) big(out, "DAY " + day, vx, 2.65, vz + 2.6, 1.5, t, WONTSTOP - 0.05, "#f2e3bf", "#1f4a8a");
-      if (t >= YAWN - 0.05 && t < WONTSTOP - 0.05) big(out, "YAWN...", vx, 2.65, vz + 2.6, 1.5, t, YAWN - 0.05, "#f2e3bf", "#1f4a8a");
-      break;
-    }
-    case 13: { // the name: mass psychogenic illness, still happening
-      const q = CLINIC;
-      put(out, cam, 30, DOCTOR(0), "doc0", q - 1.2, 0.02, 0.3, { mode: "stand", expr: "stern", wave: 1 }, t);
-      put(out, cam, 31, DOCTOR(1), "doc1", q + 1.55, 0.02, 0.4, { mode: "stand", expr: t >= TODAY - 0.07 ? "nervous" : "neutral", prop: "paper" }, t);
-      put(out, cam, 32, DOCTOR(2), "doc2", q + 0.4, 0.02, -0.2, { mode: "stand", expr: "stare" }, t);
-      bed(out, cam, t, q + 1.35, -1.5, 1);
-      card(out, "micro", 300, 400, fxMicroscope, q - 1.05, 1.15, -1.0, 0.5);
-      panel(out, "MASS PSYCHOGENIC", "ILLNESS", q + 0.3, 2.55, 0.6, 2.4, t, PSYCHO - 0.05, "#1f4a8a");
-      if (t >= TODAY - 0.05) big(out, "STILL TODAY", q + 0.3, 3.55, 0.7, 1.9, t, TODAY - 0.05);
-      break;
-    }
-    case 14: { // the closed gate at sunset: the one cure every pupil laughs about
-      const all = t >= LAUGH - 0.1;
-      for (let i = 0; i < 16; i++) {
-        const row = i >= 8 ? 1 : 0, x = -1.9 + (i % 8) * 0.54 + row * 0.25, z = GATE_Z + 3.2 + row * 1.3 + hh(i, 5) * 0.3;
-        const o = i % 5 === 4 ? VILL(i) : GIRL(i);
-        put(out, cam, 700 + i, o, "e" + i, x, 0.02, z, { mode: "stand", ...(all || (i % 3 === 0 && t >= CURE - 0.07) ? laughO(t, i, 1) : { expr: t >= CLOSING - 0.07 ? "grin" : "smile", wave: t >= CLOSING && i % 4 === 1 ? 1 : undefined }) }, t, i % 5 === 4 ? 1 : 1.12);
-        if (all && i % 3 === 1) haha(out, i, x, 2.2, z, t, 0.7);
-      }
-      if (t >= HELPED - 0.05 && t < CLOSING - 0.05) big(out, "THE CURE?", 0.2, 4.4, GATE_Z + 0.6, 2.4, t, HELPED - 0.05, "#f2e3bf", "#1f4a8a");
-      if (t >= CLOSING - 0.05) big(out, "NO SCHOOL!", 0.2, 4.4, GATE_Z + 0.6, 2.4, t, CLOSING - 0.05, "#fcd116", "#111111");
-      break;
-    }
-  }
+  const place = s.place, ox = SX(SET[place]);
+  const fn = STAGES[place];
+  fn(out, cam, t, t0, ox);
   return out;
 };
-/** a clinic bed with two pupils sitting up, laughing (k picks who) */
-const bed = (out: Stage, cam: CamInfo, t: number, x: number, z: number, k: number) => {
-  const a = Math.floor(t * 8) % 2, b = Math.floor(t * 8 + 1) % 2;
-  const who: Sleeper[] = [{ o: GIRL(12 + k), expr: a ? "laugh" : "grin", seed: 3 }, { o: GIRL(14 + k), expr: b ? "laugh" : "grin", seed: 5 }];
-  card(out, "bed" + a + b + k, 1000, 560, (p) => fxBed(p, who, "#cfe0f0", true), x, 0.62, z, 1.9);
-  void cam;
+type StageFn = (out: Stage, cam: CamInfo, t: number, t0: number, ox: number) => void;
+const near = (t0: number, x: number) => Math.abs(t0 - x) < 0.05;
+
+const intro: StageFn = (out, cam, t, t0, ox) => {
+  if (near(t0, 0)) { // the cold open: the universe is going to end
+    crew(out, cam, t, ox, 0, 5, (k) => at(t, 1.4) && !at(t, 7.1) ? F(k % 2 ? "shock" : "nervous") : at(t, 7.1) ? F(k === 2 ? "stare" : "nervous", { look: -0.4 }) : F(k % 2 ? "smile" : "grin"));
+    if (at(t, 8.7)) pop(out, "q", 200, 300, fxQuestion, ox + 0.7, 2.75, 1.0, 0.45, t, 8.7);
+  } else if (near(t0, 9.85) || near(t0, 391.2)) { // the galaxies drift apart, the crew small on the deck
+    crew(out, cam, t, ox, 0, 6, (k) => F(at(t, t0 + 4) ? (k % 2 ? "shock" : "grin") : "stare", { look: lookAt(k, t) }));
+  } else if (near(t0, 15.45)) { // how does it end?
+    crew(out, cam, t, ox, 0, 5, (k) => at(t, 18.4) ? F(k % 2 ? "grin" : "smile") : at(t, 16.7) ? F("shock") : F("stare"));
+    if (at(t, 16.6) && !at(t, 18.4)) for (const [x, k] of [[-1.2, 0], [1.4, 1]] as const) pop(out, "q" + k, 200, 300, fxQuestion, ox + x, 2.6, 1.2, 0.4, t, 16.6 + k * 0.1);
+  } else if (near(t0, 20.2)) { // the seven endings pop up in a row
+    const T = [20.5, 22.0, 23.4, 25.1, 26.4, 28.1, 29.8];
+    T.forEach((tk, k) => pop(out, "icon" + k, 300, 380, (p) => fxIcon(p, k), ox - 3.6 + k * 1.2, 3.05, -1.4, 1.08, t, tk));
+    crew(out, cam, t, ox, 0, 6, (k) => F(k % 3 === 1 ? "shock" : "grin", { look: (k - 2.5) * -0.15 }), [[-3.6, 0.9], [-2.0, 1.2], [-0.4, 0.9], [1.2, 1.2], [2.8, 0.9], [4.0, 0.4]]);
+  } else if (near(t0, 32.2)) { // dark energy pushes everything apart
+    const e = expandAt(t);
+    for (let k = 0; k < 8; k++) {
+      const a = (k / 8) * Math.PI * 2 + 0.2, r = 46 * e;
+      out.fx.push({ key: "push", cw: 400, ch: 200, draw: fxPush, x: ox + Math.cos(a) * r, y: 6 + Math.sin(a) * r * 0.6, z: -150, w: 18, h: 9, rot: Math.atan2(Math.sin(a) * 0.6, Math.cos(a)) });
+    }
+    crew(out, cam, t, ox, 0, 5, (k) => F(at(t, 34.4) ? (k % 2 ? "shock" : "stare") : "stare", { look: lookAt(k, t) }));
+  } else if (near(t0, 38.9)) { // nobody knows what it is
+    crew(out, cam, t, ox, 0, 5, (k) => at(t, 41.0) ? F(k % 2 ? "grin" : "smile") : F("nervous", { wave: k === 1 ? 1 : undefined }));
+    if (!at(t, 41.0)) for (const [x, k] of [[-1.0, 0], [0.8, 1], [1.9, 2]] as const) pop(out, "q" + k, 200, 300, fxQuestion, ox + x, 2.55, 1.0, 0.35, t, 39.4 + k * 0.15);
+  } else if (near(t0, 44.8)) { // let's go: thrusters on
+    crew(out, cam, t, ox, 0, 6, (k) => F(k % 2 ? "laugh" : "grin", { wave: (k + Math.floor(t * 4)) % 2 }));
+    flames(out, ox, 0, t, 1.4);
+  } else if (near(t0, 400.0)) { // we don't know yet
+    crew(out, cam, t, ox, 0, 5, (k) => at(t, 402.6) ? F(k % 2 ? "grin" : "laugh") : at(t, 401.2) ? F("nervous", { wave: k === 2 ? 1 : undefined }) : F("stare"));
+    if (at(t, 401.2) && !at(t, 402.6)) pop(out, "q", 200, 300, fxQuestion, ox + 0.7, 2.6, 1.0, 0.45, t, 401.2);
+  } else { // the goodbye: everyone waves
+    crew(out, cam, t, ox, 0, 6, (k) => F(k % 2 ? "laugh" : "grin", { wave: (k + Math.floor(t * 3)) % 2 }));
+    flames(out, ox, 0, t, 1);
+  }
 };
-/** where the HA-HA bursts pop over the aerial (village / school offsets from REGION) */
-export const SPOTS: [number, number][] = [[-26, -14], [22, -20], [-8, 8], [30, 14], [-34, 22], [6, -38], [14, 30]];
-const UNLUCKY_F = UNLUCKILY * FPS;
-void bodySide; void bodyFront; void smooth; void viewOf; void fxShadow; void fxContact;
+/** thruster flames under a deck (three thrusters, like world.ts) */
+const flames = (out: Stage, x0: number, z0: number, t: number, s: number) => {
+  for (let i = 0; i < 3; i++) {
+    const a = (i / 3) * Math.PI * 2 + 0.5, fk = Math.round((Math.sin(t * 22 + i) * 0.5 + 0.5) * 3) / 3;
+    out.fx.push({ key: "flame" + fk, cw: 200, ch: 300, draw: (p) => fxFlame(p, fk), x: x0 + Math.cos(a) * 2.2, y: -1.25 - 0.7 * s, z: z0 + Math.sin(a) * 2.2, w: 0.7 * s, h: 1.05 * s });
+  }
+};
+
+const heat: StageFn = (out, cam, t, t0, ox) => {
+  if (near(t0, 48.0) || near(t0, 75.1) || near(t0, 369.3)) { // the wide view: the stars (burning out from 76 s)
+    const cold = at(t, t0 > 300 ? 371 : 82.6);
+    crew(out, cam, t, ox, 0, 5, (k) => cold ? F(k % 2 ? "nervous" : "pained", { tilt: Math.sin(t * 30 + k) * 3 }) : F(t0 < 50 ? (k % 2 ? "shock" : "stare") : "stare", { look: lookAt(k, t) }));
+    if (cold) for (let k = 0; k < 4; k++) card(out, "frost", 160, 160, fxFrost, ox - 2.4 + k * 1.5 + hh(k, 2) * 0.4, 0.3 + hh(k, 3) * 2.2, 1.6, 0.3);
+  } else if (near(t0, 52.0)) { // the cup of coffee cools; nothing flows; no engine
+    const n = at(t, 56.2) ? 0 : at(t, 55.5) ? 1 : at(t, 54.9) ? 2 : 3, wob = Math.round(((t * 1.5) % 1) * 6) / 6;
+    if (n) card(out, "steam" + n + wob, 200, 240, (p) => fxSteam(p, n, wob), ox + 1.6, 1.62, -0.3, 0.7);
+    const lv = 1 - clamp01((t - 54.7) / 1.8);
+    crew(out, cam, t, ox, 0, 4, (k) => at(t, 60.3) ? F("nervous") : at(t, 57.4) ? F("stare") : F(k === 0 ? "grin" : "smile", { look: 0.5 }),
+      [[0.3, 0.3], [-0.9, -0.3], [2.9, -0.5], [3.4, 0.6]]);
+    card(out, "thermo" + Math.round(lv * 10), 140, 400, (p) => fxThermo(p, lv), ox + 0.72, 1.15, 0.45, 0.22);
+    if (at(t, 60.3)) { pop(out, "gear", 240, 240, (p) => fxGear(p, 0.2, false), ox + 2.4, 2.35, 0.2, 0.6, t, 60.3); pop(out, "gx", 300, 300, fxCross, ox + 2.4, 2.35, 0.25, 0.7, t, 60.9); }
+  } else if (near(t0, 62.2)) { // the entropy box mixes
+    crew(out, cam, t, ox, 0, 4, (k) => at(t, 73.8) ? F(k % 2 ? "dazed" : "stare") : at(t, 70.7) ? F("stern") : at(t, 66.4) ? F(k % 2 ? "shock" : "stare", { look: 0.6 }) : F("smile", { look: 0.6 }),
+      [[-3.7, 0.2], [0.2, 0.3], [1.1, -0.4], [-4.4, -0.8]]);
+  } else { // 86.6: is it certain? no.
+    crew(out, cam, t, ox, 0, 5, (k) => at(t, 89.4) ? F(k % 2 ? "stare" : "smile") : at(t, 88.2) ? F("stern") : F("nervous", { look: lookAt(k, t) }));
+    if (at(t, 87.1) && !at(t, 88.2)) pop(out, "q", 200, 300, fxQuestion, ox + 0.4, 2.6, 1.0, 0.45, t, 87.1);
+    if (at(t, 88.2) && !at(t, 89.4)) pop(out, "nox", 300, 300, fxCross, ox + 0.2, 2.5, 1.2, 0.9, t, 88.2);
+    if (at(t, 92.3)) pop(out, "icon0", 300, 380, (p) => fxIcon(p, 0), ox + 0.1, 2.75, 0.2, 0.8, t, 92.3);
+  }
+};
+
+const MOON_Y = (x: number, z: number) => Math.sqrt(Math.max(0, 1600 - x * x - (z + 4) * (z + 4))) - 40;
+const crunch: StageFn = (out, cam, t, t0, ox) => {
+  if (near(t0, 94.6)) {
+    crew(out, cam, t, ox, 0, 5, (k) => F(k % 2 ? "shock" : "stare", { look: lookAt(k, t) }));
+  } else if (near(t0, 98.3)) { // throw a ball up: it slows, stops, falls back
+    const [bx, by, bz] = ballAt(t);
+    crew(out, cam, t, ox, 0, 4, (k) => k === 0 ? F(at(t, 103.4) ? "shock" : "grin", { wave: t > 98.7 && t < 99.4 ? 1 : undefined }) : F(at(t, 103.4) ? "shock" : "stare"),
+      [[0.45, 0.4], [-1.0, 0.8], [-2.2, 0.2], [1.8, -0.5]]);
+    void bx; void by; void bz;
+    if (at(t, 103.5) && t < 104.6) pop(out, "burst", 400, 400, (p) => fxStarBurst(p, "#ffd23e"), ox + 1.05, 0.35, 0.6, 0.6, t, 103.5);
+  } else if (near(t0, 104.9)) { // the shell grows, slows, stops, turns: dark energy weakens, gravity wins
+    const R = crunchR(t), inward = at(t, 108.9);
+    for (let k = 0; k < 8; k++) {
+      const a = (k / 8) * Math.PI * 2 + 0.3, r = R * 0.75;
+      out.fx.push({ key: inward ? "pull" : "push", cw: 400, ch: 200, draw: inward ? (p) => { p.g.save(); p.g.translate(400, 0); p.g.scale(-1, 1); fxPush(p); p.g.restore(); } : fxPush,
+        x: ox + CRUNCH_C[0] + Math.cos(a) * r, y: CRUNCH_C[1] + Math.sin(a) * r * 0.6, z: CRUNCH_C[2], w: 7, h: 3.5, rot: Math.atan2(Math.sin(a) * 0.6, Math.cos(a)) });
+    }
+    crew(out, cam, t, ox, 0, 5, (k) => F(at(t, 112.2) ? "shock" : "stare", { look: lookAt(k, t) }));
+  } else if (near(t0, 115.3) || near(t0, 374.3)) { // everything falls in: crashes, one hot point
+    floaters(out, cam, t, [[ox - 3.2, 4.8, -36], [ox + 3.4, 5.2, -37], [ox + 1.4, 4.4, -35.5]], () => F("shock"));
+    const bangs = t0 > 300 ? [375.0, 375.6] : [115.8, 117.4];
+    bangs.forEach((tb, k) => { if (t >= tb && t < tb + 1.0) pop(out, "bang" + k, 400, 400, (p) => fxStarBurst(p, k ? "#ff9ec0" : "#ffd23e", k), ox + (k ? 5 : -6), 9 + k * 2, -55, 5, t, tb); });
+    const tf = t0 > 300 ? 376.3 : 120.6;
+    if (t >= tf) pop(out, "hot", 400, 400, (p) => fxStarBurst(p, "#fff3b0"), ox, 8, -58, 12, t, tf);
+  } else if (near(t0, 121.7)) { // the DESI dome: millions of galaxies mapped; a 4.2 sigma hint
+    const spots: Slot[] = [[-3.2, 1.0], [-1.7, 1.8], [1.6, 1.4], [3.2, 0.6]];
+    spots.forEach(([dx, dz], k) => { const x = SIDE + dx, z = dz; put(out, cam, 10 + k, ASTRO(k), "astro" + k, ox + x, MOON_Y(dx, z) + 0.02, z,
+      { mode: "stand", ...(at(t, 131.4) ? F(k % 2 ? "shock" : "grin") : F("stare", { look: k < 2 ? 0.5 : -0.5, prop: k === 2 ? "paper" : null })) }, t); });
+    if (at(t, 125.8)) { const n = Math.min(160, Math.floor((t - 125.8) * 120)); card(out, "map" + Math.floor(n / 10), 500, 360, (p) => fxMap(p, Math.floor(n / 10) * 10), ox + SIDE - 0.2, 2.9, 0.6, 1.9); }
+  } else { // 135.4: possible, not settled
+    crew(out, cam, t, ox, 0, 5, (k) => at(t, 139.3) ? F(k % 2 ? "grin" : "smile", { wave: k === 2 ? 1 : undefined }) : at(t, 137.9) ? F("nervous") : F("stare"));
+  }
+};
+
+const rip: StageFn = (out, cam, t, t0, ox) => {
+  if (near(t0, 141.0)) {
+    crew(out, cam, t, ox, 0, 5, (k) => F(at(t, 142.1) ? (k % 2 ? "shock" : "grin") : "stare", { look: lookAt(k, t) }));
+  } else if (near(t0, 144.9)) { // the balloon swells, then pops
+    crew(out, cam, t, ox, 0, 4, (k) => at(t, 147.9) ? F("shock") : F(k === 0 ? "grin" : "stare", { look: 0.5 }), [[0.6, 0.5], [-0.8, 0.9], [-2.0, 0.3], [2.6, 0.4]]);
+    if (at(t, 147.9) && t < 148.4) pop(out, "pop", 400, 400, (p) => fxStarBurst(p, "#ff7ab0"), ox + 1.4, 2.2, -0.4, 1.6, t, 147.9);
+  } else if (near(t0, 148.4)) { // 2003: three physicists ask, phantom energy
+    const sci: Slot[] = [[-1.3, 0.8], [0.0, 1.1], [1.3, 0.8]];
+    sci.forEach(([dx, dz], k) => put(out, cam, 60 + k, PHYS(k), "phys" + k, ox + dx, 0.02, dz,
+      { mode: "stand", ...(at(t, 157.6) ? F(k === 1 ? "grin" : "shock") : at(t, 154.1) ? F("stare", { wave: k === 1 ? 1 : undefined }) : at(t, [150.3, 151.5, 152.4][k]) ? F("smile", { wave: t < [150.3, 151.5, 152.4][k] + 0.9 ? 1 : undefined }) : F("neutral")) }, t));
+    crew(out, cam, t, ox, 0, 2, () => F(at(t, 157.6) ? "shock" : "stare", { look: 0.4 }), [[-2.8, 0.1], [2.8, 0.1]], 0.02, [2, 3]);
+    if (at(t, 155.1) && !at(t, 157.6)) pop(out, "q", 200, 300, fxQuestion, ox + 0.5, 2.7, 1.1, 0.4, t, 155.1);
+    if (at(t, 157.6)) { const w = Math.round(((t * 1.2) % 1) * 6) / 6; pop(out, "ghost" + w, 300, 360, (p) => fxGhost(p, w), ox, 2.6 + Math.sin(t * 2) * 0.08, -0.6, 1.0, t, 157.6); }
+  } else if (near(t0, 159.4) || near(t0, 376.7)) { // the Milky Way torn apart
+    floaters(out, cam, t, [[ox - 3.4, 4.5, -17], [ox + 3.6, 4.9, -18], [ox - 1.4, 3.7, -16.5]], (k) => F(at(t, t0 > 300 ? 377 : 162.2) ? "shock" : k ? "stare" : "nervous"));
+  } else if (near(t0, 168.5)) { // stars, planets, even atoms
+    crew(out, cam, t, ox + SIDE, 5, 4, (k) => F(at(t, 169.5) ? "shock" : "stare"), [[-2.4, 1.0], [-0.8, 1.4], [0.8, 1.4], [2.4, 1.0]]);
+  } else { // 171.7: 22 billion years, an example, less likely
+    crew(out, cam, t, ox, 0, 5, (k) => at(t, 180.4) ? F(k % 2 ? "relief" : "smile") : at(t, 175.7) ? F("stare") : F(k % 2 ? "shock" : "nervous"));
+  }
+};
+
+const vacuum: StageFn = (out, cam, t, t0, ox) => {
+  if (near(t0, 182.5)) {
+    crew(out, cam, t, ox, 2, 5, (k) => F(at(t, 184.3) ? (k % 2 ? "whistle" : "stare") : "stare", { look: lookAt(k, t) }));
+  } else if (near(t0, 187.4) || near(t0, 198.9)) { // the ball in the dip; the deeper valley
+    crew(out, cam, t, ox, 2, 5, (k) => at(t, 208) ? F("shock") : at(t, 201.3) ? F(k % 2 ? "shock" : "nervous") : at(t, 191.1) ? F("stare", { look: k < 3 ? -0.6 : 0.6 }) : F("smile", { look: -0.5 }));
+    if (at(t, 189.4)) label(out, "WE ARE HERE", "#1f5ab8", ox - 5.5, 10.2, -15.5, 7, t, 189.4);
+    if (at(t, 192.3)) label(out, "LOWEST POINT", "#d8323a", ox + 11, 2.4, -15.5, 7, t, 192.3);
+  } else if (near(t0, 207.9) || near(t0, 379.3)) { // the bubble of the deeper state spreads: nothing can outrun it
+    const run = at(t, t0 > 300 ? 380.5 : 214.2), dx0 = SIDE + 1;
+    if (!run) crew(out, cam, t, ox + dx0, 10, 5, (k) => F(at(t, t0 > 300 ? 379.6 : 209.4) ? "shock" : "stare", { look: -0.6 }));
+    else for (let k = 0; k < 5; k++) {
+      const [dx, dz] = DECK[k], x = ox + dx0 + dx, z = 10 + dz;
+      const view = { side: true, mirror: cam.right.x < 0 };
+      out.places.push(person(cam, { i: 10 + k, o: ASTRO(k), okey: "astro" + k }, x, 0.02, z, view, {}, { mode: "march", phase: q2((t * 2.6 + k * 0.3) % 1), stride: 0.7, expr: "shock", blink: lidAt(t, k) }, k === 4 ? 1.12 : 1));
+      blob(out, x, 0.02, z);
+    }
+    void bubbleR;
+  } else { // 216.1: good news
+    crew(out, cam, t, ox, 2, 5, (k) => at(t, 224.1) ? F(k % 2 ? "grin" : "relief") : at(t, 219.4) ? F("smile") : F("relief_open"));
+    if (at(t, 222.2) && !at(t, 224.1)) pop(out, "tick", 300, 300, fxTick, ox + 0.6, 2.6, 3.2, 0.7, t, 222.2);
+  }
+};
+
+const bounce: StageFn = (out, cam, t, t0, ox) => {
+  if (near(t0, 227.5)) {
+    crew(out, cam, t, ox, 0, 5, (k) => F(at(t, 229.2) ? (k % 2 ? "dazed" : "stare") : "smile", { look: lookAt(k, t) }));
+  } else if (near(t0, 232.4)) { // squeeze a spring: it pushes back
+    crew(out, cam, t, ox, 0, 4, (k) => k === 0 ? F(at(t, 235.1) ? "shock" : "stern") : F(at(t, 235.3) ? "laugh" : "stare", { look: 0.5 }), [[2.7, 0.0], [0.3, 0.6], [-0.9, 0.9], [-2.0, 0.3]]);
+  } else if (near(t0, 236.9) || near(t0, 382.8)) { // the universe shrinks, bounces, expands
+    const bang = t0 > 300 ? 384.0 : 242.4;
+    crew(out, cam, t, ox, 0, 5, (k) => at(t, bang + 0.5) ? F(k % 2 ? "grin" : "laugh") : at(t, bang) ? F("shock") : F("stare", { look: lookAt(k, t) }));
+  } else if (near(t0, 251.5)) { // Penrose's chain of aeons: the deck travels along it
+    const dx = chainDeckX(t);
+    crew(out, cam, t, ox + dx, 6, 5, (k) => F(at(t, 260.8) ? (k % 2 ? "shock" : "grin") : "stare", { look: -0.4 }), DECK, 0.02, [0, 1, 2, 3, 5]);
+    put(out, cam, 62, PHYS(2), "phys2", ox + dx + 2.9, 0.02, 6.2, { mode: "stand", ...F("smile", { wave: t < 253 ? 1 : undefined }) }, t);
+    flames(out, ox + dx, 6, t, 1);
+  } else { // 263.2: is it real? not proven
+    crew(out, cam, t, ox, 0, 5, (k) => at(t, 269.2) ? F(k % 2 ? "grin" : "smile") : at(t, 264.7) ? F(k % 2 ? "dazed" : "nervous") : F("stare"));
+    if (at(t, 263.6) && !at(t, 264.7)) pop(out, "q", 200, 300, fxQuestion, ox + 0.5, 2.6, 1.0, 0.45, t, 263.6);
+  }
+};
+
+const hole: StageFn = (out, cam, t, t0, ox) => {
+  const sparks = (n: number) => { // Hawking radiation: sparks leaving the black hole
+    for (let k = 0; k < n; k++) {
+      const u = (t * 0.25 + hh(k, 4)) % 1, a = hh(k, 5) * Math.PI * 2, r = 6 + u * 16;
+      out.fx.push({ key: "spark", cw: 120, ch: 120, draw: (p) => fxSpark(p), x: ox + HOLE_C[0] + Math.cos(a) * r, y: HOLE_C[1] + Math.sin(a) * r, z: HOLE_C[2] + 2, w: 0.9 * (1 - u * 0.5), h: 0.9 * (1 - u * 0.5) });
+    }
+  };
+  if (near(t0, 272.9) || near(t0, 385.8)) {
+    crew(out, cam, t, ox, 0, 5, (k) => F(k % 2 ? "shock" : "stare", { look: lookAt(k, t) }));
+    sparks(10);
+  } else if (near(t0, 276.8)) { // Hawking: black holes slowly glow
+    crew(out, cam, t, ox, 0, 4, (k) => F(at(t, 279.3) ? (k % 2 ? "grin" : "stare") : "stare", { look: -0.3 }), [[-2.0, 0.6], [-0.8, 1.1], [1.9, 0.7], [2.9, 0.1]]);
+    put(out, cam, 63, PHYS(0), "phys0", ox + 0.5, 0.02, 1.0, { mode: "stand", ...F(at(t, 281.7) ? "grin" : "smile", { prop: "paper" }) }, t);
+    sparks(14);
+  } else if (near(t0, 283.9)) { // a black hole with the Sun's mass: 10^67 years
+    floaters(out, cam, t, [[ox - 38.5, 5.4, -21], [ox - 29.5, 5.2, -20], [ox - 34.5, 4.3, -18.5]], (k) => F(at(t, 286.9) ? "shock" : k ? "stare" : "smile"));
+    pop(out, "eq", 200, 160, fxEquals, ox - 34, 8, -50, 3, t, 284.9);
+  } else if (near(t0, 296.5)) { // the stars are gone; black holes are the last things left
+    crew(out, cam, t, ox, 0, 5, (k) => at(t, 309.0) ? F("stare") : at(t, 301.0) ? F(k % 2 ? "smile" : "stare") : F(k % 2 ? "nervous" : "pained"), DECK, 0.02, [0, 1, 2, 3, 5]);
+    put(out, cam, 64, PHYS(1), "phys1", ox + 2.8, 0.02, 0.2, { mode: "stand", ...F(at(t, 308.2) ? "nervous" : "smile", { prop: "paper" }) }, t);
+    sparks(Math.round(8 * holeK(t)));
+  } else { // 313.8: can outlive almost everything; never seen
+    crew(out, cam, t, ox, 0, 5, (k) => at(t, 322.6) ? F("stare") : at(t, 321.4) ? F("stern") : at(t, 316.7) ? F(k % 2 ? "shock" : "grin") : F("stare"));
+    if (at(t, 321.4) && !at(t, 322.6)) pop(out, "nox", 300, 300, fxCross, ox + 0.2, 2.5, 1.2, 0.9, t, 321.4);
+  }
+};
+
+const proton: StageFn = (out, cam, t, t0, ox) => {
+  if (near(t0, 324.9)) { // the one that touches you
+    crew(out, cam, t, ox, 0, 5, (k) => F(at(t, 326.4) ? (k === 2 ? "grin" : "stare") : "smile", { wave: k === 2 && at(t, 326.4) ? 1 : undefined, look: k === 2 ? 0 : 0.3 }));
+  } else if (near(t0, 329.1) || near(t0, 388.1)) { // every atom has protons; very, very slowly
+    crew(out, cam, t, ox, 0, 5, (k) => F(at(t, 333.4) ? (k % 2 ? "stare" : "dazed") : "stare", { look: lookAt(k, t) }));
+    if (at(t, 333.8) && t < 336.2) { const sx = ox + 2.6 - (t - 333.8) * 0.15; card(out, "snail", 360, 240, fxSnail, sx, 0.32, 2.2, 0.75, true); }
+  } else if (near(t0, 336.2) || near(t0, 345.9)) { // Super-Kamiokande: the boat on the water; no flash
+    const boat: Slot[] = [[-1.0, 0.25], [0.05, -0.35], [1.05, 0.3]];
+    boat.forEach(([dx, dz], k) => put(out, cam, 10 + k, ASTRO(k + 1), "astro" + (k + 1), ox + SIDE + dx, 0.06, dz,
+      { mode: "stand", ...(at(t, 346.3) && !at(t, 351.0) ? F(k % 2 ? "nervous" : "stare") : at(t, 355.1) ? F(k % 2 ? "shock" : "grin") : at(t, 342.5) ? F("stare", { look: (k - 1) * -0.5 }) : F(k === 1 ? "grin" : "smile", { prop: k === 0 ? "spyglass" : null })) }, t));
+    if (at(t, 342.8) && t < 344.6) pop(out, "ring", 400, 400, fxRing, ox + SIDE - 5, 9, -22, 7, t, 342.8);
+    if (at(t, 346.4) && t < 347.6) pop(out, "nox", 300, 300, fxCross, ox + SIDE, 2.3, 0.5, 1.0, t, 346.4);
+    // more crew waiting on a pontoon by the wall
+    crew(out, cam, t, ox + SIDE - 5.5, -2.5, 2, () => F(at(t, 346.6) ? "nervous" : "smile"), [[-0.6, 0], [0.6, 0.2]], 0.06, [4, 5]);
+  } else { // 358.2: all matter fades. Stars, planets, you.
+    crew(out, cam, t, ox, 0, 5, (k) => at(t, 363.4) ? F(k % 2 ? "shock" : "pained") : at(t, 360.0) ? F("stare", { look: -0.3 }) : F("stare"));
+    for (let k = 0; k < 6; k++) { const f2 = fadeK(t, k); if (f2 < 1 && f2 > 0) sparkle(out, k % 4, ox + ATOM_C[0] + (hh(k, 1) - 0.5) * 6, ATOM_C[1] + (hh(k, 2) - 0.5) * 4, ATOM_C[2] + 1, 0.6); }
+  }
+};
+
+/** a big label board in the 3D set: white rounded box, thick ink border, big text; 600 x 200 */
+const label = (out: Stage, s: string, col: string, x: number, y: number, z: number, w: number, t: number, t0: number) =>
+  pop(out, "label" + s, 600, 200, (p) => { const g = p.g; g.fillStyle = "#fbf8f1"; g.strokeStyle = INK; g.lineWidth = 14; g.beginPath(); g.roundRect(10, 10, 580, 180, 40); g.fill(); g.stroke(); text(p, s, 300, 108, 112, col, 540, 0); }, x, y, z, w, t, t0);
+const STAGES: Record<SetName, StageFn> = { intro, heat, crunch, rip, vacuum, bounce, hole, proton };
+void bodySide; void bodyFront; void smooth; void viewOf; void fxShadow; void fxContact; void fxBang; void THREE; void spark;
 export type { V3 };
