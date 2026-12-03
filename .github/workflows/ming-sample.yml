@@ -1,0 +1,61 @@
+name: Ming-3.0-tts voice sample
+
+on:
+  workflow_dispatch:
+    inputs:
+      text:
+        description: "Text to speak"
+        required: true
+        default: "Microwave, fridge, touchscreen, Wi-Fi, airplane wings, credit card tap, soap, elevator, QR codes, noise-cancelling headphones. How do they actually work?"
+
+permissions:
+  contents: read
+
+jobs:
+  ming:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      MING_SHA: c88c023ea6ccc08fd1e7a1d289cb6246c21deff1
+      TEXT: ${{ inputs.text }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - uses: actions/cache@v4
+        with:
+          path: ming-model
+          key: ming-3.0-tts-0.5b-v1
+      - name: Get Ming code (pinned commit)
+        run: |
+          git clone https://github.com/inclusionAI/Ming-3.0-tts.git ming
+          git -C ming checkout "$MING_SHA"
+      - name: Install
+        run: |
+          pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -r ming/requirements.txt
+      - name: Download weights
+        run: |
+          [ -f ming-model/model.safetensors ] || hf download inclusionAI/Ming-3.0-tts-0.5b --local-dir ming-model
+      - name: Samples
+        working-directory: ming
+        run: |
+          mkdir -p ../out/ming
+          run() { name=$1; shift; echo "== $name"; s=$(date +%s)
+            python infer.py --model_path ../ming-model --device cpu --no_text_normalization \
+              --language_id English --text "$TEXT" --output "../out/ming/$name.wav" "$@" \
+              && echo "$name took $(( $(date +%s) - s )) s" || echo "$name FAILED"; }
+          run 1_UK_George --task IP --ip UK_George --use_zero_spk_emb
+          run 2_design_US_narrator --task VOICE_DESIGN --use_zero_spk_emb \
+            --style "Deep, warm American male documentary narrator, curious and lively, clear diction, light smile in the voice."
+          run 3_freeform_US_narrator --task FREEFORM --use_zero_spk_emb \
+            --instruction "Speak as an energetic, curious American male science-show host with a deep warm voice and a brisk, playful pace."
+          run 4_clone_fenrir --task TTS --use_spk_emb \
+            --prompt_wav_path ../voice-ref/am_fenrir_ref.wav \
+            --prompt_text "Microwave, fridge, touchscreen, Wi-Fi, airplane wings, credit card tap, soap, elevator, QR codes, noise-cancelling headphones. How do they actually work?"
+          ls -la ../out/ming
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ming-samples
+          path: out/ming
