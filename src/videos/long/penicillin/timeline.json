@@ -1,0 +1,5477 @@
+{
+ "voice": "am_michael",
+ "chapters": [
+  {
+   "id": "ch01",
+   "title": "The messy lab",
+   "seconds": 53.228,
+   "frames": 1597,
+   "lines": [
+    {
+     "text": "In nineteen twenty-eight, a scientist went on holiday, and forgot to do the dishes.",
+     "s": 0.25,
+     "e": 5.816,
+     "words": [
+      {
+       "w": "In",
+       "key": false,
+       "s": 0.25,
+       "e": 0.477
+      },
+      {
+       "w": "nineteen",
+       "key": false,
+       "s": 0.477,
+       "e": 1.045
+      },
+      {
+       "w": "twenty-eight,",
+       "key": false,
+       "s": 1.045,
+       "e": 1.897
+      },
+      {
+       "w": "a",
+       "key": false,
+       "s": 1.897,
+       "e": 2.068
+      },
+      {
+       "w": "scientist",
+       "key": false,
+       "s": 2.068,
+       "e": 2.692
+      },
+      {
+       "w": "went",
+       "key": false,
+       "s": 2.692,
+       "e": 3.033
+      },
+      {
+       "w": "on",
+       "key": false,
+       "s": 3.033,
+       "e": 3.26
+      },
+      {
+       "w": "holiday,",
+       "key": true,
+       "s": 3.26,
+       "e": 3.828
+      },
+      {
+       "w": "and",
+       "key": false,
+       "s": 3.828,
+       "e": 4.112
+      },
+      {
+       "w": "forgot",
+       "key": false,
+       "s": 4.112,
+       "e": 4.567
+      },
+      {
+       "w": "to",
+       "key": false,
+       "s": 4.567,
+       "e": 4.794
+      },
+      {
+       "w": "do",
+       "key": false,
+       "s": 4.794,
+       "e": 5.021
+      },
+      {
+       "w": "the",
+       "key": false,
+       "s": 5.021,
+       "e": 5.305
+      },
+      {
+       "w": "dishes.",
+       "key": false,
+       "s": 5.305,
+       "e": 5.816
+      }
+     ],
+     "cards": [
+      {
+       "kind": "CARD",
+       "text": "1928",
+       "t": 3.26
+      }
+     ]
+    },
+    {
+     "text": "That mistake has saved millions of lives.",
+     "s": 6.116,
+     "e": 8.558,
+     "words": [
+      {
+       "w": "That",
+       "key": false,
+       "s": 6.116,
+       "e": 6.256
+      },
+      {
+       "w": "mistake",
+       "key": false,
+       "s": 6.256,
+       "e": 6.636
+      },
+      {
+       "w": "has",
+       "key": false,
+       "s": 6.636,
+       "e": 6.876
+      },
+      {
+       "w": "saved",
+       "key": false,
+       "s": 6.876,
+       "e": 7.216
+      },
+      {
+       "w": "millions",
+       "key": true,
+       "s": 7.216,
+       "e": 7.576
+      },
+      {
+       "w": "of",
+       "key": false,
+       "s": 7.576,
+       "e": 7.916
+      },
+      {
+       "w": "lives.",
+       "key": false,
+       "s": 7.916,
+       "e": 8.336
+      }
+     ],
+     "cards": []
+    },
+    {
+     "text": "London. St Mary's Hospital. Meet Alexander Fleming.",
+     "s": 8.858,
+     "e": 12.356,
+     "words": [
+      {
+       "w": "London.",
+       "key": false,
+       "s": 8.858,
+       "e": 9.158
+      },
+      {
+       "w": "St",
+       "key": false,
+       "s": 9.158,
+       "e": 9.458
+      },
+      {
+       "w": "Mary's",
+       "key": false,
+       "s": 9.658,
+       "e": 9.918
+      },
+      {
+       "w": "Hospital.",
+       "key": true,
+       "s": 9.918,
+       "e": 10.378
+      },
+      {
+       "w": "Meet",
+       "key": false,
+       "s": 10.978,
+       "e": 11.058
+      },
+      {
+       "w": "Alexander",
+       "key": false,
+       "s": 11.058,
+       "e": 11.738
+      },
+      {
+       "w": "Fleming.",
+       "key": true,
+       "s": 11.738,
+       "e": 12.118
+      }
+     ],
+     "cards": []
+    },
+    {
+     "text": "He studies bacteria. Mostly one kind, called staphylococcus.",
+     "s": 12.656,
+     "e": 16.864,
+     "words": [
+      {
+       "w": "He",
+       "key": false,
+       "s": 12.656,
+       "e": 12.736
+      },
+      {
+       "w": "studies",
+       "key": false,
+       "s": 12.736,
+       "e": 13.056
+      },
+      {
+       "w": "bacteria.",
+       "key": true,
+       "s": 13.056,
+       "e": 13.756
+      },
+      {
+       "w": "Mostly",
+       "key": false,
+       "s": 14.316,
+       "e": 14.596
+      },
+      {
+       "w": "one",
+       "key": false,
+       "s": 14.596,
+       "e": 14.896
+      },
+      {
+       "w": "kind,",
+       "key": false,
+       "s": 14.896,
+       "e": 15.236
+      },
+      {
+       "w": "called",
+       "key": false,
+       "s": 15.236,
+       "e": 15.596
+      },
+      {
+       "w": "staphylococcus.",
+       "key": true,
+       "s": 15.596,
+       "e": 16.636
+      }
+     ],
+     "cards": []
+    },
+    {
+     "text": "Nasty little balls that cause boils, abscesses, and deadly wound infections.",
+     "s": 17.164,
+     "e": 22.592,
+     "words": [
+      {
+       "w": "Nasty",
+       "key": false,
+       "s": 17.164,
+       "e": 17.484
+      },
+      {
+       "w": "little",
+       "key": false,
+       "s": 17.484,
+       "e": 17.864
+      },
+      {
+       "w": "balls",
+       "key": false,
+       "s": 17.864,
+       "e": 18.204
+      },
+      {
+       "w": "that",
+       "key": false,
+       "s": 18.204,
+       "e": 18.484
+      },
+      {
+       "w": "cause",
+       "key": false,
+       "s": 18.484,
+       "e": 18.764
+      },
+      {
+       "w": "boils,",
+       "key": false,
+       "s": 18.764,
+       "e": 19.304
+      },
+      {
+       "w": "abscesses,",
+       "key": true,
+       "s": 19.784,
+       "e": 20.644
+      },
+      {
+       "w": "and",
+       "key": false,
+       "s": 20.964,
+       "e": 21.044
+      },
+      {
+       "w": "deadly",
+       "key": false,
+       "s": 21.044,
+       "e": 21.384
+      },
+      {
+       "w": "wound",
+       "key": false,
+       "s": 21.384,
+       "e": 21.764
+      },
+      {
+       "w": "infections.",
+       "key": true,
+       "s": 21.764,
+       "e": 22.304
+      }
+     ],
+     "cards": []
+    },
+    {
+     "text": "And Fleming's lab? Let's just say... it's not tidy.",
+     "s": 22.892,
+     "e": 25.951,
+     "words": [
+      {
+       "w": "And",
+       "key": false,
+       "s": 22.892,
+       "e": 23.032
+      },
+      {
+       "w": "Fleming's",
+       "key": false,
+       "s": 23.032,
+       "e": 23.492
+      },
+      {
+       "w": "lab?",
+       "key": false,
+       "s": 23.492,
+       "e": 23.772
+      },
+      {
+       "w": "Let's",
+       "key": false,
+       "s": 23.972,
+       "e": 24.172
+      },
+      {
+       "w": "just",
+       "key": false,
+       "s": 24.172,
+       "e": 24.292
+      },
+      {
+       "w": "say...",
+       "key": false,
+       "s": 24.292,
+       "e": 24.632
+      },
+      {
+       "w": "it's",
+       "key": false,
+       "s": 24.892,
+       "e": 25.092
+      },
+      {
+       "w": "not",
+       "key": false,
+       "s": 25.092,
+       "e": 25.292
+      },
+      {
+       "w": "tidy.",
+       "key": true,
+       "s": 25.292,
+       "e": 25.692
+      }
+     ],
+     "cards": []
+    },
+    {
+     "text": "In the summer of nineteen twenty-eight, he leaves for a holiday.",
+     "s": 26.251,
+     "e": 29.808,
+     "words": [
+      {
+       "w": "In",
+       "key": false,
+       "s": 26.251,
+       "e": 26.439
+      },
+      {
+       "w": "the",
+       "key": false,
+       "s": 26.439,
+       "e": 26.673
+      },
+      {
+       "w": "summer",
+       "key": false,
+       "s": 26.673,
+       "e": 27.047
+      },
+      {
+       "w": "of",
+       "key": false,
+       "s": 27.047,
+       "e": 27.234
+      },
+      {
+       "w": "nineteen",
+       "key": false,
+       "s": 27.234,
+       "e": 27.702
+      },
+      {
+       "w": "twenty-eight,",
+       "key": false,
+       "s": 27.702,
+       "e": 28.404
+      },
+      {
+       "w": "he",
+       "key": false,
+       "s": 28.404,
+       "e": 28.591
+      },
+      {
+       "w": "leaves",
+       "key": false,
+       "s": 28.591,
+       "e": 28.965
+      },
+      {
+       "w": "for",
+       "key": false,
+       "s": 28.965,
+       "e": 29.199
+      },
+      {
+       "w": "a",
+       "key": false,
+       "s": 29.199,
+       "e": 29.34
+      },
+      {
+       "w": "holiday.",
+       "key": true,
+       "s": 29.34,
+       "e": 29.808
+      }
+     ],
+     "cards": []
+    },
+    {
+     "text": "On his bench, he leaves a stack of dishes, full of bacteria.",
+     "s": 30.108,
+     "e": 33.742,
+     "words": [
+      {
+       "w": "On",
+       "key": false,
+       "s": 30.108,
+       "e": 30.248
+      },
+      {
+       "w": "his",
+       "key": false,
+       "s": 30.248,
+       "e": 30.368
+      },
+      {
+       "w": "bench,",
+       "key": false,
+       "s": 30.368,
+       "e": 30.748
+      },
+      {
+       "w": "he",
+       "key": false,
+       "s": 30.908,
+       "e": 30.988
+      },
+      {
+       "w": "leaves",
+       "key": false,
+       "s": 30.988,
+       "e": 31.228
+      },
+      {
+       "w": "a",
+       "key": false,
+       "s": 31.228,
+       "e": 31.368
+      },
+      {
+       "w": "stack",
+       "key": false,
+       "s": 31.368,
+       "e": 31.608
+      },
+      {
+       "w": "of",
+       "key": false,
+       "s": 31.608,
+       "e": 31.788
+      },
+      {
+       "w": "dishes,",
+       "key": true,
+       "s": 31.788,
+       "e": 32.188
+      },
+      {
+       "w": "full",
+       "key": false,
+       "s": 32.188,
+       "e": 32.808
+      },
+      {
+       "w": "of",
+       "key": false,
+       "s": 32.808,
+       "e": 33.008
+      },
+      {
+       "w": "bacteria.",
+       "key": false,
+       "s": 33.008,
+       "e": 33.408
+      }
+     ],
+     "cards": []
+    },
+    {
+     "text": "On September third, he comes back.",
+     "s": 34.042,
+     "e": 36.008,
+     "words": [
+      {
+       "w": "On",
+       "key": false,
+       "s": 34.042,
+       "e": 34.182
+      },
+      {
+       "w": "September",
+       "key": false,
+       "s": 34.182,
+       "e": 34.522
+      },
+      {
+       "w": "third,",
+       "key": true,
+       "s": 34.522,
+       "e": 35.162
+      },
+      {
+       "w": "he",
+       "key": false,
+       "s": 35.242,
+       "e": 35.262
+      },
+      {
+       "w": "comes",
+       "key": false,
+       "s": 35.262,
+       "e": 35.502
+      },
+      {
+       "w": "back.",
+       "key": false,
+       "s": 35.502,
+       "e": 35.862
+      }
+     ],
+     "cards": [
+      {
+       "kind": "CARD",
+       "text": "SEPT 3, 1928",
+       "t": 34.522
+      }
+     ]
+    },
+    {
+     "text": "Most of the dishes look normal. Gross, but normal.",
+     "s": 36.308,
+     "e": 39.578,
+     "words": [
+      {
+       "w": "Most",
+       "key": false,
+       "s": 36.308,
+       "e": 36.508
+      },
+      {
+       "w": "of",
+       "key": false,
+       "s": 36.508,
+       "e": 36.668
+      },
+      {
+       "w": "the",
+       "key": false,
+       "s": 36.668,
+       "e": 36.768
+      },
+      {
+       "w": "dishes",
+       "key": false,
+       "s": 36.768,
+       "e": 36.988
+      },
+      {
+       "w": "look",
+       "key": false,
+       "s": 36.988,
+       "e": 37.288
+      },
+      {
+       "w": "normal.",
+       "key": true,
+       "s": 37.288,
+       "e": 37.788
+      },
+      {
+       "w": "Gross,",
+       "key": false,
+       "s": 38.468,
+       "e": 38.528
+      },
+      {
+       "w": "but",
+       "key": false,
+       "s": 38.888,
+       "e": 38.948
+      },
+      {
+       "w": "normal.",
+       "key": false,
+       "s": 38.948,
+       "e": 39.328
+      }
+     ],
+     "cards": []
+    },
+    {
+     "text": "But one dish has a visitor. A fuzzy blob of mould.",
+     "s": 39.878,
+     "e": 43.249,
+     "words": [
+      {
+       "w": "But",
+       "key": false,
+       "s": 39.878,
+       "e": 39.978
+      },
+      {
+       "w": "one",
+       "key": false,
+       "s": 39.978,
+       "e": 40.258
+      },
+      {
+       "w": "dish",
+       "key": false,
+       "s": 40.258,
+       "e": 40.498
+      },
+      {
+       "w": "has",
+       "key": false,
+       "s": 40.498,
+       "e": 40.738
+      },
+      {
+       "w": "a",
+       "key": false,
+       "s": 40.738,
+       "e": 40.878
+      },
+      {
+       "w": "visitor.",
+       "key": true,
+       "s": 40.878,
+       "e": 41.158
+      },
+      {
+       "w": "A",
+       "key": false,
+       "s": 41.658,
+       "e": 41.738
+      },
+      {
+       "w": "fuzzy",
+       "key": false,
+       "s": 41.738,
+       "e": 42.098
+      },
+      {
+       "w": "blob",
+       "key": false,
+       "s": 42.098,
+       "e": 42.498
+      },
+      {
+       "w": "of",
+       "key": false,
+       "s": 42.498,
+       "e": 42.658
+      },
+      {
+       "w": "mould.",
+       "key": true,
+       "s": 42.658,
+       "e": 42.978
+      }
+     ],
+     "cards": []
+    },
+    {
+     "text": "And all around the mould... the bacteria are gone.",
+     "s": 43.549,
+     "e": 46.546,
+     "words": [
+      {
+       "w": "And",
+       "key": false,
+       "s": 43.549,
+       "e": 43.669
+      },
+      {
+       "w": "all",
+       "key": false,
+       "s": 43.669,
+       "e": 43.93
+      },
+      {
+       "w": "around",
+       "key": false,
+       "s": 43.93,
+       "e": 44.25
+      },
+      {
+       "w": "the",
+       "key": false,
+       "s": 44.25,
+       "e": 44.39
+      },
+      {
+       "w": "mould...",
+       "key": false,
+       "s": 44.39,
+       "e": 44.729
+      },
+      {
+       "w": "the",
+       "key": false,
+       "s": 45.25,
+       "e": 45.29
+      },
+      {
+       "w": "bacteria",
+       "key": false,
+       "s": 45.29,
+       "e": 45.709
+      },
+      {
+       "w": "are",
+       "key": false,
+       "s": 45.709,
+       "e": 46.049
+      },
+      {
+       "w": "gone.",
+       "key": true,
+       "s": 46.049,
+       "e": 46.369
+      }
+     ],
+     "cards": []
+    },
+    {
+     "text": "Not hiding. Not sleeping. Dead.",
+     "s": 46.846,
+     "e": 48.872,
+     "words": [
+      {
+       "w": "Not",
+       "key": false,
+       "s": 46.846,
+       "e": 47.026
+      },
+      {
+       "w": "hiding.",
+       "key": false,
+       "s": 47.026,
+       "e": 47.426
+      },
+      {
+       "w": "Not",
+       "key": false,
+       "s": 47.766,
+       "e": 47.826
+      },
+      {
+       "w": "sleeping.",
+       "key": false,
+       "s": 47.826,
+       "e": 48.226
+      },
+      {
+       "w": "Dead.",
+       "key": true,
+       "s": 48.226,
+       "e": 48.686
+      }
+     ],
+     "cards": [
+      {
+       "kind": "CARD",
+       "text": "DEAD!",
+       "t": 48.226
+      }
+     ]
+    },
+    {
+     "text": "Fleming doesn't throw the dish away. He looks closer.",
+     "s": 49.172,
+     "e": 52.328,
+     "words": [
+      {
+       "w": "Fleming",
+       "key": false,
+       "s": 49.172,
+       "e": 49.472
+      },
+      {
+       "w": "doesn't",
+       "key": false,
+       "s": 49.472,
+       "e": 49.972
+      },
+      {
+       "w": "throw",
+       "key": false,
+       "s": 49.972,
+       "e": 50.172
+      },
+      {
+       "w": "the",
+       "key": false,
+       "s": 50.172,
+       "e": 50.352
+      },
+      {
+       "w": "dish",
+       "key": false,
+       "s": 50.352,
+       "e": 50.552
+      },
+      {
+       "w": "away.",
+       "key": false,
+       "s": 50.552,
+       "e": 50.912
+      },
+      {
+       "w": "He",
+       "key": false,
+       "s": 51.392,
+       "e": 51.472
+      },
+      {
+       "w": "looks",
+       "key": false,
+       "s": 51.472,
+       "e": 51.652
+      },
+      {
+       "w": "closer.",
+       "key": true,
+       "s": 51.652,
+       "e": 52.032
+      }
+     ],
+     "cards": []
+    }
+   ]
+  },
+  {
+   "id": "ch02",
+   "title": "Mould juice",
+   "seconds": 67.752,
+   "frames": 2033,
+   "lines": [
+    {
+     "text": "So where did the mould come from?",
+     "s": 0.25,
+     "e": 1.932,
+     "words": [
+      {
+       "w": "So",
+       "key": false,
+       "s": 0.25,
+       "e": 0.49
+      },
+      {
+       "w": "where",
+       "key": false,
+       "s": 0.49,
+       "e": 0.75
+      },
+      {
+       "w": "did",
+       "key": false,
+       "s": 0.75,
+       "e": 0.91
+      },
+      {
+       "w": "the",
+       "key": false,
+       "s": 0.91,
+       "e": 1.03
+      },
+      {
+       "w": "mould",
+       "key": false,
+       "s": 1.03,
+       "e": 1.27
+      },
+      {
+       "w": "come",
+       "key": true,
+       "s": 1.27,
+       "e": 1.59
+      },
+      {
+       "w": "from?",
+       "key": false,
+       "s": 1.59,
+       "e": 1.85
+      }
+     ],
+     "cards": []
+    },
+    {
+     "text": "Nobody knows for sure.",
+     "s": 2.232,
+     "e": 3.651,
+     "words": [
+      {
+       "w": "Nobody",
+       "key": false,
+       "s": 2.232,
+       "e": 2.572
+      },
+      {
+       "w": "knows",
+       "key": false,
+       "s": 2.572,
+       "e": 2.892
+      },
+      {
+       "w": "for",
+       "key": false,
+       "s": 2.892,
+       "e": 3.172
+      },
+      {
+       "w": "sure.",
+       "key": true,
+       "s": 3.172,
+       "e": 3.432
+      }
+     ],
+     "cards": []
+    },
+    {
+     "text": "One theory says that one floor below, another scientist was growing moulds.",
+     "s": 3.951,
+     "e": 8.962,
+     "words": [
+      {
+       "w": "One",
+       "key": false,
+       "s": 3.951,
+       "e": 4.151
+      },
+      {
+       "w": "theory",
+       "key": false,
+       "s": 4.151,
+       "e": 4.491
+      },
+      {
+       "w": "says",
+       "key": false,
+       "s": 4.491,
+       "e": 4.811
+      },
+      {
+       "w": "that",
+       "key": false,
+       "s": 4.811,
+       "e": 5.051
+      },
+      {
+       "w": "one",
+       "key": false,
+       "s": 5.051,
+       "e": 5.231
+      },
+      {
+       "w": "floor",
+       "key": false,
+       "s": 5.231,
+       "e": 5.611
+      },
+      {
+       "w": "below,",
+       "key": false,
+       "s": 5.611,
+       "e": 6.031
+      },
+      {
+       "w": "another",
+       "key": false,
+       "s": 6.631,
+       "e": 6.871
+      },
+      {
+       "w": "scientist",
+       "key": false,
+       "s": 6.871,
+       "e": 7.491
+      },
+      {
+       "w": "was",
+       "key": false,
+       "s": 7.491,
+       "e": 7.811
+      },
+      {
+       "w": "growing",
+       "key": false,
+       "s": 7.811,
+       "e": 8.191
+      },
+      {
+       "w": "moulds.",
+       "key": true,
+       "s": 8.191,
+       "e": 8.711
+      }
+     ],
+     "cards": []
+    },
+    {
+     "text": "A single spore may have floated up, and landed in the one dish left open.",
+     "s": 9.262,
+     "e": 13.704,
+     "words": [
+      {
+       "w": "A",
+       "key": false,
+       "s": 9.262,
+       "e": 9.362
+      },
+      {
+       "w": "single",
+       "key": false,
+       "s": 9.362,
+       "e": 9.702
+      },
+      {
+       "w": "spore",
+       "key": true,
+       "s": 9.702,
+       "e": 10.202
+      },
+      {
+       "w": "may",
+       "key": false,
+       "s": 10.202,
+       "e": 10.362
+      },
+      {
+       "w": "have",
+       "key": false,
+       "s": 10.362,
+       "e": 10.462
+      },
+      {
+       "w": "floated",
+       "key": false,
+       "s": 10.462,
+       "e": 10.742
+      },
+      {
+       "w": "up,",
+       "key": false,
+       "s": 10.742,
+       "e": 11.082
+      },
+      {
+       "w": "and",
+       "key": false,
+       "s": 11.082,
+       "e": 11.662
+      },
+      {
+       "w": "landed",
+       "key": false,
+       "s": 11.662,
+       "e": 12.042
+      },
+      {
+       "w": "in",
+       "key": false,
+       "s": 12.042,
+       "e": 12.282
+      },
+      {
+       "w": "the",
+       "key": false,
+       "s": 12.282,
+       "e": 12.422
+      },
+      {
+       "w": "one",
+       "key": false,
+       "s": 12.422,
+       "e": 12.642
+      },
+      {
+       "w": "dish",
+       "key": false,
+       "s": 12.642,
+       "e": 12.942
+      },
+      {
+       "w": "left",
+       "key": false,
+       "s": 12.942,
+       "e": 13.162
+      },
+      {
+       "w": "open.",
+       "key": true,
+       "s": 13.162,
+       "e": 13.562
+      }
+     ],
+     "cards": []
+    },
+    {
+     "text": "The mould was a Penicillium. A cousin of the fuzz on old bread.",
+     "s": 14.004,
+     "e": 18.21,
+     "words": [
+      {
+       "w": "The",
+       "key": false,
+       "s": 14.004,
+       "e": 14.104
+      },
+      {
+       "w": "mould",
+       "key": false,
+       "s": 14.104,
+       "e": 14.464
+      },
+      {
+       "w": "was",
+       "key": false,
+       "s": 14.464,
+       "e": 14.704
+      },
+      {
+       "w": "a",
+       "key": false,
+       "s": 14.704,
+       "e": 14.844
+      },
+      {
+       "w": "Penicillium.",
+       "key": true,
+       "s": 14.844,
+       "e": 15.604
+      },
+      {
+       "w": "A",
+       "key": false,
+       "s": 16.004,
+       "e": 16.124
+      },
+      {
+       "w": "cousin",
+       "key": false,
+       "s": 16.124,
+       "e": 16.324
+      },
+      {
+       "w": "of",
+       "key": false,
+       "s": 16.324,
+       "e": 16.604
+      },
+      {
+       "w": "the",
+       "key": false,
+       "s": 16.604,
+       "e": 16.684
+      },
+      {
+       "w": "fuzz",
+       "key": false,
+       "s": 16.684,
+       "e": 17.044
+      },
+      {
+       "w": "on",
+       "key": false,
+       "s": 17.044,
+       "e": 17.324
+      },
+      {
+       "w": "old",
+       "key": false,
+       "s": 17.324,
+       "e": 17.664
+      },
+      {
+       "w": "bread.",
+       "key": true,
+       "s": 17.664,
+       "e": 18.004
+      }
+     ],
+     "cards": []
+    },
+    {
+     "text": "Fleming grows it in a broth.",
+     "s": 18.51,
+     "e": 20.3,
+     "words": [
+      {
+       "w": "Fleming",
+       "key": false,
+       "s": 18.51,
+       "e": 18.83
+      },
+      {
+       "w": "grows",
+       "key": false,
+       "s": 18.83,
+       "e": 19.23
+      },
+      {
+       "w": "it",
+       "key": false,
+       "s": 19.23,
+       "e": 19.49
+      },
+      {
+       "w": "in",
+       "key": false,
+       "s": 19.49,
+       "e": 19.63
+      },
+      {
+       "w": "a",
+       "key": false,
+       "s": 19.63,
+       "e": 19.77
+      },
+      {
+       "w": "broth.",
+       "key": true,
+       "s": 19.77,
+       "e": 20.01
+      }
+     ],
+     "cards": []
+    },
+    {
+     "text": "The liquid kills bacteria, even when he waters it down.",
+     "s": 20.6,
+     "e": 24.064,
+     "words": [
+      {
+       "w": "The",
+       "key": false,
+       "s": 20.6,
+       "e": 20.72
+      },
+      {
+       "w": "liquid",
+       "key": false,
+       "s": 20.72,
+       "e": 21.04
+      },
+      {
+       "w": "kills",
+       "key": false,
+       "s": 21.04,
+       "e": 21.4
+      },
+      {
+       "w": "bacteria,",
+       "key": false,
+       "s": 21.4,
+       "e": 22.08
+      },
+      {
+       "w": "even",
+       "key": false,
+       "s": 22.56,
+       "e": 22.78
+      },
+      {
+       "w": "when",
+       "key": false,
+       "s": 22.78,
+       "e": 22.96
+      },
+      {
+       "w": "he",
+       "key": false,
+       "s": 22.96,
+       "e": 23.08
+      },
+      {
+       "w": "waters",
+       "key": false,
+       "s": 23.08,
+       "e": 23.32
+      },
+      {
+       "w": "it",
+       "key": false,
+       "s": 23.32,
+       "e": 23.58
+      },
+      {
+       "w": "down.",
+       "key": true,
+       "s": 23.58,
+       "e": 23.92
+      }
+     ],
+     "cards": []
+    },
+    {
+     "text": "He calls it... mould juice.",
+     "s": 24.364,
+     "e": 26.067,
+     "words": [
+      {
+       "w": "He",
+       "key": false,
+       "s": 24.364,
+       "e": 24.484
+      },
+      {
+       "w": "calls",
+       "key": false,
+       "s": 24.484,
+       "e": 24.784
+      },
+      {
+       "w": "it...",
+       "key": false,
+       "s": 24.784,
+       "e": 25.044
+      },
+      {
+       "w": "mould",
+       "key": true,
+       "s": 25.044,
+       "e": 25.404
+      },
+      {
+       "w": "juice.",
+       "key": true,
+       "s": 25.404,
+       "e": 25.744
+      }
+     ],
+     "cards": [
+      {
+       "kind": "CARD",
+       "text": "MOULD JUICE",
+       "t": 25.404
+      }
+     ]
+    },
+    {
+     "text": "Then he picks a better name. Penicillin.",
+     "s": 26.367,
+     "e": 28.707,
+     "words": [
+      {
+       "w": "Then",
+       "key": false,
+       "s": 26.367,
+       "e": 26.507
+      },
+      {
+       "w": "he",
+       "key": false,
+       "s": 26.507,
+       "e": 26.627
+      },
+      {
+       "w": "picks",
+       "key": false,
+       "s": 26.627,
+       "e": 26.827
+      },
+      {
+       "w": "a",
+       "key": false,
+       "s": 26.827,
+       "e": 27.007
+      },
+      {
+       "w": "better",
+       "key": false,
+       "s": 27.007,
+       "e": 27.207
+      },
+      {
+       "w": "name.",
+       "key": false,
+       "s": 27.207,
+       "e": 27.627
+      },
+      {
+       "w": "Penicillin.",
+       "key": true,
+       "s": 28.027,
+       "e": 28.507
+      }
+     ],
+     "cards": [
+      {
+       "kind": "CARD",
+       "text": "PENICILLIN",
+       "t": 28.027
+      }
+     ]
+    },
+    {
+     "text": "But how does a mould kill a germ?",
+     "s": 29.007,
+     "e": 30.743,
+     "words": [
+      {
+       "w": "But",
+       "key": false,
+       "s": 29.007,
+       "e": 29.107
+      },
+      {
+       "w": "how",
+       "key": false,
+       "s": 29.107,
+       "e": 29.267
+      },
+      {
+       "w": "does",
+       "key": false,
+       "s": 29.267,
+       "e": 29.407
+      },
+      {
+       "w": "a",
+       "key": false,
+       "s": 29.407,
+       "e": 29.527
+      },
+      {
+       "w": "mould",
+       "key": false,
+       "s": 29.527,
+       "e": 29.767
+      },
+      {
+       "w": "kill",
+       "key": false,
+       "s": 29.767,
+       "e": 30.067
+      },
+      {
+       "w": "a",
+       "key": false,
+       "s": 30.067,
+       "e": 30.247
+      },
+      {
+       "w": "germ?",
+       "key": true,
+       "s": 30.247,
+       "e": 30.527
+      }
+     ],
+     "cards": []
+    },
+    {
+     "text": "Picture a bacterium as a tiny water balloon, inside a brick wall.",
+     "s": 31.043,
+     "e": 35.252,
+     "words": [
+      {
+       "w": "Picture",
+       "key": false,
+       "s": 31.043,
+       "e": 31.303
+      },
+      {
+       "w": "a",
+       "key": false,
+       "s": 31.303,
+       "e": 31.503
+      },
+      {
+       "w": "bacterium",
+       "key": false,
+       "s": 31.503,
+       "e": 32.123
+      },
+      {
+       "w": "as",
+       "key": false,
+       "s": 32.123,
+       "e": 32.263
+      },
+      {
+       "w": "a",
+       "key": false,
+       "s": 32.263,
+       "e": 32.463
+      },
+      {
+       "w": "tiny",
+       "key": false,
+       "s": 32.463,
+       "e": 32.723
+      },
+      {
+       "w": "water",
+       "key": false,
+       "s": 32.723,
+       "e": 33.063
+      },
+      {
+       "w": "balloon,",
+       "key": true,
+       "s": 33.063,
+       "e": 33.483
+      },
+      {
+       "w": "inside",
+       "key": false,
+       "s": 33.483,
+       "e": 34.343
+      },
+      {
+       "w": "a",
+       "key": false,
+       "s": 34.343,
+       "e": 34.563
+      },
+      {
+       "w": "brick",
+       "key": false,
+       "s": 34.563,
+       "e": 34.723
+      },
+      {
+       "w": "wall.",
+       "key": true,
+       "s": 34.723,
+       "e": 35.103
+      }
+     ],
+     "cards": []
+    },
+    {
+     "text": "The pressure inside is high. The wall holds it in.",
+     "s": 35.552,
+     "e": 38.738,
+     "words": [
+      {
+       "w": "The",
+       "key": false,
+       "s": 35.552,
+       "e": 35.672
+      },
+      {
+       "w": "pressure",
+       "key": false,
+       "s": 35.672,
+       "e": 35.932
+      },
+      {
+       "w": "inside",
+       "key": false,
+       "s": 35.932,
+       "e": 36.472
+      },
+      {
+       "w": "is",
+       "key": false,
+       "s": 36.472,
+       "e": 36.732
+      },
+      {
+       "w": "high.",
+       "key": true,
+       "s": 36.732,
+       "e": 37.112
+      },
+      {
+       "w": "The",
+       "key": false,
+       "s": 37.572,
+       "e": 37.632
+      },
+      {
+       "w": "wall",
+       "key": false,
+       "s": 37.632,
+       "e": 37.912
+      },
+      {
+       "w": "holds",
+       "key": false,
+       "s": 37.912,
+       "e": 38.272
+      },
+      {
+       "w": "it",
+       "key": false,
+       "s": 38.272,
+       "e": 38.412
+      },
+      {
+       "w": "in.",
+       "key": false,
+       "s": 38.412,
+       "e": 38.632
+      }
+     ],
+     "cards": []
+    },
+    {
+     "text": "As the bacterium grows, it keeps adding new bricks.",
+     "s": 39.038,
+     "e": 42.279,
+     "words": [
+      {
+       "w": "As",
+       "key": false,
+       "s": 39.038,
+       "e": 39.178
+      },
+      {
+       "w": "the",
+       "key": false,
+       "s": 39.178,
+       "e": 39.318
+      },
+      {
+       "w": "bacterium",
+       "key": false,
+       "s": 39.318,
+       "e": 39.938
+      },
+      {
+       "w": "grows,",
+       "key": false,
+       "s": 39.938,
+       "e": 40.218
+      },
+      {
+       "w": "it",
+       "key": false,
+       "s": 40.738,
+       "e": 40.878
+      },
+      {
+       "w": "keeps",
+       "key": false,
+       "s": 40.878,
+       "e": 41.098
+      },
+      {
+       "w": "adding",
+       "key": false,
+       "s": 41.098,
+       "e": 41.458
+      },
+      {
+       "w": "new",
+       "key": false,
+       "s": 41.458,
+       "e": 41.718
+      },
+      {
+       "w": "bricks.",
+       "key": true,
+       "s": 41.718,
+       "e": 42.018
+      }
+     ],
+     "cards": []
+    },
+    {
+     "text": "And little workers glue those bricks together.",
+     "s": 42.579,
+     "e": 44.899,
+     "words": [
+      {
+       "w": "And",
+       "key": false,
+       "s": 42.579,
+       "e": 42.719
+      },
+      {
+       "w": "little",
+       "key": false,
+       "s": 42.719,
+       "e": 42.879
+      },
+      {
+       "w": "workers",
+       "key": false,
+       "s": 42.879,
+       "e": 43.379
+      },
+      {
+       "w": "glue",
+       "key": true,
+       "s": 43.379,
+       "e": 43.739
+      },
+      {
+       "w": "those",
+       "key": false,
+       "s": 43.739,
+       "e": 44.059
+      },
+      {
+       "w": "bricks",
+       "key": false,
+       "s": 44.059,
+       "e": 44.319
+      },
+      {
+       "w": "together.",
+       "key": false,
+       "s": 44.319,
+       "e": 44.719
+      }
+     ],
+     "cards": []
+    },
+    {
+     "text": "Penicillin jams the glue gun.",
+     "s": 45.199,
+     "e": 47.167,
+     "words": [
+      {
+       "w": "Penicillin",
+       "key": false,
+       "s": 45.199,
+       "e": 45.779
+      },
+      {
+       "w": "jams",
+       "key": true,
+       "s": 45.779,
+       "e": 46.279
+      },
+      {
+       "w": "the",
+       "key": false,
+       "s": 46.279,
+       "e": 46.559
+      },
+      {
+       "w": "glue",
+       "key": false,
+       "s": 46.559,
+       "e": 46.739
+      },
+      {
+       "w": "gun.",
+       "key": false,
+       "s": 46.739,
+       "e": 47.079
+      }
+     ],
+     "cards": []
+    },
+    {
+     "text": "The workers grab the penicillin by mistake, and they get stuck.",
+     "s": 47.467,
+     "e": 51.288,
+     "words": [
+      {
+       "w": "The",
+       "key": false,
+       "s": 47.467,
+       "e": 47.567
+      },
+      {
+       "w": "workers",
+       "key": false,
+       "s": 47.567,
+       "e": 47.967
+      },
+      {
+       "w": "grab",
+       "key": false,
+       "s": 47.967,
+       "e": 48.387
+      },
+      {
+       "w": "the",
+       "key": false,
+       "s": 48.387,
+       "e": 48.607
+      },
+      {
+       "w": "penicillin",
+       "key": false,
+       "s": 48.607,
+       "e": 49.147
+      },
+      {
+       "w": "by",
+       "key": false,
+       "s": 49.147,
+       "e": 49.407
+      },
+      {
+       "w": "mistake,",
+       "key": true,
+       "s": 49.407,
+       "e": 49.847
+      },
+      {
+       "w": "and",
+       "key": false,
+       "s": 50.427,
+       "e": 50.487
+      },
+      {
+       "w": "they",
+       "key": false,
+       "s": 50.487,
+       "e": 50.587
+      },
+      {
+       "w": "get",
+       "key": false,
+       "s": 50.587,
+       "e": 50.747
+      },
+      {
+       "w": "stuck.",
+       "key": true,
+       "s": 50.747,
+       "e": 51.087
+      }
+     ],
+     "cards": []
+    },
+    {
+     "text": "No glue. No new wall.",
+     "s": 51.588,
+     "e": 53.147,
+     "words": [
+      {
+       "w": "No",
+       "key": false,
+       "s": 51.588,
+       "e": 51.808
+      },
+      {
+       "w": "glue.",
+       "key": false,
+       "s": 51.808,
+       "e": 52.108
+      },
+      {
+       "w": "No",
+       "key": false,
+       "s": 52.348,
+       "e": 52.468
+      },
+      {
+       "w": "new",
+       "key": false,
+       "s": 52.468,
+       "e": 52.688
+      },
+      {
+       "w": "wall.",
+       "key": true,
+       "s": 52.688,
+       "e": 53.008
+      }
+     ],
+     "cards": []
+    },
+    {
+     "text": "But the bacterium keeps growing anyway.",
+     "s": 53.447,
+     "e": 55.607,
+     "words": [
+      {
+       "w": "But",
+       "key": false,
+       "s": 53.447,
+       "e": 53.547
+      },
+      {
+       "w": "the",
+       "key": false,
+       "s": 53.547,
+       "e": 53.647
+      },
+      {
+       "w": "bacterium",
+       "key": false,
+       "s": 53.647,
+       "e": 54.287
+      },
+      {
+       "w": "keeps",
+       "key": false,
+       "s": 54.287,
+       "e": 54.527
+      },
+      {
+       "w": "growing",
+       "key": true,
+       "s": 54.527,
+       "e": 54.907
+      },
+      {
+       "w": "anyway.",
+       "key": false,
+       "s": 54.907,
+       "e": 55.347
+      }
+     ],
+     "cards": []
+    },
+    {
+     "text": "The wall gets weaker... and weaker...",
+     "s": 55.907,
+     "e": 58.156,
+     "words": [
+      {
+       "w": "The",
+       "key": false,
+       "s": 55.907,
+       "e": 56.027
+      },
+      {
+       "w": "wall",
+       "key": false,
+       "s": 56.027,
+       "e": 56.307
+      },
+      {
+       "w": "gets",
+       "key": false,
+       "s": 56.307,
+       "e": 56.587
+      },
+      {
+       "w": "weaker...",
+       "key": false,
+       "s": 56.587,
+       "e": 57.007
+      },
+      {
+       "w": "and",
+       "key": false,
+       "s": 57.007,
+       "e": 57.527
+      },
+      {
+       "w": "weaker...",
+       "key": true,
+       "s": 57.527,
+       "e": 57.867
+      }
+     ],
+     "cards": []
+    },
+    {
+     "text": "And then... pop!",
+     "s": 58.756,
+     "e": 59.841,
+     "words": [
+      {
+       "w": "And",
+       "key": false,
+       "s": 58.756,
+       "e": 58.916
+      },
+      {
+       "w": "then...",
+       "key": false,
+       "s": 58.916,
+       "e": 59.176
+      },
+      {
+       "w": "pop!",
+       "key": true,
+       "s": 59.176,
+       "e": 59.576
+      }
+     ],
+     "cards": [
+      {
+       "kind": "SFX-TEXT",
+       "text": "POP!",
+       "t": 59.176
+      }
+     ]
+    },
+    {
+     "text": "And here's the clever part. Your own cells don't have a wall like that.",
+     "s": 60.441,
+     "e": 64.442,
+     "words": [
+      {
+       "w": "And",
+       "key": false,
+       "s": 60.441,
+       "e": 60.561
+      },
+      {
+       "w": "here's",
+       "key": false,
+       "s": 60.561,
+       "e": 60.861
+      },
+      {
+       "w": "the",
+       "key": false,
+       "s": 60.861,
+       "e": 61.001
+      },
+      {
+       "w": "clever",
+       "key": false,
+       "s": 61.001,
+       "e": 61.221
+      },
+      {
+       "w": "part.",
+       "key": false,
+       "s": 61.221,
+       "e": 61.681
+      },
+      {
+       "w": "Your",
+       "key": false,
+       "s": 62.181,
+       "e": 62.301
+      },
+      {
+       "w": "own",
+       "key": false,
+       "s": 62.301,
+       "e": 62.541
+      },
+      {
+       "w": "cells",
+       "key": false,
+       "s": 62.541,
+       "e": 62.881
+      },
+      {
+       "w": "don't",
+       "key": false,
+       "s": 62.881,
+       "e": 63.261
+      },
+      {
+       "w": "have",
+       "key": false,
+       "s": 63.261,
+       "e": 63.421
+      },
+      {
+       "w": "a",
+       "key": false,
+       "s": 63.421,
+       "e": 63.561
+      },
+      {
+       "w": "wall",
+       "key": false,
+       "s": 63.561,
+       "e": 63.781
+      },
+      {
+       "w": "like",
+       "key": false,
+       "s": 63.781,
+       "e": 64.061
+      },
+      {
+       "w": "that.",
+       "key": true,
+       "s": 64.061,
+       "e": 64.361
+      }
+     ],
+     "cards": []
+    },
+    {
+     "text": "So penicillin walks right past them.",
+     "s": 64.742,
+     "e": 66.852,
+     "words": [
+      {
+       "w": "So",
+       "key": false,
+       "s": 64.742,
+       "e": 64.902
+      },
+      {
+       "w": "penicillin",
+       "key": false,
+       "s": 64.902,
+       "e": 65.422
+      },
+      {
+       "w": "walks",
+       "key": false,
+       "s": 65.422,
+       "e": 65.742
+      },
+      {
+       "w": "right",
+       "key": false,
+       "s": 65.742,
+       "e": 66.082
+      },
+      {
+       "w": "past",
+       "key": true,
+       "s": 66.082,
+       "e": 66.442
+      },
+      {
+       "w": "them.",
+       "key": false,
+       "s": 66.442,
+       "e": 66.742
+      }
+     ],
+     "cards": []
+    }
+   ]
+  },
+  {
+   "id": "ch03",
+   "title": "Ten years on a shelf",
+   "seconds": 44.442,
+   "frames": 1334,
+   "lines": [
+    {
+     "text": "So Fleming has a miracle drug.",
+     "s": 0.25,
+     "e": 2.295,
+     "words": [
+      {
+       "w": "So",
+       "key": false,
+       "s": 0.25,
+       "e": 0.43
+      },
+      {
+       "w": "Fleming",
+       "key": false,
+       "s": 0.43,
+       "e": 0.81
+      },
+      {
+       "w": "has",
+       "key": false,
+       "s": 0.81,
+       "e": 1.19
+      },
+      {
+       "w": "a",
+       "key": false,
+       "s": 1.19,
+       "e": 1.37
+      },
+      {
+       "w": "miracle",
+       "key": true,
+       "s": 1.37,
+       "e": 1.69
+      },
+      {
+       "w": "drug.",
+       "key": false,
+       "s": 1.69,
+       "e": 2.13
+      }
+     ],
+     "cards": []
+    },
+    {
+     "text": "In nineteen twenty-nine, he publishes a paper.",
+     "s": 2.595,
+     "e": 5.579,
+     "words": [
+      {
+       "w": "In",
+       "key": false,
+       "s": 2.595,
+       "e": 2.816
+      },
+      {
+       "w": "nineteen",
+       "key": false,
+       "s": 2.816,
+       "e": 3.368
+      },
+      {
+       "w": "twenty-nine,",
+       "key": false,
+       "s": 3.368,
+       "e": 4.142
+      },
+      {
+       "w": "he",
+       "key": false,
+       "s": 4.142,
+       "e": 4.363
+      },
+      {
+       "w": "publishes",
+       "key": false,
+       "s": 4.363,
+       "e": 4.971
+      },
+      {
+       "w": "a",
+       "key": false,
+       "s": 4.971,
+       "e": 5.137
+      },
+      {
+       "w": "paper.",
+       "key": true,
+       "s": 5.137,
+       "e": 5.579
+      }
+     ],
+     "cards": [
+      {
+       "kind": "CARD",
+       "text": "1929",
+       "t": 5.137
+      }
+     ]
+    },
+    {
+     "text": "And then... nothing happens.",
+     "s": 5.879,
+     "e": 7.421,
+     "words": [
+      {
+       "w": "And",
+       "key": false,
+       "s": 5.879,
+       "e": 6.019
+      },
+      {
+       "w": "then...",
+       "key": false,
+       "s": 6.019,
+       "e": 6.259
+      },
+      {
+       "w": "nothing",
+       "key": true,
+       "s": 6.259,
+       "e": 6.619
+      },
+      {
+       "w": "happens.",
+       "key": false,
+       "s": 6.619,
+       "e": 7.119
+      }
+     ],
+     "cards": [
+      {
+       "kind": "CARD",
+       "text": "NOTHING!",
+       "t": 6.259
+      }
+     ]
+    },
+    {
+     "text": "Penicillin is hard to make. Even harder to purify.",
+     "s": 7.721,
+     "e": 11.387,
+     "words": [
+      {
+       "w": "Penicillin",
+       "key": false,
+       "s": 7.721,
+       "e": 8.281
+      },
+      {
+       "w": "is",
+       "key": false,
+       "s": 8.281,
+       "e": 8.461
+      },
+      {
+       "w": "hard",
+       "key": false,
+       "s": 8.461,
+       "e": 8.741
+      },
+      {
+       "w": "to",
+       "key": false,
+       "s": 8.741,
+       "e": 8.961
+      },
+      {
+       "w": "make.",
+       "key": true,
+       "s": 8.961,
+       "e": 9.281
+      },
+      {
+       "w": "Even",
+       "key": false,
+       "s": 9.761,
+       "e": 9.941
+      },
+      {
+       "w": "harder",
+       "key": false,
+       "s": 9.941,
+       "e": 10.341
+      },
+      {
+       "w": "to",
+       "key": false,
+       "s": 10.341,
+       "e": 10.601
+      },
+      {
+       "w": "purify.",
+       "key": true,
+       "s": 10.601,
+       "e": 11.221
+      }
+     ],
+     "cards": []
+    },
+    {
+     "text": "And it falls apart quickly.",
+     "s": 11.687,
+     "e": 13.273,
+     "words": [
+      {
+       "w": "And",
+       "key": false,
+       "s": 11.687,
+       "e": 11.807
+      },
+      {
+       "w": "it",
+       "key": false,
+       "s": 11.807,
+       "e": 11.907
+      },
+      {
+       "w": "falls",
+       "key": false,
+       "s": 11.907,
+       "e": 12.187
+      },
+      {
+       "w": "apart",
+       "key": false,
+       "s": 12.187,
+       "e": 12.627
+      },
+      {
+       "w": "quickly.",
+       "key": true,
+       "s": 12.627,
+       "e": 12.967
+      }
+     ],
+     "cards": []
+    },
+    {
+     "text": "Two young assistants, Stuart Craddock and Frederick Ridley, try to purify it.",
+     "s": 13.573,
+     "e": 18.285,
+     "words": [
+      {
+       "w": "Two",
+       "key": false,
+       "s": 13.573,
+       "e": 13.753
+      },
+      {
+       "w": "young",
+       "key": false,
+       "s": 13.753,
+       "e": 13.993
+      },
+      {
+       "w": "assistants,",
+       "key": false,
+       "s": 13.993,
+       "e": 14.553
+      },
+      {
+       "w": "Stuart",
+       "key": false,
+       "s": 15.013,
+       "e": 15.393
+      },
+      {
+       "w": "Craddock",
+       "key": true,
+       "s": 15.393,
+       "e": 15.793
+      },
+      {
+       "w": "and",
+       "key": false,
+       "s": 15.793,
+       "e": 16.013
+      },
+      {
+       "w": "Frederick",
+       "key": false,
+       "s": 16.013,
+       "e": 16.353
+      },
+      {
+       "w": "Ridley,",
+       "key": true,
+       "s": 16.353,
+       "e": 16.753
+      },
+      {
+       "w": "try",
+       "key": false,
+       "s": 16.993,
+       "e": 17.273
+      },
+      {
+       "w": "to",
+       "key": false,
+       "s": 17.273,
+       "e": 17.453
+      },
+      {
+       "w": "purify",
+       "key": false,
+       "s": 17.453,
+       "e": 18.013
+      },
+      {
+       "w": "it.",
+       "key": false,
+       "s": 18.013,
+       "e": 18.253
+      }
+     ],
+     "cards": []
+    },
+    {
+     "text": "They get close. But it keeps breaking down.",
+     "s": 18.585,
+     "e": 21.084,
+     "words": [
+      {
+       "w": "They",
+       "key": false,
+       "s": 18.585,
+       "e": 18.705
+      },
+      {
+       "w": "get",
+       "key": false,
+       "s": 18.705,
+       "e": 18.865
+      },
+      {
+       "w": "close.",
+       "key": false,
+       "s": 18.865,
+       "e": 19.225
+      },
+      {
+       "w": "But",
+       "key": false,
+       "s": 19.485,
+       "e": 19.725
+      },
+      {
+       "w": "it",
+       "key": false,
+       "s": 19.725,
+       "e": 19.845
+      },
+      {
+       "w": "keeps",
+       "key": false,
+       "s": 19.845,
+       "e": 20.025
+      },
+      {
+       "w": "breaking",
+       "key": false,
+       "s": 20.025,
+       "e": 20.445
+      },
+      {
+       "w": "down.",
+       "key": true,
+       "s": 20.445,
+       "e": 20.885
+      }
+     ],
+     "cards": []
+    },
+    {
+     "text": "Fleming isn't a chemist. He can't fix it either.",
+     "s": 21.384,
+     "e": 24.243,
+     "words": [
+      {
+       "w": "Fleming",
+       "key": false,
+       "s": 21.384,
+       "e": 21.664
+      },
+      {
+       "w": "isn't",
+       "key": false,
+       "s": 21.664,
+       "e": 22.064
+      },
+      {
+       "w": "a",
+       "key": false,
+       "s": 22.064,
+       "e": 22.184
+      },
+      {
+       "w": "chemist.",
+       "key": true,
+       "s": 22.184,
+       "e": 22.524
+      },
+      {
+       "w": "He",
+       "key": false,
+       "s": 22.984,
+       "e": 23.104
+      },
+      {
+       "w": "can't",
+       "key": false,
+       "s": 23.104,
+       "e": 23.444
+      },
+      {
+       "w": "fix",
+       "key": false,
+       "s": 23.444,
+       "e": 23.564
+      },
+      {
+       "w": "it",
+       "key": false,
+       "s": 23.564,
+       "e": 23.764
+      },
+      {
+       "w": "either.",
+       "key": false,
+       "s": 23.764,
+       "e": 24.004
+      }
+     ],
+     "cards": []
+    },
+    {
+     "text": "Fleming can't turn mould juice into medicine.",
+     "s": 24.543,
+     "e": 27.157,
+     "words": [
+      {
+       "w": "Fleming",
+       "key": false,
+       "s": 24.543,
+       "e": 24.803
+      },
+      {
+       "w": "can't",
+       "key": false,
+       "s": 24.803,
+       "e": 25.343
+      },
+      {
+       "w": "turn",
+       "key": false,
+       "s": 25.343,
+       "e": 25.523
+      },
+      {
+       "w": "mould",
+       "key": false,
+       "s": 25.523,
+       "e": 25.823
+      },
+      {
+       "w": "juice",
+       "key": false,
+       "s": 25.823,
+       "e": 26.203
+      },
+      {
+       "w": "into",
+       "key": false,
+       "s": 26.203,
+       "e": 26.563
+      },
+      {
+       "w": "medicine.",
+       "key": true,
+       "s": 26.563,
+       "e": 26.883
+      }
+     ],
+     "cards": []
+    },
+    {
+     "text": "For about ten years, penicillin just sits on the shelf.",
+     "s": 27.457,
+     "e": 30.794,
+     "words": [
+      {
+       "w": "For",
+       "key": false,
+       "s": 27.457,
+       "e": 27.577
+      },
+      {
+       "w": "about",
+       "key": false,
+       "s": 27.577,
+       "e": 27.817
+      },
+      {
+       "w": "ten",
+       "key": false,
+       "s": 27.817,
+       "e": 28.097
+      },
+      {
+       "w": "years,",
+       "key": true,
+       "s": 28.097,
+       "e": 28.557
+      },
+      {
+       "w": "penicillin",
+       "key": false,
+       "s": 28.997,
+       "e": 29.377
+      },
+      {
+       "w": "just",
+       "key": false,
+       "s": 29.377,
+       "e": 29.657
+      },
+      {
+       "w": "sits",
+       "key": false,
+       "s": 29.657,
+       "e": 29.957
+      },
+      {
+       "w": "on",
+       "key": false,
+       "s": 29.957,
+       "e": 30.177
+      },
+      {
+       "w": "the",
+       "key": false,
+       "s": 30.177,
+       "e": 30.297
+      },
+      {
+       "w": "shelf.",
+       "key": true,
+       "s": 30.297,
+       "e": 30.557
+      }
+     ],
+     "cards": [
+      {
+       "kind": "CARD",
+       "text": "10 YEARS",
+       "t": 30.297
+      }
+     ]
+    },
+    {
+     "text": "A cool trick in a dish. Nothing more.",
+     "s": 31.094,
+     "e": 33.442,
+     "words": [
+      {
+       "w": "A",
+       "key": false,
+       "s": 31.094,
+       "e": 31.214
+      },
+      {
+       "w": "cool",
+       "key": false,
+       "s": 31.214,
+       "e": 31.494
+      },
+      {
+       "w": "trick",
+       "key": false,
+       "s": 31.494,
+       "e": 31.734
+      },
+      {
+       "w": "in",
+       "key": false,
+       "s": 31.734,
+       "e": 31.874
+      },
+      {
+       "w": "a",
+       "key": false,
+       "s": 31.874,
+       "e": 31.974
+      },
+      {
+       "w": "dish.",
+       "key": true,
+       "s": 31.974,
+       "e": 32.294
+      },
+      {
+       "w": "Nothing",
+       "key": false,
+       "s": 32.674,
+       "e": 32.814
+      },
+      {
+       "w": "more.",
+       "key": false,
+       "s": 32.814,
+       "e": 33.314
+      }
+     ],
+     "cards": []
+    },
+    {
+     "text": "But Fleming does one smart thing. He keeps the mould alive, and shares it with other labs.",
+     "s": 33.742,
+     "e": 39.145,
+     "words": [
+      {
+       "w": "But",
+       "key": false,
+       "s": 33.742,
+       "e": 33.862
+      },
+      {
+       "w": "Fleming",
+       "key": false,
+       "s": 33.862,
+       "e": 34.182
+      },
+      {
+       "w": "does",
+       "key": false,
+       "s": 34.182,
+       "e": 34.462
+      },
+      {
+       "w": "one",
+       "key": false,
+       "s": 34.462,
+       "e": 34.742
+      },
+      {
+       "w": "smart",
+       "key": false,
+       "s": 34.742,
+       "e": 35.122
+      },
+      {
+       "w": "thing.",
+       "key": false,
+       "s": 35.122,
+       "e": 35.522
+      },
+      {
+       "w": "He",
+       "key": false,
+       "s": 35.942,
+       "e": 36.162
+      },
+      {
+       "w": "keeps",
+       "key": false,
+       "s": 36.162,
+       "e": 36.402
+      },
+      {
+       "w": "the",
+       "key": false,
+       "s": 36.402,
+       "e": 36.582
+      },
+      {
+       "w": "mould",
+       "key": false,
+       "s": 36.582,
+       "e": 36.842
+      },
+      {
+       "w": "alive,",
+       "key": true,
+       "s": 36.842,
+       "e": 37.282
+      },
+      {
+       "w": "and",
+       "key": false,
+       "s": 37.282,
+       "e": 37.622
+      },
+      {
+       "w": "shares",
+       "key": false,
+       "s": 37.622,
+       "e": 37.902
+      },
+      {
+       "w": "it",
+       "key": false,
+       "s": 37.902,
+       "e": 38.142
+      },
+      {
+       "w": "with",
+       "key": false,
+       "s": 38.142,
+       "e": 38.282
+      },
+      {
+       "w": "other",
+       "key": false,
+       "s": 38.282,
+       "e": 38.522
+      },
+      {
+       "w": "labs.",
+       "key": true,
+       "s": 38.522,
+       "e": 38.882
+      }
+     ],
+     "cards": []
+    },
+    {
+     "text": "That little jar of fuzz is about to become very important.",
+     "s": 39.444,
+     "e": 43.542,
+     "words": [
+      {
+       "w": "That",
+       "key": false,
+       "s": 39.444,
+       "e": 39.604
+      },
+      {
+       "w": "little",
+       "key": false,
+       "s": 39.604,
+       "e": 39.844
+      },
+      {
+       "w": "jar",
+       "key": false,
+       "s": 39.844,
+       "e": 40.224
+      },
+      {
+       "w": "of",
+       "key": false,
+       "s": 40.224,
+       "e": 40.404
+      },
+      {
+       "w": "fuzz",
+       "key": false,
+       "s": 40.404,
+       "e": 40.784
+      },
+      {
+       "w": "is",
+       "key": false,
+       "s": 40.784,
+       "e": 41.404
+      },
+      {
+       "w": "about",
+       "key": false,
+       "s": 41.404,
+       "e": 41.664
+      },
+      {
+       "w": "to",
+       "key": false,
+       "s": 41.664,
+       "e": 41.824
+      },
+      {
+       "w": "become",
+       "key": false,
+       "s": 41.824,
+       "e": 42.124
+      },
+      {
+       "w": "very",
+       "key": false,
+       "s": 42.124,
+       "e": 42.664
+      },
+      {
+       "w": "important.",
+       "key": true,
+       "s": 42.664,
+       "e": 43.224
+      }
+     ],
+     "cards": []
+    }
+   ]
+  },
+  {
+   "id": "ch04",
+   "title": "The Oxford team",
+   "seconds": 66.875,
+   "frames": 2007,
+   "lines": [
+    {
+     "text": "Then... Oxford.",
+     "s": 0.25,
+     "e": 1.413,
+     "words": [
+      {
+       "w": "Then...",
+       "key": false,
+       "s": 0.25,
+       "e": 0.59
+      },
+      {
+       "w": "Oxford.",
+       "key": true,
+       "s": 0.79,
+       "e": 1.17
+      }
+     ],
+     "cards": []
+    },
+    {
+     "text": "Three scientists dig up Fleming's old paper.",
+     "s": 2.013,
+     "e": 4.599,
+     "words": [
+      {
+       "w": "Three",
+       "key": false,
+       "s": 2.013,
+       "e": 2.253
+      },
+      {
+       "w": "scientists",
+       "key": false,
+       "s": 2.253,
+       "e": 2.773
+      },
+      {
+       "w": "dig",
+       "key": false,
+       "s": 2.773,
+       "e": 3.153
+      },
+      {
+       "w": "up",
+       "key": false,
+       "s": 3.153,
+       "e": 3.333
+      },
+      {
+       "w": "Fleming's",
+       "key": false,
+       "s": 3.333,
+       "e": 3.833
+      },
+      {
+       "w": "old",
+       "key": false,
+       "s": 3.833,
+       "e": 4.013
+      },
+      {
+       "w": "paper.",
+       "key": true,
+       "s": 4.013,
+       "e": 4.353
+      }
+     ],
+     "cards": []
+    },
+    {
+     "text": "Howard Florey, the boss. Ernst Chain, the chemist.",
+     "s": 4.899,
+     "e": 7.986,
+     "words": [
+      {
+       "w": "Howard",
+       "key": false,
+       "s": 4.899,
+       "e": 5.239
+      },
+      {
+       "w": "Florey,",
+       "key": true,
+       "s": 5.239,
+       "e": 5.699
+      },
+      {
+       "w": "the",
+       "key": false,
+       "s": 5.839,
+       "e": 5.859
+      },
+      {
+       "w": "boss.",
+       "key": false,
+       "s": 5.859,
+       "e": 6.139
+      },
+      {
+       "w": "Ernst",
+       "key": false,
+       "s": 6.759,
+       "e": 6.839
+      },
+      {
+       "w": "Chain,",
+       "key": true,
+       "s": 6.839,
+       "e": 7.179
+      },
+      {
+       "w": "the",
+       "key": false,
+       "s": 7.399,
+       "e": 7.479
+      },
+      {
+       "w": "chemist.",
+       "key": false,
+       "s": 7.479,
+       "e": 7.739
+      }
+     ],
+     "cards": []
+    },
+    {
+     "text": "And Norman Heatley, who could build almost anything.",
+     "s": 8.286,
+     "e": 11.345,
+     "words": [
+      {
+       "w": "And",
+       "key": false,
+       "s": 8.286,
+       "e": 8.446
+      },
+      {
+       "w": "Norman",
+       "key": false,
+       "s": 8.446,
+       "e": 8.786
+      },
+      {
+       "w": "Heatley,",
+       "key": true,
+       "s": 8.786,
+       "e": 9.346
+      },
+      {
+       "w": "who",
+       "key": false,
+       "s": 9.646,
+       "e": 9.806
+      },
+      {
+       "w": "could",
+       "key": false,
+       "s": 9.806,
+       "e": 9.986
+      },
+      {
+       "w": "build",
+       "key": false,
+       "s": 9.986,
+       "e": 10.226
+      },
+      {
+       "w": "almost",
+       "key": false,
+       "s": 10.226,
+       "e": 10.606
+      },
+      {
+       "w": "anything.",
+       "key": true,
+       "s": 10.606,
+       "e": 11.086
+      }
+     ],
+     "cards": []
+    },
+    {
+     "text": "Their big test is on May twenty-fifth, nineteen forty.",
+     "s": 11.645,
+     "e": 14.959,
+     "words": [
+      {
+       "w": "Their",
+       "key": false,
+       "s": 11.645,
+       "e": 12.008
+      },
+      {
+       "w": "big",
+       "key": false,
+       "s": 12.008,
+       "e": 12.266
+      },
+      {
+       "w": "test",
+       "key": false,
+       "s": 12.266,
+       "e": 12.577
+      },
+      {
+       "w": "is",
+       "key": false,
+       "s": 12.577,
+       "e": 12.784
+      },
+      {
+       "w": "on",
+       "key": false,
+       "s": 12.784,
+       "e": 12.991
+      },
+      {
+       "w": "May",
+       "key": false,
+       "s": 12.991,
+       "e": 13.25
+      },
+      {
+       "w": "twenty-fifth,",
+       "key": true,
+       "s": 13.25,
+       "e": 14.027
+      },
+      {
+       "w": "nineteen",
+       "key": false,
+       "s": 14.027,
+       "e": 14.544
+      },
+      {
+       "w": "forty.",
+       "key": false,
+       "s": 14.544,
+       "e": 14.959
+      }
+     ],
+     "cards": [
+      {
+       "kind": "CARD",
+       "text": "MAY 25, 1940",
+       "t": 13.25
+      }
+     ]
+    },
+    {
+     "text": "Eight mice. All given a deadly dose of bacteria.",
+     "s": 15.259,
+     "e": 18.642,
+     "words": [
+      {
+       "w": "Eight",
+       "key": false,
+       "s": 15.259,
+       "e": 15.439
+      },
+      {
+       "w": "mice.",
+       "key": true,
+       "s": 15.439,
+       "e": 15.879
+      },
+      {
+       "w": "All",
+       "key": false,
+       "s": 16.399,
+       "e": 16.559
+      },
+      {
+       "w": "given",
+       "key": false,
+       "s": 16.559,
+       "e": 16.779
+      },
+      {
+       "w": "a",
+       "key": false,
+       "s": 16.779,
+       "e": 17.019
+      },
+      {
+       "w": "deadly",
+       "key": false,
+       "s": 17.019,
+       "e": 17.279
+      },
+      {
+       "w": "dose",
+       "key": false,
+       "s": 17.279,
+       "e": 17.679
+      },
+      {
+       "w": "of",
+       "key": false,
+       "s": 17.679,
+       "e": 17.899
+      },
+      {
+       "w": "bacteria.",
+       "key": true,
+       "s": 17.899,
+       "e": 18.319
+      }
+     ],
+     "cards": []
+    },
+    {
+     "text": "Four get penicillin. Four don't.",
+     "s": 18.942,
+     "e": 21.123,
+     "words": [
+      {
+       "w": "Four",
+       "key": false,
+       "s": 18.942,
+       "e": 19.202
+      },
+      {
+       "w": "get",
+       "key": false,
+       "s": 19.202,
+       "e": 19.442
+      },
+      {
+       "w": "penicillin.",
+       "key": true,
+       "s": 19.442,
+       "e": 20.002
+      },
+      {
+       "w": "Four",
+       "key": false,
+       "s": 20.282,
+       "e": 20.582
+      },
+      {
+       "w": "don't.",
+       "key": true,
+       "s": 20.582,
+       "e": 21.082
+      }
+     ],
+     "cards": []
+    },
+    {
+     "text": "The next morning, the four without it are dead.",
+     "s": 21.423,
+     "e": 23.996,
+     "words": [
+      {
+       "w": "The",
+       "key": false,
+       "s": 21.423,
+       "e": 21.523
+      },
+      {
+       "w": "next",
+       "key": false,
+       "s": 21.523,
+       "e": 21.743
+      },
+      {
+       "w": "morning,",
+       "key": false,
+       "s": 21.743,
+       "e": 22.223
+      },
+      {
+       "w": "the",
+       "key": false,
+       "s": 22.563,
+       "e": 22.603
+      },
+      {
+       "w": "four",
+       "key": false,
+       "s": 22.603,
+       "e": 22.903
+      },
+      {
+       "w": "without",
+       "key": false,
+       "s": 22.903,
+       "e": 23.263
+      },
+      {
+       "w": "it",
+       "key": false,
+       "s": 23.263,
+       "e": 23.423
+      },
+      {
+       "w": "are",
+       "key": false,
+       "s": 23.423,
+       "e": 23.523
+      },
+      {
+       "w": "dead.",
+       "key": true,
+       "s": 23.523,
+       "e": 23.823
+      }
+     ],
+     "cards": []
+    },
+    {
+     "text": "The four with it are alive.",
+     "s": 24.296,
+     "e": 25.958,
+     "words": [
+      {
+       "w": "The",
+       "key": false,
+       "s": 24.296,
+       "e": 24.396
+      },
+      {
+       "w": "four",
+       "key": false,
+       "s": 24.396,
+       "e": 24.696
+      },
+      {
+       "w": "with",
+       "key": false,
+       "s": 24.696,
+       "e": 24.896
+      },
+      {
+       "w": "it",
+       "key": false,
+       "s": 24.896,
+       "e": 25.076
+      },
+      {
+       "w": "are",
+       "key": false,
+       "s": 25.076,
+       "e": 25.276
+      },
+      {
+       "w": "alive.",
+       "key": true,
+       "s": 25.276,
+       "e": 25.656
+      }
+     ],
+     "cards": [
+      {
+       "kind": "CARD",
+       "text": "ALIVE!",
+       "t": 25.276
+      }
+     ]
+    },
+    {
+     "text": "Now they need more. A lot more.",
+     "s": 26.258,
+     "e": 28.392,
+     "words": [
+      {
+       "w": "Now",
+       "key": false,
+       "s": 26.258,
+       "e": 26.478
+      },
+      {
+       "w": "they",
+       "key": false,
+       "s": 26.478,
+       "e": 26.678
+      },
+      {
+       "w": "need",
+       "key": false,
+       "s": 26.678,
+       "e": 26.898
+      },
+      {
+       "w": "more.",
+       "key": false,
+       "s": 26.898,
+       "e": 27.258
+      },
+      {
+       "w": "A",
+       "key": false,
+       "s": 27.598,
+       "e": 27.678
+      },
+      {
+       "w": "lot",
+       "key": true,
+       "s": 27.678,
+       "e": 27.898
+      },
+      {
+       "w": "more.",
+       "key": false,
+       "s": 27.898,
+       "e": 28.218
+      }
+     ],
+     "cards": []
+    },
+    {
+     "text": "So the lab becomes a factory.",
+     "s": 28.692,
+     "e": 30.472,
+     "words": [
+      {
+       "w": "So",
+       "key": false,
+       "s": 28.692,
+       "e": 28.852
+      },
+      {
+       "w": "the",
+       "key": false,
+       "s": 28.852,
+       "e": 28.972
+      },
+      {
+       "w": "lab",
+       "key": false,
+       "s": 28.972,
+       "e": 29.332
+      },
+      {
+       "w": "becomes",
+       "key": false,
+       "s": 29.332,
+       "e": 29.692
+      },
+      {
+       "w": "a",
+       "key": false,
+       "s": 29.692,
+       "e": 29.872
+      },
+      {
+       "w": "factory.",
+       "key": true,
+       "s": 29.872,
+       "e": 30.172
+      }
+     ],
+     "cards": []
+    },
+    {
+     "text": "They grow mould in anything flat they can find. Even hospital bedpans.",
+     "s": 30.772,
+     "e": 35.493,
+     "words": [
+      {
+       "w": "They",
+       "key": false,
+       "s": 30.772,
+       "e": 30.892
+      },
+      {
+       "w": "grow",
+       "key": false,
+       "s": 30.892,
+       "e": 31.132
+      },
+      {
+       "w": "mould",
+       "key": false,
+       "s": 31.132,
+       "e": 31.512
+      },
+      {
+       "w": "in",
+       "key": false,
+       "s": 31.512,
+       "e": 31.752
+      },
+      {
+       "w": "anything",
+       "key": false,
+       "s": 31.752,
+       "e": 32.092
+      },
+      {
+       "w": "flat",
+       "key": false,
+       "s": 32.092,
+       "e": 32.452
+      },
+      {
+       "w": "they",
+       "key": false,
+       "s": 32.452,
+       "e": 32.672
+      },
+      {
+       "w": "can",
+       "key": false,
+       "s": 32.672,
+       "e": 32.852
+      },
+      {
+       "w": "find.",
+       "key": false,
+       "s": 32.852,
+       "e": 33.272
+      },
+      {
+       "w": "Even",
+       "key": false,
+       "s": 33.832,
+       "e": 34.032
+      },
+      {
+       "w": "hospital",
+       "key": false,
+       "s": 34.032,
+       "e": 34.632
+      },
+      {
+       "w": "bedpans.",
+       "key": true,
+       "s": 34.632,
+       "e": 35.292
+      }
+     ],
+     "cards": []
+    },
+    {
+     "text": "Then Heatley designs special pottery pots, just for growing mould.",
+     "s": 35.793,
+     "e": 40.068,
+     "words": [
+      {
+       "w": "Then",
+       "key": false,
+       "s": 35.793,
+       "e": 35.973
+      },
+      {
+       "w": "Heatley",
+       "key": false,
+       "s": 35.973,
+       "e": 36.413
+      },
+      {
+       "w": "designs",
+       "key": false,
+       "s": 36.413,
+       "e": 36.813
+      },
+      {
+       "w": "special",
+       "key": false,
+       "s": 36.813,
+       "e": 37.373
+      },
+      {
+       "w": "pottery",
+       "key": true,
+       "s": 37.373,
+       "e": 37.853
+      },
+      {
+       "w": "pots,",
+       "key": false,
+       "s": 37.853,
+       "e": 38.293
+      },
+      {
+       "w": "just",
+       "key": false,
+       "s": 38.653,
+       "e": 38.893
+      },
+      {
+       "w": "for",
+       "key": false,
+       "s": 38.893,
+       "e": 39.133
+      },
+      {
+       "w": "growing",
+       "key": false,
+       "s": 39.133,
+       "e": 39.473
+      },
+      {
+       "w": "mould.",
+       "key": false,
+       "s": 39.473,
+       "e": 39.813
+      }
+     ],
+     "cards": []
+    },
+    {
+     "text": "February nineteen forty-one. Their first human patient.",
+     "s": 40.368,
+     "e": 43.993,
+     "words": [
+      {
+       "w": "February",
+       "key": false,
+       "s": 40.368,
+       "e": 40.943
+      },
+      {
+       "w": "nineteen",
+       "key": false,
+       "s": 40.943,
+       "e": 41.519
+      },
+      {
+       "w": "forty-one.",
+       "key": true,
+       "s": 41.519,
+       "e": 42.209
+      },
+      {
+       "w": "Their",
+       "key": false,
+       "s": 42.209,
+       "e": 42.612
+      },
+      {
+       "w": "first",
+       "key": false,
+       "s": 42.612,
+       "e": 43.015
+      },
+      {
+       "w": "human",
+       "key": false,
+       "s": 43.015,
+       "e": 43.418
+      },
+      {
+       "w": "patient.",
+       "key": true,
+       "s": 43.418,
+       "e": 43.993
+      }
+     ],
+     "cards": [
+      {
+       "kind": "CARD",
+       "text": "FEB 1941",
+       "t": 43.418
+      }
+     ]
+    },
+    {
+     "text": "Albert Alexander, a police officer, with a terrible infection.",
+     "s": 44.293,
+     "e": 48.184,
+     "words": [
+      {
+       "w": "Albert",
+       "key": false,
+       "s": 44.293,
+       "e": 44.613
+      },
+      {
+       "w": "Alexander,",
+       "key": true,
+       "s": 44.613,
+       "e": 45.233
+      },
+      {
+       "w": "a",
+       "key": false,
+       "s": 45.593,
+       "e": 45.633
+      },
+      {
+       "w": "police",
+       "key": false,
+       "s": 45.633,
+       "e": 45.933
+      },
+      {
+       "w": "officer,",
+       "key": false,
+       "s": 45.933,
+       "e": 46.413
+      },
+      {
+       "w": "with",
+       "key": false,
+       "s": 46.773,
+       "e": 46.893
+      },
+      {
+       "w": "a",
+       "key": false,
+       "s": 46.893,
+       "e": 47.113
+      },
+      {
+       "w": "terrible",
+       "key": false,
+       "s": 47.113,
+       "e": 47.393
+      },
+      {
+       "w": "infection.",
+       "key": true,
+       "s": 47.393,
+       "e": 47.873
+      }
+     ],
+     "cards": []
+    },
+    {
+     "text": "They inject penicillin. Within a day, he starts getting better.",
+     "s": 48.484,
+     "e": 52.207,
+     "words": [
+      {
+       "w": "They",
+       "key": false,
+       "s": 48.484,
+       "e": 48.624
+      },
+      {
+       "w": "inject",
+       "key": false,
+       "s": 48.624,
+       "e": 49.044
+      },
+      {
+       "w": "penicillin.",
+       "key": true,
+       "s": 49.044,
+       "e": 49.764
+      },
+      {
+       "w": "Within",
+       "key": false,
+       "s": 50.324,
+       "e": 50.444
+      },
+      {
+       "w": "a",
+       "key": false,
+       "s": 50.444,
+       "e": 50.604
+      },
+      {
+       "w": "day,",
+       "key": false,
+       "s": 50.604,
+       "e": 50.844
+      },
+      {
+       "w": "he",
+       "key": false,
+       "s": 50.924,
+       "e": 51.064
+      },
+      {
+       "w": "starts",
+       "key": false,
+       "s": 51.064,
+       "e": 51.284
+      },
+      {
+       "w": "getting",
+       "key": false,
+       "s": 51.284,
+       "e": 51.644
+      },
+      {
+       "w": "better.",
+       "key": true,
+       "s": 51.644,
+       "e": 52.004
+      }
+     ],
+     "cards": []
+    },
+    {
+     "text": "But then... they run out.",
+     "s": 52.507,
+     "e": 53.938,
+     "words": [
+      {
+       "w": "But",
+       "key": false,
+       "s": 52.507,
+       "e": 52.607
+      },
+      {
+       "w": "then...",
+       "key": false,
+       "s": 52.607,
+       "e": 52.947
+      },
+      {
+       "w": "they",
+       "key": false,
+       "s": 52.947,
+       "e": 53.227
+      },
+      {
+       "w": "run",
+       "key": false,
+       "s": 53.227,
+       "e": 53.467
+      },
+      {
+       "w": "out.",
+       "key": true,
+       "s": 53.467,
+       "e": 53.787
+      }
+     ],
+     "cards": []
+    },
+    {
+     "text": "They're so desperate, they collect penicillin from his urine, and inject it back in.",
+     "s": 54.238,
+     "e": 59.293,
+     "words": [
+      {
+       "w": "They're",
+       "key": false,
+       "s": 54.238,
+       "e": 54.698
+      },
+      {
+       "w": "so",
+       "key": false,
+       "s": 54.698,
+       "e": 54.902
+      },
+      {
+       "w": "desperate,",
+       "key": false,
+       "s": 54.902,
+       "e": 55.515
+      },
+      {
+       "w": "they",
+       "key": false,
+       "s": 55.515,
+       "e": 55.821
+      },
+      {
+       "w": "collect",
+       "key": false,
+       "s": 55.821,
+       "e": 56.281
+      },
+      {
+       "w": "penicillin",
+       "key": false,
+       "s": 56.281,
+       "e": 56.894
+      },
+      {
+       "w": "from",
+       "key": false,
+       "s": 56.894,
+       "e": 57.2
+      },
+      {
+       "w": "his",
+       "key": false,
+       "s": 57.2,
+       "e": 57.455
+      },
+      {
+       "w": "urine,",
+       "key": true,
+       "s": 57.455,
+       "e": 57.864
+      },
+      {
+       "w": "and",
+       "key": false,
+       "s": 57.864,
+       "e": 58.119
+      },
+      {
+       "w": "inject",
+       "key": false,
+       "s": 58.119,
+       "e": 58.528
+      },
+      {
+       "w": "it",
+       "key": false,
+       "s": 58.528,
+       "e": 58.732
+      },
+      {
+       "w": "back",
+       "key": false,
+       "s": 58.732,
+       "e": 59.038
+      },
+      {
+       "w": "in.",
+       "key": true,
+       "s": 59.038,
+       "e": 59.293
+      }
+     ],
+     "cards": [
+      {
+       "kind": "SFX-TEXT",
+       "text": "EW!",
+       "t": 59.038
+      }
+     ]
+    },
+    {
+     "text": "It's not enough. In March, Albert Alexander dies.",
+     "s": 59.593,
+     "e": 63.023,
+     "words": [
+      {
+       "w": "It's",
+       "key": false,
+       "s": 59.593,
+       "e": 59.773
+      },
+      {
+       "w": "not",
+       "key": false,
+       "s": 59.773,
+       "e": 59.933
+      },
+      {
+       "w": "enough.",
+       "key": true,
+       "s": 59.933,
+       "e": 60.273
+      },
+      {
+       "w": "In",
+       "key": false,
+       "s": 60.813,
+       "e": 60.913
+      },
+      {
+       "w": "March,",
+       "key": false,
+       "s": 60.913,
+       "e": 61.253
+      },
+      {
+       "w": "Albert",
+       "key": false,
+       "s": 61.533,
+       "e": 61.693
+      },
+      {
+       "w": "Alexander",
+       "key": false,
+       "s": 61.693,
+       "e": 62.213
+      },
+      {
+       "w": "dies.",
+       "key": true,
+       "s": 62.213,
+       "e": 62.673
+      }
+     ],
+     "cards": []
+    },
+    {
+     "text": "The drug worked. There just wasn't enough of it.",
+     "s": 63.323,
+     "e": 65.975,
+     "words": [
+      {
+       "w": "The",
+       "key": false,
+       "s": 63.323,
+       "e": 63.423
+      },
+      {
+       "w": "drug",
+       "key": false,
+       "s": 63.423,
+       "e": 63.723
+      },
+      {
+       "w": "worked.",
+       "key": true,
+       "s": 63.723,
+       "e": 64.223
+      },
+      {
+       "w": "There",
+       "key": false,
+       "s": 64.663,
+       "e": 64.723
+      },
+      {
+       "w": "just",
+       "key": false,
+       "s": 64.723,
+       "e": 64.943
+      },
+      {
+       "w": "wasn't",
+       "key": false,
+       "s": 64.943,
+       "e": 65.403
+      },
+      {
+       "w": "enough",
+       "key": false,
+       "s": 65.403,
+       "e": 65.583
+      },
+      {
+       "w": "of",
+       "key": false,
+       "s": 65.583,
+       "e": 65.803
+      },
+      {
+       "w": "it.",
+       "key": true,
+       "s": 65.803,
+       "e": 65.943
+      }
+     ],
+     "cards": []
+    }
+   ]
+  },
+  {
+   "id": "ch05",
+   "title": "The melon",
+   "seconds": 38.02,
+   "frames": 1141,
+   "lines": [
+    {
+     "text": "Meanwhile, the world is at war. And war means wounds.",
+     "s": 0.25,
+     "e": 3.813,
+     "words": [
+      {
+       "w": "Meanwhile,",
+       "key": false,
+       "s": 0.25,
+       "e": 0.69
+      },
+      {
+       "w": "the",
+       "key": false,
+       "s": 0.97,
+       "e": 0.99
+      },
+      {
+       "w": "world",
+       "key": false,
+       "s": 0.99,
+       "e": 1.19
+      },
+      {
+       "w": "is",
+       "key": false,
+       "s": 1.19,
+       "e": 1.39
+      },
+      {
+       "w": "at",
+       "key": false,
+       "s": 1.39,
+       "e": 1.53
+      },
+      {
+       "w": "war.",
+       "key": true,
+       "s": 1.53,
+       "e": 1.89
+      },
+      {
+       "w": "And",
+       "key": false,
+       "s": 2.39,
+       "e": 2.45
+      },
+      {
+       "w": "war",
+       "key": false,
+       "s": 2.45,
+       "e": 2.69
+      },
+      {
+       "w": "means",
+       "key": false,
+       "s": 2.69,
+       "e": 3.05
+      },
+      {
+       "w": "wounds.",
+       "key": true,
+       "s": 3.05,
+       "e": 3.43
+      }
+     ],
+     "cards": []
+    },
+    {
+     "text": "Back then, even a small cut could turn into a deadly infection.",
+     "s": 4.113,
+     "e": 7.76,
+     "words": [
+      {
+       "w": "Back",
+       "key": false,
+       "s": 4.113,
+       "e": 4.273
+      },
+      {
+       "w": "then,",
+       "key": false,
+       "s": 4.273,
+       "e": 4.633
+      },
+      {
+       "w": "even",
+       "key": false,
+       "s": 4.813,
+       "e": 4.993
+      },
+      {
+       "w": "a",
+       "key": false,
+       "s": 4.993,
+       "e": 5.153
+      },
+      {
+       "w": "small",
+       "key": false,
+       "s": 5.153,
+       "e": 5.453
+      },
+      {
+       "w": "cut",
+       "key": false,
+       "s": 5.453,
+       "e": 5.753
+      },
+      {
+       "w": "could",
+       "key": false,
+       "s": 5.753,
+       "e": 5.973
+      },
+      {
+       "w": "turn",
+       "key": false,
+       "s": 5.973,
+       "e": 6.293
+      },
+      {
+       "w": "into",
+       "key": false,
+       "s": 6.293,
+       "e": 6.533
+      },
+      {
+       "w": "a",
+       "key": false,
+       "s": 6.533,
+       "e": 6.733
+      },
+      {
+       "w": "deadly",
+       "key": false,
+       "s": 6.733,
+       "e": 6.973
+      },
+      {
+       "w": "infection.",
+       "key": true,
+       "s": 6.973,
+       "e": 7.493
+      }
+     ],
+     "cards": []
+    },
+    {
+     "text": "Florey and Heatley fly to America.",
+     "s": 8.06,
+     "e": 10.279,
+     "words": [
+      {
+       "w": "Florey",
+       "key": false,
+       "s": 8.06,
+       "e": 8.48
+      },
+      {
+       "w": "and",
+       "key": false,
+       "s": 8.48,
+       "e": 8.72
+      },
+      {
+       "w": "Heatley",
+       "key": false,
+       "s": 8.72,
+       "e": 9.1
+      },
+      {
+       "w": "fly",
+       "key": false,
+       "s": 9.1,
+       "e": 9.36
+      },
+      {
+       "w": "to",
+       "key": false,
+       "s": 9.36,
+       "e": 9.62
+      },
+      {
+       "w": "America.",
+       "key": true,
+       "s": 9.62,
+       "e": 9.96
+      }
+     ],
+     "cards": []
+    },
+    {
+     "text": "In Peoria, Illinois, a government lab helps them grow mould in giant tanks.",
+     "s": 10.579,
+     "e": 15.672,
+     "words": [
+      {
+       "w": "In",
+       "key": false,
+       "s": 10.579,
+       "e": 10.74
+      },
+      {
+       "w": "Peoria,",
+       "key": false,
+       "s": 10.74,
+       "e": 11.24
+      },
+      {
+       "w": "Illinois,",
+       "key": false,
+       "s": 11.46,
+       "e": 11.8
+      },
+      {
+       "w": "a",
+       "key": false,
+       "s": 12.459,
+       "e": 12.519
+      },
+      {
+       "w": "government",
+       "key": false,
+       "s": 12.519,
+       "e": 12.82
+      },
+      {
+       "w": "lab",
+       "key": false,
+       "s": 12.82,
+       "e": 13.24
+      },
+      {
+       "w": "helps",
+       "key": false,
+       "s": 13.24,
+       "e": 13.56
+      },
+      {
+       "w": "them",
+       "key": false,
+       "s": 13.56,
+       "e": 13.779
+      },
+      {
+       "w": "grow",
+       "key": false,
+       "s": 13.779,
+       "e": 14.019
+      },
+      {
+       "w": "mould",
+       "key": false,
+       "s": 14.019,
+       "e": 14.4
+      },
+      {
+       "w": "in",
+       "key": false,
+       "s": 14.4,
+       "e": 14.68
+      },
+      {
+       "w": "giant",
+       "key": false,
+       "s": 14.68,
+       "e": 15.0
+      },
+      {
+       "w": "tanks.",
+       "key": true,
+       "s": 15.0,
+       "e": 15.42
+      }
+     ],
+     "cards": []
+    },
+    {
+     "text": "And everyone hunts for a better mould.",
+     "s": 15.972,
+     "e": 18.049,
+     "words": [
+      {
+       "w": "And",
+       "key": false,
+       "s": 15.972,
+       "e": 16.092
+      },
+      {
+       "w": "everyone",
+       "key": false,
+       "s": 16.092,
+       "e": 16.512
+      },
+      {
+       "w": "hunts",
+       "key": false,
+       "s": 16.512,
+       "e": 16.812
+      },
+      {
+       "w": "for",
+       "key": false,
+       "s": 16.812,
+       "e": 17.092
+      },
+      {
+       "w": "a",
+       "key": false,
+       "s": 17.092,
+       "e": 17.232
+      },
+      {
+       "w": "better",
+       "key": true,
+       "s": 17.232,
+       "e": 17.452
+      },
+      {
+       "w": "mould.",
+       "key": false,
+       "s": 17.452,
+       "e": 17.792
+      }
+     ],
+     "cards": []
+    },
+    {
+     "text": "The winner? A mouldy cantaloupe, from a Peoria market.",
+     "s": 18.349,
+     "e": 21.598,
+     "words": [
+      {
+       "w": "The",
+       "key": false,
+       "s": 18.349,
+       "e": 18.449
+      },
+      {
+       "w": "winner?",
+       "key": false,
+       "s": 18.449,
+       "e": 18.749
+      },
+      {
+       "w": "A",
+       "key": false,
+       "s": 19.149,
+       "e": 19.229
+      },
+      {
+       "w": "mouldy",
+       "key": false,
+       "s": 19.229,
+       "e": 19.729
+      },
+      {
+       "w": "cantaloupe,",
+       "key": true,
+       "s": 19.729,
+       "e": 20.409
+      },
+      {
+       "w": "from",
+       "key": false,
+       "s": 20.409,
+       "e": 20.549
+      },
+      {
+       "w": "a",
+       "key": false,
+       "s": 20.549,
+       "e": 20.649
+      },
+      {
+       "w": "Peoria",
+       "key": false,
+       "s": 20.649,
+       "e": 21.009
+      },
+      {
+       "w": "market.",
+       "key": true,
+       "s": 21.009,
+       "e": 21.429
+      }
+     ],
+     "cards": [
+      {
+       "kind": "CARD",
+       "text": "PEORIA",
+       "t": 21.009
+      }
+     ]
+    },
+    {
+     "text": "That melon's mould makes far more penicillin.",
+     "s": 21.898,
+     "e": 24.663,
+     "words": [
+      {
+       "w": "That",
+       "key": false,
+       "s": 21.898,
+       "e": 22.038
+      },
+      {
+       "w": "melon's",
+       "key": false,
+       "s": 22.038,
+       "e": 22.538
+      },
+      {
+       "w": "mould",
+       "key": false,
+       "s": 22.538,
+       "e": 22.878
+      },
+      {
+       "w": "makes",
+       "key": false,
+       "s": 22.878,
+       "e": 23.298
+      },
+      {
+       "w": "far",
+       "key": false,
+       "s": 23.298,
+       "e": 23.658
+      },
+      {
+       "w": "more",
+       "key": false,
+       "s": 23.658,
+       "e": 23.898
+      },
+      {
+       "w": "penicillin.",
+       "key": true,
+       "s": 23.898,
+       "e": 24.538
+      }
+     ],
+     "cards": []
+    },
+    {
+     "text": "Factories scale up fast.",
+     "s": 24.963,
+     "e": 26.56,
+     "words": [
+      {
+       "w": "Factories",
+       "key": false,
+       "s": 24.963,
+       "e": 25.443
+      },
+      {
+       "w": "scale",
+       "key": false,
+       "s": 25.443,
+       "e": 25.763
+      },
+      {
+       "w": "up",
+       "key": false,
+       "s": 25.763,
+       "e": 25.983
+      },
+      {
+       "w": "fast.",
+       "key": true,
+       "s": 25.983,
+       "e": 26.263
+      }
+     ],
+     "cards": []
+    },
+    {
+     "text": "By D-Day, in June nineteen forty-four...",
+     "s": 26.86,
+     "e": 29.53,
+     "words": [
+      {
+       "w": "By",
+       "key": false,
+       "s": 26.86,
+       "e": 27.02
+      },
+      {
+       "w": "D-Day,",
+       "key": false,
+       "s": 27.02,
+       "e": 27.24
+      },
+      {
+       "w": "in",
+       "key": false,
+       "s": 27.24,
+       "e": 27.48
+      },
+      {
+       "w": "June",
+       "key": false,
+       "s": 27.48,
+       "e": 27.86
+      },
+      {
+       "w": "nineteen",
+       "key": false,
+       "s": 27.86,
+       "e": 28.14
+      },
+      {
+       "w": "forty-four...",
+       "key": false,
+       "s": 28.14,
+       "e": 29.08
+      }
+     ],
+     "cards": [
+      {
+       "kind": "CARD",
+       "text": "D-DAY 1944",
+       "t": 26.86
+      }
+     ]
+    },
+    {
+     "text": "two point three million doses are ready for the invasion.",
+     "s": 30.13,
+     "e": 33.752,
+     "words": [
+      {
+       "w": "two",
+       "key": false,
+       "s": 30.13,
+       "e": 30.396
+      },
+      {
+       "w": "point",
+       "key": false,
+       "s": 30.396,
+       "e": 30.769
+      },
+      {
+       "w": "three",
+       "key": false,
+       "s": 30.769,
+       "e": 31.142
+      },
+      {
+       "w": "million",
+       "key": true,
+       "s": 31.142,
+       "e": 31.621
+      },
+      {
+       "w": "doses",
+       "key": false,
+       "s": 31.621,
+       "e": 31.994
+      },
+      {
+       "w": "are",
+       "key": false,
+       "s": 31.994,
+       "e": 32.261
+      },
+      {
+       "w": "ready",
+       "key": false,
+       "s": 32.261,
+       "e": 32.634
+      },
+      {
+       "w": "for",
+       "key": false,
+       "s": 32.634,
+       "e": 32.9
+      },
+      {
+       "w": "the",
+       "key": false,
+       "s": 32.9,
+       "e": 33.166
+      },
+      {
+       "w": "invasion.",
+       "key": false,
+       "s": 33.166,
+       "e": 33.752
+      }
+     ],
+     "cards": [
+      {
+       "kind": "CARD",
+       "text": "2.3 MILLION DOSES",
+       "t": 31.142
+      }
+     ]
+    },
+    {
+     "text": "Wounds that used to kill soldiers... now heal.",
+     "s": 34.052,
+     "e": 37.12,
+     "words": [
+      {
+       "w": "Wounds",
+       "key": false,
+       "s": 34.052,
+       "e": 34.452
+      },
+      {
+       "w": "that",
+       "key": false,
+       "s": 34.452,
+       "e": 34.632
+      },
+      {
+       "w": "used",
+       "key": false,
+       "s": 34.632,
+       "e": 34.832
+      },
+      {
+       "w": "to",
+       "key": false,
+       "s": 34.832,
+       "e": 35.012
+      },
+      {
+       "w": "kill",
+       "key": false,
+       "s": 35.012,
+       "e": 35.212
+      },
+      {
+       "w": "soldiers...",
+       "key": true,
+       "s": 35.212,
+       "e": 35.832
+      },
+      {
+       "w": "now",
+       "key": false,
+       "s": 35.832,
+       "e": 36.532
+      },
+      {
+       "w": "heal.",
+       "key": true,
+       "s": 36.532,
+       "e": 36.912
+      }
+     ],
+     "cards": []
+    }
+   ]
+  },
+  {
+   "id": "ch06",
+   "title": "Two hundred million",
+   "seconds": 40.251,
+   "frames": 1208,
+   "lines": [
+    {
+     "text": "In nineteen forty-five, Fleming, Florey, and Chain share the Nobel Prize.",
+     "s": 0.25,
+     "e": 5.17,
+     "words": [
+      {
+       "w": "In",
+       "key": false,
+       "s": 0.25,
+       "e": 0.482
+      },
+      {
+       "w": "nineteen",
+       "key": false,
+       "s": 0.482,
+       "e": 1.06
+      },
+      {
+       "w": "forty-five,",
+       "key": false,
+       "s": 1.06,
+       "e": 1.813
+      },
+      {
+       "w": "Fleming,",
+       "key": false,
+       "s": 1.813,
+       "e": 2.392
+      },
+      {
+       "w": "Florey,",
+       "key": false,
+       "s": 2.392,
+       "e": 2.913
+      },
+      {
+       "w": "and",
+       "key": false,
+       "s": 2.913,
+       "e": 3.202
+      },
+      {
+       "w": "Chain",
+       "key": false,
+       "s": 3.202,
+       "e": 3.607
+      },
+      {
+       "w": "share",
+       "key": false,
+       "s": 3.607,
+       "e": 4.013
+      },
+      {
+       "w": "the",
+       "key": false,
+       "s": 4.013,
+       "e": 4.302
+      },
+      {
+       "w": "Nobel",
+       "key": true,
+       "s": 4.302,
+       "e": 4.707
+      },
+      {
+       "w": "Prize.",
+       "key": false,
+       "s": 4.707,
+       "e": 5.17
+      }
+     ],
+     "cards": [
+      {
+       "kind": "CARD",
+       "text": "NOBEL 1945",
+       "t": 4.302
+      }
+     ]
+    },
+    {
+     "text": "And in his speech, Fleming gives a warning.",
+     "s": 5.47,
+     "e": 7.905,
+     "words": [
+      {
+       "w": "And",
+       "key": false,
+       "s": 5.47,
+       "e": 5.61
+      },
+      {
+       "w": "in",
+       "key": false,
+       "s": 5.61,
+       "e": 5.71
+      },
+      {
+       "w": "his",
+       "key": false,
+       "s": 5.71,
+       "e": 5.85
+      },
+      {
+       "w": "speech,",
+       "key": false,
+       "s": 5.85,
+       "e": 6.31
+      },
+      {
+       "w": "Fleming",
+       "key": false,
+       "s": 6.77,
+       "e": 6.85
+      },
+      {
+       "w": "gives",
+       "key": false,
+       "s": 6.85,
+       "e": 7.17
+      },
+      {
+       "w": "a",
+       "key": false,
+       "s": 7.17,
+       "e": 7.37
+      },
+      {
+       "w": "warning.",
+       "key": true,
+       "s": 7.37,
+       "e": 7.67
+      }
+     ],
+     "cards": []
+    },
+    {
+     "text": "Take too little penicillin, and you can teach bacteria to survive it.",
+     "s": 8.205,
+     "e": 12.342,
+     "words": [
+      {
+       "w": "Take",
+       "key": false,
+       "s": 8.205,
+       "e": 8.405
+      },
+      {
+       "w": "too",
+       "key": false,
+       "s": 8.405,
+       "e": 8.665
+      },
+      {
+       "w": "little",
+       "key": false,
+       "s": 8.665,
+       "e": 8.945
+      },
+      {
+       "w": "penicillin,",
+       "key": false,
+       "s": 8.945,
+       "e": 9.605
+      },
+      {
+       "w": "and",
+       "key": false,
+       "s": 9.605,
+       "e": 10.165
+      },
+      {
+       "w": "you",
+       "key": false,
+       "s": 10.165,
+       "e": 10.305
+      },
+      {
+       "w": "can",
+       "key": false,
+       "s": 10.305,
+       "e": 10.465
+      },
+      {
+       "w": "teach",
+       "key": false,
+       "s": 10.465,
+       "e": 10.765
+      },
+      {
+       "w": "bacteria",
+       "key": false,
+       "s": 10.765,
+       "e": 11.285
+      },
+      {
+       "w": "to",
+       "key": false,
+       "s": 11.285,
+       "e": 11.625
+      },
+      {
+       "w": "survive",
+       "key": true,
+       "s": 11.625,
+       "e": 12.065
+      },
+      {
+       "w": "it.",
+       "key": false,
+       "s": 12.065,
+       "e": 12.325
+      }
+     ],
+     "cards": []
+    },
+    {
+     "text": "He was right. That's why doctors say: finish your antibiotics exactly as prescribed.",
+     "s": 12.642,
+     "e": 18.395,
+     "words": [
+      {
+       "w": "He",
+       "key": false,
+       "s": 12.642,
+       "e": 12.762
+      },
+      {
+       "w": "was",
+       "key": false,
+       "s": 12.762,
+       "e": 12.902
+      },
+      {
+       "w": "right.",
+       "key": true,
+       "s": 12.902,
+       "e": 13.242
+      },
+      {
+       "w": "That's",
+       "key": false,
+       "s": 13.822,
+       "e": 14.042
+      },
+      {
+       "w": "why",
+       "key": false,
+       "s": 14.042,
+       "e": 14.222
+      },
+      {
+       "w": "doctors",
+       "key": false,
+       "s": 14.222,
+       "e": 14.642
+      },
+      {
+       "w": "say:",
+       "key": false,
+       "s": 14.642,
+       "e": 15.062
+      },
+      {
+       "w": "finish",
+       "key": false,
+       "s": 15.062,
+       "e": 15.602
+      },
+      {
+       "w": "your",
+       "key": false,
+       "s": 15.602,
+       "e": 15.802
+      },
+      {
+       "w": "antibiotics",
+       "key": false,
+       "s": 15.802,
+       "e": 16.562
+      },
+      {
+       "w": "exactly",
+       "key": true,
+       "s": 16.562,
+       "e": 17.142
+      },
+      {
+       "w": "as",
+       "key": false,
+       "s": 17.142,
+       "e": 17.502
+      },
+      {
+       "w": "prescribed.",
+       "key": false,
+       "s": 17.502,
+       "e": 18.002
+      }
+     ],
+     "cards": []
+    },
+    {
+     "text": "So... how many lives?",
+     "s": 18.695,
+     "e": 20.087,
+     "words": [
+      {
+       "w": "So...",
+       "key": false,
+       "s": 18.695,
+       "e": 18.975
+      },
+      {
+       "w": "how",
+       "key": false,
+       "s": 19.155,
+       "e": 19.255
+      },
+      {
+       "w": "many",
+       "key": false,
+       "s": 19.255,
+       "e": 19.435
+      },
+      {
+       "w": "lives?",
+       "key": true,
+       "s": 19.435,
+       "e": 19.795
+      }
+     ],
+     "cards": []
+    },
+    {
+     "text": "Penicillin opened the age of antibiotics.",
+     "s": 20.387,
+     "e": 23.208,
+     "words": [
+      {
+       "w": "Penicillin",
+       "key": false,
+       "s": 20.387,
+       "e": 20.947
+      },
+      {
+       "w": "opened",
+       "key": false,
+       "s": 20.947,
+       "e": 21.387
+      },
+      {
+       "w": "the",
+       "key": false,
+       "s": 21.387,
+       "e": 21.587
+      },
+      {
+       "w": "age",
+       "key": false,
+       "s": 21.587,
+       "e": 21.887
+      },
+      {
+       "w": "of",
+       "key": false,
+       "s": 21.887,
+       "e": 22.087
+      },
+      {
+       "w": "antibiotics.",
+       "key": true,
+       "s": 22.087,
+       "e": 22.707
+      }
+     ],
+     "cards": []
+    },
+    {
+     "text": "Today, penicillin and its chemical cousins are still used every day.",
+     "s": 23.508,
+     "e": 27.84,
+     "words": [
+      {
+       "w": "Today,",
+       "key": false,
+       "s": 23.508,
+       "e": 23.888
+      },
+      {
+       "w": "penicillin",
+       "key": false,
+       "s": 24.308,
+       "e": 24.728
+      },
+      {
+       "w": "and",
+       "key": false,
+       "s": 24.728,
+       "e": 24.948
+      },
+      {
+       "w": "its",
+       "key": false,
+       "s": 24.948,
+       "e": 25.088
+      },
+      {
+       "w": "chemical",
+       "key": false,
+       "s": 25.088,
+       "e": 25.488
+      },
+      {
+       "w": "cousins",
+       "key": false,
+       "s": 25.488,
+       "e": 25.948
+      },
+      {
+       "w": "are",
+       "key": false,
+       "s": 25.948,
+       "e": 26.468
+      },
+      {
+       "w": "still",
+       "key": false,
+       "s": 26.468,
+       "e": 26.688
+      },
+      {
+       "w": "used",
+       "key": false,
+       "s": 26.688,
+       "e": 27.068
+      },
+      {
+       "w": "every",
+       "key": true,
+       "s": 27.068,
+       "e": 27.388
+      },
+      {
+       "w": "day.",
+       "key": false,
+       "s": 27.388,
+       "e": 27.708
+      }
+     ],
+     "cards": []
+    },
+    {
+     "text": "And antibiotics are estimated to have saved around two hundred million lives.",
+     "s": 28.14,
+     "e": 33.013,
+     "words": [
+      {
+       "w": "And",
+       "key": false,
+       "s": 28.14,
+       "e": 28.411
+      },
+      {
+       "w": "antibiotics",
+       "key": false,
+       "s": 28.411,
+       "e": 29.115
+      },
+      {
+       "w": "are",
+       "key": false,
+       "s": 29.115,
+       "e": 29.385
+      },
+      {
+       "w": "estimated",
+       "key": false,
+       "s": 29.385,
+       "e": 29.981
+      },
+      {
+       "w": "to",
+       "key": false,
+       "s": 29.981,
+       "e": 30.197
+      },
+      {
+       "w": "have",
+       "key": false,
+       "s": 30.197,
+       "e": 30.522
+      },
+      {
+       "w": "saved",
+       "key": false,
+       "s": 30.522,
+       "e": 30.901
+      },
+      {
+       "w": "around",
+       "key": false,
+       "s": 30.901,
+       "e": 31.334
+      },
+      {
+       "w": "two",
+       "key": false,
+       "s": 31.334,
+       "e": 31.605
+      },
+      {
+       "w": "hundred",
+       "key": false,
+       "s": 31.605,
+       "e": 32.092
+      },
+      {
+       "w": "million",
+       "key": false,
+       "s": 32.092,
+       "e": 32.58
+      },
+      {
+       "w": "lives.",
+       "key": true,
+       "s": 32.58,
+       "e": 33.013
+      }
+     ],
+     "cards": [
+      {
+       "kind": "CARD",
+       "text": "200,000,000",
+       "t": 32.58
+      }
+     ]
+    },
+    {
+     "text": "Two hundred million.",
+     "s": 33.313,
+     "e": 34.431,
+     "words": [
+      {
+       "w": "Two",
+       "key": false,
+       "s": 33.313,
+       "e": 33.546
+      },
+      {
+       "w": "hundred",
+       "key": false,
+       "s": 33.546,
+       "e": 33.965
+      },
+      {
+       "w": "million.",
+       "key": true,
+       "s": 33.965,
+       "e": 34.431
+      }
+     ],
+     "cards": []
+    },
+    {
+     "text": "All because one scientist went on holiday... and didn't do the dishes.",
+     "s": 35.031,
+     "e": 39.351,
+     "words": [
+      {
+       "w": "All",
+       "key": false,
+       "s": 35.031,
+       "e": 35.251
+      },
+      {
+       "w": "because",
+       "key": false,
+       "s": 35.251,
+       "e": 35.551
+      },
+      {
+       "w": "one",
+       "key": false,
+       "s": 35.551,
+       "e": 35.891
+      },
+      {
+       "w": "scientist",
+       "key": false,
+       "s": 35.891,
+       "e": 36.511
+      },
+      {
+       "w": "went",
+       "key": false,
+       "s": 36.511,
+       "e": 36.791
+      },
+      {
+       "w": "on",
+       "key": false,
+       "s": 36.791,
+       "e": 36.971
+      },
+      {
+       "w": "holiday...",
+       "key": true,
+       "s": 36.971,
+       "e": 37.511
+      },
+      {
+       "w": "and",
+       "key": false,
+       "s": 37.511,
+       "e": 38.191
+      },
+      {
+       "w": "didn't",
+       "key": false,
+       "s": 38.191,
+       "e": 38.471
+      },
+      {
+       "w": "do",
+       "key": false,
+       "s": 38.471,
+       "e": 38.611
+      },
+      {
+       "w": "the",
+       "key": false,
+       "s": 38.611,
+       "e": 38.751
+      },
+      {
+       "w": "dishes.",
+       "key": true,
+       "s": 38.751,
+       "e": 39.031
+      }
+     ],
+     "cards": []
+    }
+   ]
+  }
+ ]
+}
