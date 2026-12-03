@@ -263,7 +263,7 @@ function mulHex(c: string, k: number) { const n = parseInt(c.slice(1), 16); cons
 
 type Slot = [number, number]; // x, z relative to the deck centre
 /** crew spots on the deck, front row first */
-const DECK: Slot[] = [[-1.9, 0.7], [-0.6, 1.2], [0.7, 1.0], [1.9, 0.6], [-1.2, -0.5], [1.2, -0.6]];
+const DECK: Slot[] = [[-1.9, 0.7], [-0.6, 1.2], [0.7, 1.0], [1.9, 0.6], [-2.9, -0.3], [2.9, -0.4]];
 type Face = (i: number) => FrontOpts;
 /** the crew standing on a deck centred at (x0, y0, z0); n people, faces per person, optional slots */
 const crew = (out: Stage, cam: CamInfo, t: number, x0: number, z0: number, n: number, face: Face, slots: Slot[] = DECK, y0 = 0.02, who: number[] = [0, 1, 2, 3, 4, 5]) => {
@@ -417,7 +417,7 @@ const rip: StageFn = (out, cam, t, t0, ox) => {
     if (at(t, 155.1) && !at(t, 157.6)) pop(out, "q", 200, 300, fxQuestion, ox + 0.5, 2.7, 1.1, 0.4, t, 155.1);
     if (at(t, 157.6)) { const w = Math.round(((t * 1.2) % 1) * 6) / 6; pop(out, "ghost" + w, 300, 360, (p) => fxGhost(p, w), ox, 2.6 + Math.sin(t * 2) * 0.08, -0.6, 1.0, t, 157.6); }
   } else if (near(t0, 159.4) || near(t0, 376.7)) { // the Milky Way torn apart
-    floaters(out, cam, t, [[ox - 3.4, 4.5, -17], [ox + 3.6, 4.9, -18], [ox - 1.4, 3.7, -16.5]], (k) => F(at(t, t0 > 300 ? 377 : 162.2) ? "shock" : k ? "stare" : "nervous"));
+    floaters(out, cam, t, [[ox - 3.4, 5.2, -17], [ox + 3.6, 5.6, -18], [ox - 1.4, 5.0, -16.5]], (k) => F(at(t, t0 > 300 ? 377 : 162.2) ? "shock" : k ? "stare" : "nervous"));
   } else if (near(t0, 168.5)) { // stars, planets, even atoms
     crew(out, cam, t, ox + SIDE, 5, 4, (k) => F(at(t, 169.5) ? "shock" : "stare"), [[-2.4, 1.0], [-0.8, 1.4], [0.8, 1.4], [2.4, 1.0]]);
   } else { // 171.7: 22 billion years, an example, less likely
@@ -430,8 +430,8 @@ const vacuum: StageFn = (out, cam, t, t0, ox) => {
     crew(out, cam, t, ox, 2, 5, (k) => F(at(t, 184.3) ? (k % 2 ? "whistle" : "stare") : "stare", { look: lookAt(k, t) }));
   } else if (near(t0, 187.4) || near(t0, 198.9)) { // the ball in the dip; the deeper valley
     crew(out, cam, t, ox, 2, 5, (k) => at(t, 208) ? F("shock") : at(t, 201.3) ? F(k % 2 ? "shock" : "nervous") : at(t, 191.1) ? F("stare", { look: k < 3 ? -0.6 : 0.6 }) : F("smile", { look: -0.5 }));
-    if (at(t, 189.4)) label(out, "WE ARE HERE", "#1f5ab8", ox - 5.5, 10.2, -15.5, 7, t, 189.4);
-    if (at(t, 192.3)) label(out, "LOWEST POINT", "#d8323a", ox + 11, 2.4, -15.5, 7, t, 192.3);
+    if (at(t, 189.4)) label(out, "WE ARE HERE", "#1f5ab8", ox - 5.5, 11.0, -15.5, 12, t, 189.4);
+    if (at(t, 192.3)) label(out, "LOWEST POINT", "#d8323a", ox + 11, 2.8, -15.5, 12, t, 192.3);
   } else if (near(t0, 207.9) || near(t0, 379.3)) { // the bubble of the deeper state spreads: nothing can outrun it
     const run = at(t, t0 > 300 ? 380.5 : 214.2), dx0 = SIDE + 1;
     if (!run) crew(out, cam, t, ox + dx0, 10, 5, (k) => F(at(t, t0 > 300 ? 379.6 : 209.4) ? "shock" : "stare", { look: -0.6 }));
@@ -454,7 +454,7 @@ const bounce: StageFn = (out, cam, t, t0, ox) => {
   } else if (near(t0, 232.4)) { // squeeze a spring: it pushes back
     crew(out, cam, t, ox, 0, 4, (k) => k === 0 ? F(at(t, 235.1) ? "shock" : "stern") : F(at(t, 235.3) ? "laugh" : "stare", { look: 0.5 }), [[2.7, 0.0], [0.3, 0.6], [-0.9, 0.9], [-2.0, 0.3]]);
   } else if (near(t0, 236.9) || near(t0, 382.8)) { // the universe shrinks, bounces, expands
-    const bang = t0 > 300 ? 384.0 : 242.4;
+    const bang = t0 > 300 ? 383.6 : 242.4;
     crew(out, cam, t, ox, 0, 5, (k) => at(t, bang + 0.5) ? F(k % 2 ? "grin" : "laugh") : at(t, bang) ? F("shock") : F("stare", { look: lookAt(k, t) }));
   } else if (near(t0, 251.5)) { // Penrose's chain of aeons: the deck travels along it
     const dx = chainDeckX(t);
@@ -507,7 +507,7 @@ const proton: StageFn = (out, cam, t, t0, ox) => {
     if (at(t, 342.8) && t < 344.6) pop(out, "ring", 400, 400, fxRing, ox + SIDE - 5, 9, -22, 7, t, 342.8);
     if (at(t, 346.4) && t < 347.6) pop(out, "nox", 300, 300, fxCross, ox + SIDE, 2.3, 0.5, 1.0, t, 346.4);
     // more crew waiting on a pontoon by the wall
-    crew(out, cam, t, ox + SIDE - 5.5, -2.5, 2, () => F(at(t, 346.6) ? "nervous" : "smile"), [[-0.6, 0], [0.6, 0.2]], 0.06, [4, 5]);
+    crew(out, cam, t, ox + SIDE - 3.6, -2.5, 2, () => F(at(t, 346.6) ? "nervous" : "smile"), [[-0.6, 0], [0.6, 0.2]], 0.06, [4, 5]);
   } else { // 358.2: all matter fades. Stars, planets, you.
     crew(out, cam, t, ox, 0, 5, (k) => at(t, 363.4) ? F(k % 2 ? "shock" : "pained") : at(t, 360.0) ? F("stare", { look: -0.3 }) : F("stare"));
     for (let k = 0; k < 6; k++) { const f2 = fadeK(t, k); if (f2 < 1 && f2 > 0) sparkle(out, k % 4, ox + ATOM_C[0] + (hh(k, 1) - 0.5) * 6, ATOM_C[1] + (hh(k, 2) - 0.5) * 4, ATOM_C[2] + 1, 0.6); }

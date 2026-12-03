@@ -42,7 +42,7 @@ export const springK = (t: number) => {
 };
 /** bounce: universe-ball radius */
 export const uniR = (t0: number) => {
-  const t = t0 >= 369 ? 240.5 + (t0 - 382.8) * 1.2 : t0;
+  const t = t0 >= 369 ? 241.6 + (t0 - 382.8) : t0;
   if (t < 240.6) return 6;
   if (t < 242.3) return 6 - 5.4 * smooth((t - 240.6) / 1.7);
   if (t < 242.5) return 0.6;

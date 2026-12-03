@@ -382,7 +382,7 @@ export class World {
     const bubMat = new THREE.ShaderMaterial({
       uniforms: {}, fog: false,
       vertexShader: "varying vec3 vN; varying vec3 vV; void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.0); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }",
-      fragmentShader: "varying vec3 vN; varying vec3 vV; void main(){ float f = 1.0 - max(dot(vN, vV), 0.0); vec3 c = mix(vec3(0.55, 0.3, 1.2), vec3(1.6, 2.4, 2.6), step(0.55, f)); gl_FragColor = vec4(c, 1.0); }",
+      fragmentShader: "varying vec3 vN; varying vec3 vV; void main(){ float f = 1.0 - max(dot(vN, vV), 0.0); float band = step(0.5, fract(f * 7.0)); vec3 c = mix(vec3(0.42, 0.22, 1.0), vec3(0.62, 0.36, 1.35), band); c = mix(c, vec3(1.6, 2.4, 2.6), step(0.72, f)); gl_FragColor = vec4(c, 1.0); }",
     });
     const bubble = this.mesh(set, new THREE.SphereGeometry(1, 64, 32), bubMat, ...BUBBLE_C, false);
     this.mover(set, (t) => {
@@ -417,7 +417,7 @@ export class World {
       travel.position.x = chainDeckX(t);
       const k = springK(t); coil.scale.y = k; plate.position.set(1.7, 0.12 + 1.92 * k, -0.6);
       const r = uniR(t); uni.scale.setScalar(r); uni.rotation.y = t * 0.3;
-      const tb = t >= 369 ? 240.5 + (t - 382.8) * 1.2 : t, fl = tb >= 242.2 && tb < 243.3 ? 1 - (tb - 242.2) / 1.1 : 0;
+      const tb = t >= 369 ? 241.6 + (t - 382.8) : t, fl = tb >= 242.2 && tb < 243.3 ? 1 - (tb - 242.2) / 1.1 : 0;
       bang.visible = fl > 0; bang.scale.setScalar(1 + 6 * (1 - fl));
     });
   }

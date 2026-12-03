@@ -189,7 +189,7 @@ export const Overlay16: React.FC<{ words: Word[]; lead?: number }> = ({ words, l
               padding: `${16 * k}px ${34 * k}px ${8 * k}px`, transform: `scale(${sc}) rotate(${where === "top" ? -1.2 : where === "left" ? -3 : 3}deg)`,
               transformOrigin: "50% 50%", boxShadow: `0 ${8 * k}px 0 rgba(20,16,28,0.55)` }}>
               <div style={{ color: s[3] ?? RED, fontSize: (s[2].length > 22 ? 58 : s[2].length <= 8 ? 96 : 74) * k, lineHeight: 1.05, letterSpacing: 1 * k }}>{sup(s[2])}</div>
-              {s[5] && <div style={{ color: "#3a3550", fontSize: 38 * k, lineHeight: 1.1 }}>{s[5]}</div>}
+              {s[5] && <div style={{ color: "#3a3550", fontSize: 46 * k, lineHeight: 1.1 }}>{s[5]}</div>}
             </div>
           </div>
         );
