@@ -1,0 +1,66 @@
+name: Make voice (Chatterbox)
+
+on:
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: "Video slug (folder in voice-in/)"
+        required: true
+      voice:
+        description: "Optional clone WAV path in repo (empty = built-in voice)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs:
+      chapters: ${{ steps.l.outputs.chapters }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: l
+        env:
+          SLUG: ${{ inputs.slug }}
+        run: |
+          case "$SLUG" in *[!a-zA-Z0-9_-]*|"") echo "Bad slug"; exit 1;; esac
+          ls voice-in/"$SLUG"/*.txt >/dev/null
+          echo "chapters=$(ls voice-in/"$SLUG"/*.txt | xargs -n1 basename | sed 's/\.txt$//' | jq -R . | jq -sc .)" >> "$GITHUB_OUTPUT"
+
+  voice:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        ch: ${{ fromJson(needs.list.outputs.chapters) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-chatterbox-turbo-v1
+      - name: Install
+        run: |
+          pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install chatterbox-tts==0.1.7 faster-whisper scipy pyloudnorm
+      - name: Make voice
+        env:
+          SLUG: ${{ inputs.slug }}
+          CH: ${{ matrix.ch }}
+          VOICE: ${{ inputs.voice }}
+        run: |
+          EXTRA=""
+          if [ -n "$VOICE" ]; then EXTRA="--voice $VOICE"; fi
+          python scripts/make_voice_chatterbox.py "voice-in/$SLUG/$CH.txt" "out/voice/$CH" $EXTRA
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.slug }}-${{ matrix.ch }}-voice
+          path: out/voice/${{ matrix.ch }}
