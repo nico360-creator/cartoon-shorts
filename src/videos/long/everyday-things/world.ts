@@ -11,8 +11,9 @@ import { LIGHTS, LOOK } from "./lights";
 import { TONE, CHAR, untone } from "./shade";
 import { NOINK } from "./ink";
 import { Pool, Actor, Fx, stage } from "./cast";
-import { FPS, SHOTS, camAt, ShotDef, SET, SX, SetName } from "./story";
+import { FPS, SHOTS, camAt, ShotDef, SET, SX, SetName, SHOW_R, showYaw, SHOW_N, ELEV_T } from "./story";
 
+const smoothT = (x: number, a: number, b: number) => { const u = Math.max(0, Math.min(1, (x - a) / (b - a))); return u * u * (3 - 2 * u); };
 export const loadKit = () => Promise.resolve({} as Kit);
 
 // ---------------- materials ----------------
@@ -116,7 +117,7 @@ export class World {
       const g = new THREE.Group(); g.position.set(SX(SET[name]), 0, 0); g.visible = false;
       this.sets.set(name, g); R.add(g);
     }
-    this.buildKitchen();
+    this.buildKitchen(); this.buildShow();
   }
   private G(name: SetName) { return this.sets.get(name)!; }
   private mesh(set: SetName, geo: THREE.BufferGeometry, mat: THREE.Material, x = 0, y = 0, z = 0, shadow = true) {
@@ -229,6 +230,147 @@ export class World {
       leds.forEach((l, i) => { l.visible = Math.sin(t * 9 + i * 2.1) > -0.2; });
       screen.visible = true;
       micro.visible = t > 7.7 && t < 10.9; // the microwave runs while "waves" is said
+    });
+  }
+
+  // ---- the showcase ring: ten booths facing the centre, one machine each (the intro's quick pictures) ----
+  // booth k sits at angle k * 36 deg on a ring of radius SHOW_R; in booth space the machine stands at the origin,
+  // the backdrop is behind it (-z) and the camera looks from +z (the ring centre).
+  private buildShow() {
+    const set = "show" as const, root = this.G(set), b0 = new Batch();
+    b0.add(new THREE.CircleGeometry(16, 64).rotateX(-Math.PI / 2), C("#f4efe4"));
+    b0.add(new THREE.RingGeometry(SHOW_R - 1.4, SHOW_R + 2.2, 64).rotateX(-Math.PI / 2).translate(0, 0.005, 0), C("#e8dcc4"));
+    b0.add(new THREE.CircleGeometry(1.2, 40).rotateX(-Math.PI / 2).translate(0, 0.008, 0), C("#ffd23e"));
+    b0.build(root);
+    const BACK = ["#ffb3a0", "#a8d8f0", "#c8b8f0", "#a8e0c0", "#ffe08a", "#f0b8d8", "#b8e8e8", "#ffc890", "#d0e0a0", "#b0c4f4"];
+    const BAND = ["#e0453c", "#3f8fe8", "#7b5ac9", "#2fa89a", "#f2a020", "#d84a8a", "#2a9ab0", "#f08a2c", "#6aa83a", "#3f6fb5"];
+    const white = C("#f4f6fb"), dark = C("#2a2f45"), steel = C("#c8d0d8");
+    const podium = (b: Batch, k: number) => {
+      b.add(new THREE.CylinderGeometry(0.75, 0.8, 0.5, 40).translate(0, 0.25, 0), white);
+      b.add(new THREE.CylinderGeometry(0.805, 0.805, 0.1, 40).translate(0, 0.42, 0), C(BAND[k]));
+    };
+    const T = 0.5; // podium top
+    const phoneTex = ctex("sPhone", 256, 512, (g) => {
+      g.fillStyle = "#3f8fe8"; g.fillRect(0, 0, 256, 512);
+      const cols = ["#ffd23e", "#e0453c", "#5aff8a", "#ffffff", "#ff7fb0", "#7b5ac9"];
+      for (let y = 0; y < 4; y++) for (let x = 0; x < 3; x++) { g.fillStyle = cols[(x + y * 3) % 6]; g.beginPath(); g.roundRect(30 + x * 72, 60 + y * 80, 52, 52, 12); g.fill(); }
+      g.strokeStyle = "#ffffff"; g.lineWidth = 8; for (const r of [26, 46]) { g.beginPath(); g.arc(128, 420, r, 0, Math.PI * 2); g.stroke(); }
+      g.fillStyle = "#ffffff"; g.beginPath(); g.arc(128, 420, 12, 0, Math.PI * 2); g.fill();
+    });
+    const cardTex = ctex("sCard", 512, 320, (g) => {
+      const gr = g.createLinearGradient(0, 0, 512, 320); gr.addColorStop(0, "#2f6fd0"); gr.addColorStop(1, "#7b5ac9"); g.fillStyle = gr; g.fillRect(0, 0, 512, 320);
+      g.fillStyle = "#f2c230"; g.beginPath(); g.roundRect(50, 110, 80, 62, 10); g.fill(); g.strokeStyle = "#b08a1a"; g.lineWidth = 3; g.strokeRect(70, 110, 40, 62);
+      g.fillStyle = "#ffffff"; for (let i = 0; i < 16; i++) g.fillRect(50 + i * 26 + Math.floor(i / 4) * 12, 220, 16, 16);
+      g.strokeStyle = "#ffffff"; g.lineWidth = 7; for (const r of [16, 30, 44]) { g.beginPath(); g.arc(420, 140, r, -0.8, 0.8); g.stroke(); }
+    });
+    const termTex = ctex("sTerm", 256, 320, (g) => {
+      g.fillStyle = "#1f2a44"; g.fillRect(0, 0, 256, 320); g.fillStyle = "#5affa0"; g.fillRect(24, 24, 208, 120);
+      g.strokeStyle = "#1f2a44"; g.lineWidth = 9; for (const r of [18, 34, 50]) { g.beginPath(); g.arc(100, 84, r, -0.8, 0.8); g.stroke(); }
+      for (let y = 0; y < 3; y++) for (let x = 0; x < 3; x++) { g.fillStyle = "#c9cedb"; g.fillRect(40 + x * 64, 170 + y * 46, 46, 34); }
+    });
+    const liftTex = ctex("sLiftIn", 256, 512, (g) => {
+      g.fillStyle = "#ffe6a8"; g.fillRect(0, 0, 256, 512); g.fillStyle = "#e8b860"; g.fillRect(0, 380, 256, 132);
+      g.strokeStyle = "#c89840"; g.lineWidth = 6; g.beginPath(); g.moveTo(0, 300); g.lineTo(256, 300); g.stroke();
+    });
+    const floorsTex = ctex("sFloors", 256, 96, (g) => {
+      g.fillStyle = "#1f2a44"; g.fillRect(0, 0, 256, 96); g.fillStyle = "#ff8a3a"; g.font = "bold 64px monospace"; g.textAlign = "center"; g.fillText("▲ 5", 128, 70);
+    });
+    const movers: ((t: number) => void)[] = [];
+    for (let k = 0; k < SHOW_N; k++) {
+      const grp = new THREE.Group(), a = (k * 2 * Math.PI) / SHOW_N;
+      grp.position.set(SHOW_R * Math.sin(a), 0, -SHOW_R * Math.cos(a)); grp.rotation.y = showYaw(k);
+      root.add(grp);
+      const b = new Batch();
+      // backdrop: a rounded booth wall in the booth colour, a darker base strip
+      b.add(B(-1.9, 0, -1.9, 1.9, 3.4, -1.7), C(BACK[k]));
+      b.add(B(-1.9, 0, -1.7, 1.9, 0.12, -1.66), C(BAND[k]));
+      b.add(B(-2.1, 0, -1.9, -1.9, 3.4, -0.6), C(BACK[k])); b.add(B(1.9, 0, -1.9, 2.1, 3.4, -0.6), C(BACK[k]));
+      const tall = k === 1 || k === 7;
+      if (!tall) podium(b, k);
+      if (k === 0) { // microwave
+        b.add(B(-0.48, T, -0.32, 0.48, T + 0.56, 0.32), C("#eef1f6"));
+        b.add(B(-0.44, T + 0.05, 0.32, 0.18, T + 0.51, 0.335), dark);
+        b.add(new THREE.PlaneGeometry(0.24, 0.48).translate(0.33, T + 0.28, 0.322), TEX("kKeypad", keypadTex()));
+        b.add(B(0.17, T + 0.08, 0.335, 0.2, T + 0.48, 0.37), steel);
+      } else if (k === 1) { // fridge
+        b.add(B(-0.45, 0, -0.4, 0.45, 1.85, 0.4), C("#e6edf4"));
+        b.add(B(-0.44, 1.2, 0.4, 0.44, 1.215, 0.41), steel);
+        b.add(B(-0.38, 1.32, 0.41, -0.34, 1.72, 0.46), C("#9aa4b4")); b.add(B(-0.38, 0.45, 0.41, -0.34, 1.08, 0.46), C("#9aa4b4"));
+        for (const [x, y, c] of [[0.05, 0.95, "#e0453c"], [0.25, 0.8, "#3f8fe8"], [0.12, 0.62, "#f2c230"], [0.2, 1.5, "#5aaf4a"]] as const)
+          b.add(new THREE.CylinderGeometry(0.04, 0.04, 0.02, 14).rotateX(Math.PI / 2).translate(x, y, 0.415), C(c));
+      } else if (k === 2) { // phone (touchscreen)
+        const m = new THREE.Matrix4().makeRotationX(-0.12).setPosition(0, T + 0.5, 0);
+        b.add(B(-0.24, -0.46, -0.03, 0.24, 0.46, 0.03), dark, m);
+        b.add(new THREE.PlaneGeometry(0.42, 0.84).translate(0, 0, 0.031), TEX("sPhone", phoneTex), m);
+        b.add(B(-0.06, -0.47, -0.12, 0.06, -0.44, 0.1).translate(0, 0, 0), steel, m);
+      } else if (k === 3) { // Wi-Fi router
+        b.add(B(-0.38, T, -0.24, 0.38, T + 0.13, 0.24), C("#2a2a36"));
+        for (const [x, r] of [[-0.3, 0.25], [0, 0], [0.3, -0.25]] as const) b.add(new THREE.CylinderGeometry(0.018, 0.024, 0.45, 10).rotateZ(r).translate(x - r * 0.25, T + 0.35, -0.18), C("#2a2a36"));
+        for (let i = 0; i < 4; i++) this.mesh(set, new THREE.SphereGeometry(0.02, 8, 6), E("#5aff8a", 2.2), 0, 0, 0, false);
+      } else if (k === 4) { // a little jet (airplane wings), banking above its podium
+        const jet = new THREE.Group(); jet.position.set(0, 1.25, 0);
+        const add = (g: THREE.BufferGeometry, c: string) => { const m = new THREE.Mesh(g, C(c)); m.castShadow = true; jet.add(m); };
+        add(new THREE.CylinderGeometry(0.1, 0.1, 1.2, 20).rotateZ(Math.PI / 2), "#f4f6fb");
+        add(new THREE.SphereGeometry(0.1, 20, 12).scale(1.8, 1, 1).translate(0.6, 0, 0), "#f4f6fb");
+        add(new THREE.ConeGeometry(0.1, 0.35, 20).rotateZ(Math.PI / 2).translate(-0.77, 0, 0), "#f4f6fb");
+        add(new THREE.BoxGeometry(0.42, 0.035, 1.5).translate(0.05, -0.03, 0), "#e0453c");
+        add(new THREE.BoxGeometry(0.2, 0.03, 0.5).translate(-0.58, 0.02, 0), "#e0453c");
+        add(new THREE.BoxGeometry(0.22, 0.3, 0.03).translate(-0.58, 0.16, 0), "#3f6fb5");
+        for (const z of [-0.35, 0.35]) add(new THREE.CylinderGeometry(0.06, 0.05, 0.22, 14).rotateZ(Math.PI / 2).translate(0.08, -0.1, z), "#c8d0d8");
+        add(new THREE.BoxGeometry(0.14, 0.05, 0.6).translate(0.48, 0.04, 0.0), "#7fd8ff"); // windscreen stripe
+        jet.rotation.set(0.25, -0.55, 0.12); grp.add(jet);
+        movers.push((t) => { jet.position.y = 1.25 + Math.sin(t * 2.2) * 0.05; jet.rotation.x = 0.25 + Math.sin(t * 1.7) * 0.06; });
+      } else if (k === 5) { // card tap: terminal + card
+        const m = new THREE.Matrix4().makeRotationX(-0.35).setPosition(-0.12, T + 0.3, 0);
+        b.add(B(-0.17, -0.3, -0.06, 0.17, 0.3, 0.06), C("#3a3f52"), m);
+        b.add(new THREE.PlaneGeometry(0.3, 0.37).translate(0, 0.05, 0.061), TEX("sTerm", termTex), m);
+        const card = new THREE.Mesh(boxGeo(V(-0.22, -0.14, -0.006), V(0.22, 0.14, 0.006)), C("#2f6fd0")); card.castShadow = true;
+        const face = new THREE.Mesh(new THREE.PlaneGeometry(0.44, 0.28).translate(0, 0, 0.0065), TEX("sCard", cardTex)); card.add(face);
+        card.position.set(0.25, T + 0.62, 0.18); card.rotation.set(-0.5, -0.3, 0.25); grp.add(card);
+        movers.push((t) => { card.position.z = 0.18 - 0.08 * (0.5 + 0.5 * Math.sin(t * 3)); });
+      } else if (k === 6) { // soap: pump bottle + bubbles
+        b.add(new THREE.CylinderGeometry(0.2, 0.22, 0.52, 28).translate(0, T + 0.26, 0), C("#ff7fb0"));
+        b.add(new THREE.CylinderGeometry(0.1, 0.18, 0.1, 24).translate(0, T + 0.57, 0), C("#ff9ec4"));
+        b.add(new THREE.CylinderGeometry(0.025, 0.025, 0.16, 10).translate(0, T + 0.7, 0), white);
+        b.add(B(-0.02, T + 0.76, -0.03, 0.2, T + 0.8, 0.03), white);
+        b.add(new THREE.PlaneGeometry(0.26, 0.2).translate(0, T + 0.28, 0.221), C("#f4f6fb"));
+        const bub = [[-0.45, 1.25, 0.1, 0.12], [0.42, 1.45, 0.0, 0.09], [-0.25, 1.65, 0.2, 0.07], [0.3, 1.15, 0.25, 0.06], [0.05, 1.8, 0.0, 0.1]].map(([x, y, z, r]) =>
+          this.mesh(set, new THREE.SphereGeometry(r, 20, 12), lam("bubble", () => ({ color: "#c8ecff", emissive: "#4a7a9a" })), 0, 0, 0, false).userData.p = [x, y, z]);
+        void bub;
+      } else if (k === 7) { // elevator: steel frame, sliding doors, lit car inside, floor sign
+        b.add(B(-0.78, 0, -1.66, -0.6, 2.4, -1.5), steel); b.add(B(0.6, 0, -1.66, 0.78, 2.4, -1.5), steel); b.add(B(-0.78, 2.1, -1.66, 0.78, 2.4, -1.5), steel);
+        b.add(new THREE.PlaneGeometry(1.2, 2.1).translate(0, 1.05, -1.64), TEX("sLiftIn", liftTex));
+        b.add(new THREE.PlaneGeometry(0.4, 0.15).translate(0, 2.25, -1.49), TEX("sFloors", floorsTex));
+        b.add(B(0.95, 1.0, -1.7, 1.15, 1.35, -1.64), steel);
+        for (const y of [1.25, 1.1]) b.add(new THREE.CylinderGeometry(0.035, 0.035, 0.02, 14).rotateX(Math.PI / 2).translate(1.05, y, -1.63), E("#ffd23e", 1.4));
+        const doors = [-1, 1].map((sgn) => { const d = new THREE.Mesh(B(-0.3, 0, -0.025, 0.3, 2.1, 0.025), C("#b8c2cc")); d.castShadow = true; d.position.set(sgn * 0.3, 0, -1.58); grp.add(d); return [d, sgn] as const; });
+        movers.push((t) => { const o = smoothT(t, ELEV_T, ELEV_T + 0.45) * 0.55; for (const [d, sgn] of doors) d.position.x = sgn * (0.3 + o); });
+      } else if (k === 8) { // QR code on an easel
+        b.add(B(-0.5, T + 0.05, -0.05, 0.5, T + 1.05, 0.0).applyMatrix4(new THREE.Matrix4().makeRotationX(-0.12)), C("#3a3f52"));
+        b.add(new THREE.PlaneGeometry(0.88, 0.88).translate(0, T + 0.55, 0.005).applyMatrix4(new THREE.Matrix4().makeRotationX(-0.12)), TEX("kQR", qrTex()));
+        for (const x of [-0.35, 0.35]) b.add(B(x - 0.02, T, 0.0, x + 0.02, T + 0.15, 0.06), C("#3a3f52"));
+      } else if (k === 9) { // headphones on a stand
+        b.add(new THREE.CylinderGeometry(0.03, 0.03, 0.92, 10).translate(0, T + 0.46, 0), dark);
+        b.add(new THREE.TorusGeometry(0.33, 0.045, 12, 40, Math.PI).translate(0, T + 0.62, 0), C("#e0453c"));
+        for (const s of [-1, 1]) {
+          b.add(new THREE.CylinderGeometry(0.15, 0.15, 0.12, 28).rotateZ(Math.PI / 2).translate(s * 0.34, T + 0.52, 0), C("#2a2a36"));
+          b.add(new THREE.CylinderGeometry(0.13, 0.13, 0.05, 28).rotateZ(Math.PI / 2).translate(s * 0.27, T + 0.52, 0), C("#e8e0d0"));
+        }
+      }
+      b.build(grp);
+    }
+    // ring-space movers (router LEDs, bubbles) are posed from booth space
+    const leds = this.G(set).children.filter((c) => (c as THREE.Mesh).material === E("#5aff8a", 2.2)) as THREE.Mesh[];
+    const bubbles = this.G(set).children.filter((c) => c.userData.p) as THREE.Mesh[];
+    const toRing = (k: number, x: number, y: number, z: number, out: THREE.Vector3) => {
+      const a = (k * 2 * Math.PI) / SHOW_N, th = showYaw(k);
+      return out.set(SHOW_R * Math.sin(a) + x * Math.cos(th) + z * Math.sin(th), y, -SHOW_R * Math.cos(a) - x * Math.sin(th) + z * Math.cos(th));
+    };
+    leds.forEach((l, i) => toRing(3, -0.18 + i * 0.08, 0.57, 0.241, l.position));
+    this.mover(set, (t) => {
+      for (const f of movers) f(t);
+      leds.forEach((l, i) => { l.visible = Math.sin(t * 11 + i * 1.7) > -0.3; });
+      bubbles.forEach((m, i) => { const [x, y, z] = m.userData.p as number[]; toRing(6, x + Math.sin(t * 1.3 + i) * 0.05, y + ((t * 0.25 + i * 0.2) % 0.4), z, m.position); });
     });
   }
 

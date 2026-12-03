@@ -4,7 +4,7 @@
 import * as THREE from "three";
 import { INK, Pen, bodyFront, bodySide, fxContact, fxShadow, Outfit, Expr, FrontOpts, SideOpts, fxSparkle, fxBoard } from "./toon";
 import { fxQuestion, fxGauge } from "./fx";
-import { FPS, SHOTS, V3, smooth, clamp01, hh, SX, SET, SetName, camAt } from "./story";
+import { FPS, SHOTS, V3, smooth, clamp01, hh, SX, SET, SetName, camAt, booth, LIST_END } from "./story";
 import { NOINK } from "./ink";
 import { cardShade, blobMaterial, CARD_K } from "./cardshade";
 
@@ -344,5 +344,12 @@ const kitchen: StageFn = (out, cam, t, t0, ox, id) => {
   }
 };
 const s0 = (id: number) => SHOTS[id - 1].a;
-const STAGES: Record<SetName, StageFn> = { kitchen };
+/** the intro's showcase ring: Wi-Fi waves over the router, a big question mark for the reveal (no characters: user 2026-12-03) */
+const show: StageFn = (out, cam, t, t0, ox) => {
+  const [wx, wy, wz] = booth(3, [0.62, 1.0, 0]);
+  const pulse = Math.floor(t * 6) % 3;
+  out.fx.push({ key: "waves", cw: 300, ch: 300, draw: fxWaves, x: ox + wx, y: wy + pulse * 0.03, z: wz, w: 0.42 + pulse * 0.05, h: 0.42 + pulse * 0.05, rot: 0.5 });
+  if (t0 >= LIST_END - 0.05) pop(out, "bigq", 200, 300, fxQuestion, ox, 2.2, 0, 2.4, t, 9.3);
+};
+const STAGES: Record<SetName, StageFn> = { kitchen, show };
 export type { V3 };

@@ -6,7 +6,7 @@
 // No lens blur anywhere (user rule: everything crisp). User rule: 3+ characters in every shot.
 export const FPS = 30;
 /** part lengths in frames: [intro, ch1, ...]; parts are added as they are made */
-export const PARTS = [450];
+export const PARTS = [324];
 export const TOTAL = PARTS.reduce((a, b) => a + b, 0);
 export const CHAPTER_STARTS = PARTS.reduce((acc, n) => [...acc, acc[acc.length - 1] + n], [0]);
 export const D0 = 0;
@@ -17,7 +17,17 @@ export const smooth = (x: number) => { const u = clamp01(x); return u * u * (3 -
 export const hh = (i: number, s = 0) => { const v = Math.sin(i * 127.1 + s * 311.7) * 43758.5453; return v - Math.floor(v); };
 
 // ---------------- geography: one set per place, far apart (only the current shot's set is visible) ----------------
-export const SET = { kitchen: 0 } as const;
+export const SET = { kitchen: 0, show: 1 } as const;
+/** the intro's showcase ring: SHOW_N booths on a circle of radius SHOW_R, booth k faces the centre */
+export const SHOW_N = 10, SHOW_R = 6;
+export const showYaw = (k: number) => -(k * 2 * Math.PI) / SHOW_N;
+/** booth-space point (machine at the origin, camera side +z) -> set-space point */
+export const booth = (k: number, p: V3): V3 => {
+  const a = (k * 2 * Math.PI) / SHOW_N, th = showYaw(k), c = Math.cos(th), s = Math.sin(th);
+  return [SHOW_R * Math.sin(a) + p[0] * c + p[2] * s, p[1], -SHOW_R * Math.cos(a) - p[0] * s + p[2] * c];
+};
+/** the lift doors open on the word "elevator" */
+export const ELEV_T = 5.42;
 export type SetName = keyof typeof SET;
 export const SX = (k: number) => k * 400;
 export const SIDE = 100;
@@ -32,14 +42,27 @@ const S = (place: SetName, t: number, fov: number, pos: V3, look: V3, moves: Key
 /** a move: from time t, over dur seconds, to pose (pos, look) */
 const M = (t: number, dur: number, pos: V3, look: V3): Key => ({ t, pos, look, dur });
 
+// intro: one quick picture per machine, cut on each name (word starts, 2 frames early), then the ring reveal
+const LIST: [number, number, V3, V3, V3, V3][] = [ // [word start s, booth, cam from, look from, cam to, look to] (booth space)
+  [0.0, 0, [0.5, 1.45, 2.8], [0, 1.05, 0], [0.15, 1.25, 2.0], [0, 1.05, 0]],
+  [0.9, 1, [-0.9, 1.3, 4.6], [0, 1.2, 0], [0.7, 1.25, 4.3], [0, 1.2, 0]],
+  [1.7, 2, [-0.6, 1.35, 2.5], [0, 1.25, 0], [0.2, 1.25, 1.9], [0, 1.25, 0]],
+  [2.42, 3, [0.3, 1.9, 2.6], [0, 1.05, 0], [0, 1.2, 2.1], [0, 1.0, 0]],
+  [3.18, 4, [1.0, 1.5, 2.6], [0, 1.4, 0], [-0.9, 1.3, 2.5], [0, 1.4, 0]],
+  [4.04, 5, [0.4, 1.3, 2.3], [0.05, 1.1, 0], [0.1, 1.2, 1.7], [0.05, 1.1, 0]],
+  [4.94, 6, [0.7, 1.5, 2.6], [0, 1.25, 0], [-0.4, 1.4, 2.3], [0, 1.25, 0]],
+  [5.42, 7, [0, 1.45, 4.4], [0, 1.35, -1.6], [0, 1.35, 3.4], [0, 1.35, -1.6]],
+  [6.16, 8, [0.3, 1.8, 2.7], [0, 1.3, 0], [0, 1.35, 2.1], [0, 1.3, 0]],
+  [7.12, 9, [-0.7, 1.4, 2.3], [0, 1.25, 0], [0.6, 1.3, 2.2], [0, 1.25, 0]],
+];
+export const LIST_END = 8.55; // "How do they actually work?" starts at 8.64
 const RAW: Raw[] = [
-  // ---- intro: the morning kitchen and its ten machines; the crew; the shrink ----
-  // hook (0-4.25 s): crane down from a high wide view of the whole kitchen into the crew
-  S("kitchen", 0, 36, [0.6, 2.5, 7.0], [-0.1, 1.0, -1.6], [M(0.0, 4.2, [0.3, 1.5, 3.9], [-0.2, 1.05, -1.4])]),
-  // theme (4.9-10.9 s): a slow truck along the counter: router + microwave (waves), fridge (pressure), phone (charge)
-  S("kitchen", 4.9, 34, [-1.0, 1.5, 2.6], [-1.0, 1.1, -2.6], [M(5.0, 5.6, [2.0, 1.5, 2.6], [2.0, 1.1, -2.6])]),
-  // shrink (10.9-15 s): the camera cranes down to the floor as the crew shrinks
-  S("kitchen", 10.9, 34, [0.5, 1.5, 2.4], [0.5, 0.9, -0.85], [M(11.3, 1.9, [0.5, 0.2, 0.55], [0.5, 0.15, -0.9])]),
+  ...LIST.map(([t, k, p0, l0, p1, l1], i) => {
+    const t0 = Math.max(0, t - 2 / FPS), t1 = (i + 1 < LIST.length ? LIST[i + 1][0] : LIST_END + 2 / FPS) - 2 / FPS;
+    return S("show", t0, 34, booth(k, p0), booth(k, l0), [M(t0, t1 - t0, booth(k, p1), booth(k, l1))], 0);
+  }),
+  // the reveal: from the ring centre the camera cranes up until all ten booths circle a big question mark
+  S("show", LIST_END, 40, [0, 1.5, 1.2], [0, 1.0, -6], [M(LIST_END, 1.6, [0, 10.5, 7.5], [0, 0.6, -0.6])]),
 ];
 export const SHOTS: ShotDef[] = RAW.map((r, i) => {
   const ox = SX(SET[r.place]);
@@ -86,7 +109,7 @@ export const camAt = (id: number, f: number): Cam => {
   return { ...c, look: [c.look[0] - (dd[2] / h) * m, c.look[1] + 0.6 * m, c.look[2] + (dd[0] / h) * m], roll: a * 0.004 };
 };
 // impacts: [time s, strength] (small 7-frame kicks)
-const KICKS: [number, number][] = [[11.3, 0.35]];
+const KICKS: [number, number][] = [];
 export const kickAt = (t: number) => {
   let a = 0;
   for (const [t0, g] of KICKS) {

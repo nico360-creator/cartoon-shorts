@@ -19,13 +19,23 @@ const RED = "#d8323a", BLUE = "#1f5ab8", GREEN = "#1e8a3a", PURPLE = "#6a3ac8";
 /** sign cards: [from s, to s, text, colour, where (top / left / right), second line] */
 type Sign = [number, number, string, string?, ("top" | "left" | "right")?, string?];
 const SIGNS: Sign[] = [
-  [0.75, 3.0, "10 THINGS", RED],
+  // intro: the name of each machine on its quick picture (captions are off while the list runs)
+  [0.00, 0.83, "MICROWAVE", RED],
+  [0.83, 1.63, "FRIDGE", BLUE],
+  [1.63, 2.35, "TOUCHSCREEN", PURPLE],
+  [2.35, 3.11, "WI-FI", GREEN],
+  [3.11, 3.97, "AIRPLANE WINGS", RED],
+  [3.97, 4.87, "CREDIT CARD TAP", BLUE],
+  [4.87, 5.35, "SOAP", PURPLE],
+  [5.35, 6.09, "ELEVATOR", GREEN],
+  [6.09, 7.05, "QR CODES", RED],
+  [7.05, 8.48, "NOISE-CANCELLING HEADPHONES", BLUE],
 ];
 /** sound words: [from s, to s, text, x %, y %, colour] */
 type Sfx = [number, number, string, number, number, string];
-const SFX: Sfx[] = [
-  [11.3, 12.4, "ZWOOP!", 74, 30, "#7fd8ff"],
-];
+const SFX: Sfx[] = [];
+/** spans with no captions: the intro list (its sign cards already name each machine) */
+const NO_CAPTIONS: [number, number][] = [[0, 8.55]];
 
 /** "10{67}" -> 10 with a raised 67 */
 const sup = (x: string) => x.split(/(\{[^}]*\})/).map((p, i) => (p.startsWith("{") ? <sup key={i} style={{ fontSize: "0.6em", verticalAlign: "0.7em" }}>{p.slice(1, -1)}</sup> : <React.Fragment key={i}>{p}</React.Fragment>));
@@ -42,7 +52,7 @@ export const Overlay16: React.FC<{ words: Word[]; lead?: number }> = ({ words, l
   const { fps, height } = useVideoConfig();
   const k = height / 1080, t = f / fps + lead, ts = f / fps;
   const chunks = React.useMemo(() => chunkWords(words), [words]);
-  const c = chunks.find((x) => t >= x.s && t < x.e);
+  const c = NO_CAPTIONS.some(([a, b]) => t >= a && t < b) ? undefined : chunks.find((x) => t >= x.s && t < x.e);
   const pop = c ? Math.min(1, (t - c.s) / 0.12) : 1;
   const scale = 0.86 + 0.14 * (1 - (1 - pop) ** 3);
   const signs = SIGNS.filter((s) => ts >= s[0] - 0.03 && ts < s[1]);

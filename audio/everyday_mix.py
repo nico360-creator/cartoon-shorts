@@ -29,26 +29,20 @@ def place(dst, src, t, g=1.0):
 # ---------------- parts ----------------
 PARTS = {
     "intro": dict(
-        comp="EverydayThingsIntro", frames=450,
-        voice=os.path.join("out", "long", "everyday-things", "voice", "intro", "voice_clean.wav"),
+        comp="EverydayThingsIntro", frames=324,
+        # Chatterbox take, pauses tightened + 15 % faster (scripts/voice_tighten.py --thr 30), every word checked
+        voice=os.path.join("out", "long", "everyday-things", "voice", "intro2", "fast30", "voice.wav"),
         music=[(0.0, None, "Syntheticity", 0.0)],  # (from s, to s, track, start offset in the track)
-        hum=[(7.7, 10.9)],  # microwave running
-        dips=[(8.2, 10.3, -3)],  # music a bit lower under the short "pressure, and electric charge"
+        hum=[],
+        dips=[],
         cues=[
-            # ten pings, one per machine (0.2 + i * 0.19 s)
-            (0.20, "digital-blip-subtle", -12), (0.39, "pop-small-in", -12), (0.58, "shimmer-short-soft", -11), (0.77, "click-tap-medium", -10),
-            (0.96, "digital-blip-subtle", -12), (1.15, "pop-small-in", -12), (1.34, "shimmer-short-soft", -11), (1.53, "click-tap-medium", -10),
-            (1.72, "digital-blip-subtle", -12), (1.91, "pop-small-in", -12),
-            (0.75, "click-snap-soft", -9),                       # "10 THINGS" sign
-            (3.15, "pop-small-bubble", -10), (3.30, "pop-small-out", -10), (3.45, "pop-small-bubble", -10),  # question marks
-            (4.9, "whoosh-medium-soft", -8),                     # cut to the walk
-            (7.7, "click-button-firm", -12), (7.75, "tone-ding-mid", -14),  # microwave starts
-            (7.99, "digital-radio", -16),                        # waves
-            (8.71, "transform-inflate", -15),                    # pressure
-            (9.39, "digital-glitch-subtle", -14),                # electric charge
-            (10.9, "whoosh-fast-soft", -8),                      # cut to the shrink
-            (11.2, "shimmer-medium-sparkle", -11), (11.25, "transform-shrink", -6),  # ZWOOP
-            (14.5, "reverse-whoosh-short-soft", -10),            # into chapter one
+            # one soft swish on each quick picture (cut 2 frames before each name)
+            (0.0, "pop-small-in", -12), (0.83, "swish-soft", -14), (1.63, "zip-in-soft", -14), (2.35, "whoosh-fast-soft", -14),
+            (3.11, "swish-soft", -14), (3.97, "zip-in-soft", -14), (4.87, "whoosh-fast-soft", -14), (5.35, "swish-soft", -14),
+            (5.45, "digital-blip-subtle", -14),   # lift arrives (doors open)
+            (6.09, "zip-in-soft", -14), (7.05, "whoosh-fast-soft", -14),
+            (8.49, "whoosh-slow-soft", -10),      # the crane up to the ring
+            (9.3, "pop-small-bubble", -9),        # the big question mark
         ],
     ),
 }
