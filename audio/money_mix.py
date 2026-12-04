@@ -82,29 +82,29 @@ PARTS["w01"] = wpart(1, "MoneyWordsW01", ("The Journey (Kroc's Theme)", 2.83), [
 # ---------------- words 2-8 + outro in one pass (music: King of the Desert for 2-4, Faith for 5-9) ----------------
 GRIDZ = ["whoosh-fast-soft", "whoosh-fast-medium", "move-zoom-in", "whoosh-medium-soft"]
 REST_CUES = {
-  2: [("money goes round", 0, "money-coins-pour", -32), ("maybe a big bank", 0, "impact-medium-soft", -30), ("so it cuts", 0.3, "props-box-open", -31),
-      ("smaller and smaller", 0, "data-decrease-medium", -31), ("the biggest recent", 0, "props-page-turn", -30), ("eighteen months", -0.1, "move-zoom-in", -31),
-      ("seven million", 0, "notification-failure-low", -31), ("start spending again", 0.2, "data-countup-medium", -31), ("grows back", 0, "shimmer-short-bright", -31)],
-  3: [("its like renting", 0, "foley-wood-slide", -31), ("borrow one thousand", 0, "money-notes", -32), ("plus one hundred", 0, "pop-small-in", -31),
-      ("that gap", 0, "money-coin-stack", -31), ("year one", 0, "money-coin-drop", -32), ("year two", 0, "money-coin-spin", -32), ("its a snowball", 0, "move-spin", -30),
-      ("people have argued", -0.2, "whoosh-medium-soft", -31), ("raise rates", 0, "mechanical-lock-heavy", -30), ("lower them", 0, "mechanical-lock-light", -31)],
-  4: [("roads", 0, "pop-small-in", -32), ("schools", 0, "pop-medium-in", -32), ("fire trucks", 0, "appear-burst", -32), ("police", 0, "pop-small-bubble", -32), ("hospitals", 0, "pop-medium-bubble", -32),
-      ("then money flows", 0, "money-coins-pour", -32), ("most of it", 0, "foley-paper-slide", -31), ("two sales tax", 0.6, "money-register", -32),
-      ("so people bricked", 0, "impact-light-firm", -31), ("taxed urine", 0.2, "props-drip", -31), ("and in seventeen", 0, "writing-pen-write", -31)],
-  5: [("own one slice", 0, "move-bounce", -31), ("to build factories", 0, "mechanical-ratchet-light", -31), ("the shares price goes up", 0, "data-countup-short", -31),
-      ("two dividends", 0.3, "money-coin-drop", -31), ("the price goes up", 0, "tone-step-4", -32), ("the price goes down", 0, "tone-step-1", -32),
-      ("the dutch east", 0, "props-shop-bell", -32), ("the risk", 0, "riser-2s-soft", -32), ("goes bust", 0, "faller-1s-soft", -31)],
-  6: [("crypto replaces", 0, "move-zoom-out", -31), ("when you send", 0, "digital-process-subtle", -32), ("in a new page", 0, "props-page-turn", -31),
-      ("a blockchain", 0, "mechanical-latch-light", -31), ("to cheat", 0, "digital-denied", -31), ("a secret code", 0, "digital-decrypt", -32),
-      ("for two pizzas", 0, "props-doorbell", -31), ("years later", 0, "notification-success-sparkle", -32), ("no reset", 0, "notification-failure-fall", -31)],
-  7: [("the principal", 0, "pop-small-in", -32), ("the interest the", 0, "pop-small-bubble", -32), ("and the time", 0, "time-clock", -33),
-      ("meet the credit card", 0, "foley-card-slide", -31), ("leave some unpaid", 0, "notification-error-soft", -32), ("rolls the other way", 0, "move-spin", -31),
-      ("pay on time", 0, "data-countup-short", -32), ("miss payments", 0, "data-decrease-short", -32), ("a country borrows", 0.3, "impact-light-soft", -31)],
-  8: [("step one", 0, "money-notes", -32), ("step two", 0, "foley-paper-touch", -31), ("step three", 0, "data-progress-long", -33), ("stop paying", 0, "notification-failure-thud", -31),
-      ("its split in two", 0, "transform-morph", -32), ("until the last", 0.4, "mechanical-latch-heavy", -31), ("fully yours", 0, "notification-success-ding-ding", -31),
-      ("it means dead", 0, "props-book-close", -32)],
-  9: [("is a debt", 0, "shimmer-short-soft", -32), ("debt costs interest", 0, "shimmer-short-sparkle", -32), ("fight inflation", 0, "shimmer-medium-soft", -32),
-      ("a recession", 0, "shimmer-short-bright", -32), ("eight money words", 0, "notification-success-warm", -30)],
+  2: [("money goes round", 0.35, "money-coins-pour", -36), ("maybe a big bank", 0.35, "impact-medium-soft", -34), ("so it cuts", 0.3, "props-box-open", -35),
+      ("smaller and smaller", 0.35, "data-decrease-medium", -35), ("the biggest recent", 0.35, "props-page-turn", -34), ("eighteen months", -0.1, "move-zoom-in", -35),
+      ("seven million", 0.35, "notification-failure-low", -35), ("start spending again", 0.2, "data-countup-medium", -35), ("grows back", 0.35, "shimmer-short-bright", -35)],
+  3: [("its like renting", 0.35, "foley-wood-slide", -35), ("borrow one thousand", 0.35, "money-notes", -36), ("plus one hundred", 0.35, "pop-small-in", -35),
+      ("that gap", 0.35, "money-coin-stack", -35), ("year one", 0.35, "money-coin-drop", -36), ("year two", 0.35, "money-coin-spin", -36), ("its a snowball", 0.35, "move-spin", -34),
+      ("people have argued", -0.2, "whoosh-medium-soft", -35), ("raise rates", 0.35, "mechanical-lock-heavy", -34), ("lower them", 0.35, "mechanical-lock-light", -35)],
+  4: [("roads", 0.35, "pop-small-in", -36), ("schools", 0.35, "pop-medium-in", -36), ("fire trucks", 0.35, "appear-burst", -36), ("police", 0.35, "pop-small-bubble", -36), ("hospitals", 0.35, "pop-medium-bubble", -36),
+      ("then money flows", 0.35, "money-coins-pour", -36), ("most of it", 0.35, "foley-paper-slide", -35), ("two sales tax", 0.6, "money-register", -36),
+      ("so people bricked", 0.9, "impact-light-soft", -38), ("taxed urine", 0.2, "props-drip", -35), ("and in seventeen", 0.35, "writing-pen-write", -35)],
+  5: [("own one slice", 0.35, "move-bounce", -35), ("to build factories", 0.35, "mechanical-ratchet-light", -35), ("the shares price goes up", 0.35, "data-countup-short", -35),
+      ("two dividends", 0.3, "money-coin-drop", -35), ("the price goes up", 0.35, "tone-step-4", -36), ("the price goes down", 0.35, "tone-step-1", -36),
+      ("the dutch east", 0.35, "props-shop-bell", -36), ("the risk", 0.35, "riser-2s-soft", -36), ("goes bust", 0.35, "faller-1s-soft", -35)],
+  6: [("crypto replaces", 0.35, "move-zoom-out", -35), ("when you send", 0.35, "digital-process-subtle", -36), ("in a new page", 0.35, "props-page-turn", -35),
+      ("a blockchain", 0.35, "mechanical-latch-light", -35), ("to cheat", 0.35, "digital-denied", -35), ("a secret code", 0.35, "digital-decrypt", -36),
+      ("for two pizzas", 0.35, "props-doorbell", -35), ("years later", 0.35, "notification-success-sparkle", -36), ("no reset", 0.35, "notification-failure-fall", -35)],
+  7: [("the principal", 0.35, "pop-small-in", -36), ("the interest the", 0.35, "pop-small-bubble", -36), ("and the time", 0.35, "time-clock", -37),
+      ("meet the credit card", 0.35, "foley-card-slide", -35), ("leave some unpaid", 0.35, "notification-error-soft", -36), ("rolls the other way", 0.35, "move-spin", -35),
+      ("pay on time", 0.35, "data-countup-short", -36), ("miss payments", 0.35, "data-decrease-short", -36), ("a country borrows", 0.3, "impact-light-soft", -35)],
+  8: [("step one", 0.35, "money-notes", -36), ("step two", 0.35, "foley-paper-touch", -35), ("step three", 0.35, "data-progress-long", -37), ("stop paying", 0.35, "notification-failure-thud", -35),
+      ("its split in two", 0.35, "transform-morph", -36), ("until the last", 0.4, "mechanical-latch-heavy", -35), ("fully yours", 0.35, "notification-success-ding-ding", -35),
+      ("it means dead", 0.35, "props-book-close", -36)],
+  9: [("is a debt", 0.35, "shimmer-short-soft", -36), ("debt costs interest", 0.35, "shimmer-short-sparkle", -36), ("fight inflation", 0.35, "shimmer-medium-soft", -36),
+      ("a recession", 0.35, "shimmer-short-bright", -36), ("eight money words", 0.35, "notification-success-warm", -34)],
 }
 NAMES = ["", "inflation", "recession", "interest", "taxes", "stocks", "crypto", "debt", "mortgage"]
 def at_end(p, phrase):
@@ -121,8 +121,8 @@ def rest():
         place(voice, gain_to(v, -16), TL["voiceAt"][p] - T0)
         base = PSTART[p - 1] - T0
         if p <= 8:  # grid return: the check pops, then the zoom into the next circle
-            place(fx, gain_to(sfx("click-tap-soft"), -31), base + 0.12)
-            place(fx, gain_to(sfx(GRIDZ[p % 4]), -31), base + at_end(p, NAMES[p]) + 0.02)
+            place(fx, gain_to(sfx("click-tap-soft"), -34), base + 0.12)
+            place(fx, gain_to(sfx(GRIDZ[p % 4]), -36), base + at_end(p, NAMES[p]) + 0.2)
         for ph, dt, name, db in REST_CUES[p]:
             place(fx, gain_to(sfx(name), db), base + at(p, ph) + dt)
     # music: two beds, crossfade 2 s at the start of Stocks
