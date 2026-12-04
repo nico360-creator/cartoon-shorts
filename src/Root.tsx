@@ -13,7 +13,7 @@ import { LaughShort, LAUGH_FRAMES } from "./videos/laugh/Laugh";
 import { FranklinShort, FRANKLIN_FRAMES } from "./videos/franklin/Franklin";
 import { PenicillinVideo, PENICILLIN_FRAMES, CHAPTERS as PEN_CH, chapterComp as penCh } from "./videos/long/penicillin/Penicillin";
 import { UniverseEndVideo, UNIVERSE_END_FRAMES, CHAPTERS as UE_CH, chapterComp as ueCh } from "./videos/long/universe-end/UniverseEnd";
-import { MoneyWordsIntro, INTRO_FRAMES as MW_INTRO_FRAMES } from "./videos/long/money-words/MoneyWords";
+import { MoneyWordsIntro, INTRO_FRAMES as MW_INTRO_FRAMES, MoneyWordsFull, MONEY_WORDS_FRAMES } from "./videos/long/money-words/MoneyWords";
 import { MoneyWords3D, MW3D_FRAMES, WPARTS as MW_PARTS, partComp as mwPart } from "./videos/long/money-words/Scene3D";
 import { EverydayThingsVideo, EVERYDAY_FRAMES, CHAPTERS as ET_CH, chapterComp as etCh } from "./videos/long/everyday-things/EverydayThings";
 
@@ -39,6 +39,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="EverydayThings" component={EverydayThingsVideo} durationInFrames={EVERYDAY_FRAMES} fps={30} width={1920} height={1080} />
     {ET_CH.map((c, i) => <Composition key={c.id} id={c.id} component={etCh(i)} durationInFrames={c.frames} fps={30} width={1920} height={1080} />)}
     <Composition id="MoneyWordsIntro" component={MoneyWordsIntro} durationInFrames={MW_INTRO_FRAMES} fps={30} width={1920} height={1080} />
+    <Composition id="MoneyWords" component={MoneyWordsFull} durationInFrames={MONEY_WORDS_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="MoneyWords3D" component={MoneyWords3D} durationInFrames={MW3D_FRAMES} fps={30} width={1920} height={1080} />
     {MW_PARTS.map((c, i) => <Composition key={c.id} id={c.id} component={mwPart(i)} durationInFrames={c.frames} fps={30} width={1920} height={1080} />)}
 

@@ -114,8 +114,8 @@ const Check: React.FC = () => (
   </g>
 );
 
-/** Static board. done = indexes already explained (grey + check). */
-export const GridBoard: React.FC<{ done?: number[] }> = ({ done = [] }) => (
+/** Static board. done = indexes already explained (grey + check); checkK = pop scale of the newest check. */
+export const GridBoard: React.FC<{ done?: number[]; checkK?: number; children?: React.ReactNode }> = ({ done = [], checkK = 1, children }) => (
   <svg width={1920} height={1080} viewBox="0 0 1920 1080" style={{ position: "absolute", inset: 0 }}>
     <rect width={1920} height={1080} fill="#ffffff" />
     {TOPICS.map((t, i) => {
@@ -128,17 +128,19 @@ export const GridBoard: React.FC<{ done?: number[] }> = ({ done = [] }) => (
             <g transform="scale(1.05)"><Icon /></g>
             <text y={R + 70} textAnchor="middle" fontFamily="Luckiest Guy" fontSize={54} fill={INK}>{t.name}</text>
           </g>
-          {isDone ? <Check /> : null}
+          {isDone ? <g transform={`scale(${i === done[done.length - 1] ? checkK : 1})`}><Check /></g> : null}
         </g>
       );
     })}
+    {children}
   </svg>
 );
 
 /** Camera over the flat board: slow push-in (pushFrom..zoomAt), then a portal zoom into circle `into`
  *  that ends with the circle filling the frame (its colour = the hand-off to the subject's 3D scene). */
-export const GridCamera: React.FC<{ done?: number[]; into: number; zoomAt: number; zoomLen?: number; children?: React.ReactNode }> = ({ done, into, zoomAt, zoomLen = 16, children }) => {
-  const f = useCurrentFrame();
+export const GridCamera: React.FC<{ done?: number[]; into: number; zoomAt: number; zoomLen?: number; children?: React.ReactNode; checkAt?: number; frame?: number }> = ({ done, into, zoomAt, zoomLen = 16, children, checkAt, frame }) => {
+  const f0 = useCurrentFrame(), f = frame ?? f0;
+  const checkK = checkAt === undefined ? 1 : interpolate(f, [checkAt, checkAt + 5, checkAt + 8], [0, 1.2, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const t = TOPICS[into];
   const push = interpolate(f, [0, zoomAt], [1, 1.05], { extrapolateRight: "clamp", easing: Easing.inOut(Easing.sin) });
   const z = interpolate(f, [zoomAt, zoomAt + zoomLen], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.in(Easing.cubic) });
@@ -150,11 +152,38 @@ export const GridCamera: React.FC<{ done?: number[]; into: number; zoomAt: numbe
   return (
     <AbsoluteFill style={{ backgroundColor: "#fff", overflow: "hidden" }}>
       <AbsoluteFill style={{ transform: `translate(${dx}px, ${dy}px) scale(${s})`, transformOrigin: `${t.x}px ${t.y}px` }}>
-        <GridBoard done={done} />
+        <GridBoard done={done} checkK={checkK} />
       </AbsoluteFill>
       {/* hand-off: the circle's own colour fills the frame at the end of the zoom */}
       <AbsoluteFill style={{ backgroundColor: t.fill, opacity: interpolate(z, [0.55, 1], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) }} />
       {children}
+    </AbsoluteFill>
+  );
+};
+
+/** the outro board: all 8 checked, then glowing links draw between circles on their words, then every circle lights up */
+export const OutroBoard: React.FC<{ f: number; links: [number, number, number][]; litAt: number; endAt: number }> = ({ f, links, litAt, endAt }) => {
+  const lit = interpolate(f, [litAt, litAt + 12], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const push = interpolate(f, [0, endAt], [1, 1.06], { extrapolateRight: "clamp", easing: Easing.inOut(Easing.sin) });
+  const done = lit > 0.5 ? [] : [0, 1, 2, 3, 4, 5, 6, 7];
+  return (
+    <AbsoluteFill style={{ backgroundColor: "#fff", transform: `scale(${push})` }}>
+      <GridBoard done={done}>
+        {links.map(([a, b, t0], i) => {
+          const k = interpolate(f, [t0, t0 + 10], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+          if (k <= 0) return null;
+          const A = TOPICS[a], B = TOPICS[b], dx = B.x - A.x, dy = B.y - A.y, L = Math.hypot(dx, dy) || 1;
+          const sx = A.x + (dx / L) * R, sy = A.y + (dy / L) * R, ex = A.x + (dx / L) * R + (dx - (2 * dx / L) * R) * k, ey = A.y + (dy / L) * R + (dy - (2 * dy / L) * R) * k;
+          const pulse = 0.75 + 0.25 * Math.sin((f - t0) / 4);
+          return (
+            <g key={i}>
+              <line x1={sx} y1={sy} x2={ex} y2={ey} stroke="#1d1420" strokeWidth={26} strokeLinecap="round" />
+              <line x1={sx} y1={sy} x2={ex} y2={ey} stroke="#ffd23f" strokeWidth={14} strokeLinecap="round" opacity={pulse} />
+              {k >= 1 ? <circle cx={ex - (dx / L) * 6} cy={ey - (dy / L) * 6} r={16} fill="#ffd23f" stroke="#1d1420" strokeWidth={6} /> : null}
+            </g>
+          );
+        })}
+      </GridBoard>
     </AbsoluteFill>
   );
 };

@@ -14,7 +14,9 @@ import { World, loadKit } from "./world";
 import { InkPass, noInkFallback } from "./ink";
 import { GradeEffect, GRADES, GRADE_STRENGTH, gradeFor } from "./grade";
 import { Kit } from "./build";
-import { TOTAL, SHOTS, PART_STARTS, layersAt } from "./story";
+import { TOTAL, SHOTS, PART_STARTS, layersAt, partAtF } from "./story";
+import { GridCamera, OutroBoard } from "./Grid";
+import { at, atEnd, gridEnd, NAMES, partStart } from "./cues";
 import { Word } from "../../../overlay/Overlay";
 import { Overlay16 } from "./Overlay16";
 import { TIMELINE } from "./cues";
@@ -88,12 +90,29 @@ const ShotView: React.FC<{ id: number; kit: Kit; alpha: number }> = ({ id, kit, 
 const PART_COL = ["#ffffff", "#ff8a3d", "#4da6ff", "#4cd07d", "#a77bff", "#ff5a5f", "#ffd23f", "#ff7eb6", "#2ec4b6", "#ffffff"];
 const HandOff: React.FC = () => {
   const f = useCurrentFrame();
-  let i = 0;
-  for (let k = 1; k < PART_STARTS.length - 1; k++) if (f >= PART_STARTS[k]) i = k;
-  if (i < 1) return null;
-  const u = (f - PART_STARTS[i]) / 9;
+  const i = partAtF(f);
+  if (i < 1 || i > 8) return null;
+  const a = i === 1 ? PART_STARTS[1] : Math.round(gridEnd(i) * 30) - 1;
+  if (f < a) return null;
+  const u = (f - a) / 9;
   if (u >= 1) return null;
   return <AbsoluteFill style={{ background: PART_COL[i], opacity: 1 - u * u * (3 - 2 * u) }} />;
+};
+
+/** the 2D grid between words (parts 2-8: back to the board, the last word gets its check, zoom into the next) and the outro */
+const GridLayer: React.FC = () => {
+  const f = useCurrentFrame();
+  const p = partAtF(f);
+  if (p === 9) {
+    const F = (ph: string) => Math.round(at(9, ph) * 30) - Math.round(partStart(9) * 30);
+    const links: [number, number, number][] = [[7, 6, F("is a debt")], [6, 2, F("debt costs interest")], [2, 0, F("fight inflation")], [0, 1, F("a recession")]];
+    return <OutroBoard f={f - Math.round(partStart(9) * 30)} links={links} litAt={F("eight money words")} endAt={PART_STARTS[10] - PART_STARTS[9]} />;
+  }
+  if (p < 2 || p > 8) return null;
+  const a = Math.round(partStart(p) * 30), end = Math.round(gridEnd(p) * 30);
+  if (f >= end) return null;
+  const zoomAt = Math.round((atEnd(p, NAMES[p]) + 0.02) * 30) - a;
+  return <GridCamera done={Array.from({ length: p - 1 }, (_, k) => k)} into={p - 1} zoomAt={zoomAt} zoomLen={16} checkAt={4} frame={f - a} />;
 };
 
 export const MoneyWords3D: React.FC = () => {
@@ -103,8 +122,9 @@ export const MoneyWords3D: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: "#9cbfea" }}>
       {layersAt(f).map((l, i) => <ShotView key={i ? "over" : "base"} id={l.id} kit={kit} alpha={l.alpha} />)}
-      <Overlay16 words={WORDS} />
+      <GridLayer />
       <HandOff />
+      <Overlay16 words={WORDS} />
     </AbsoluteFill>
   );
 };

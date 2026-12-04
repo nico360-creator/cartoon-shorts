@@ -8,6 +8,7 @@ import { NOINK } from "./ink";
 import { Pool, Actor, Fx, stage } from "./cast";
 import { FPS, SHOTS, camAt, ShotDef, SET, SX, SetName } from "./story";
 import { buildSets, SKY_OF } from "./sets";
+import { buildSets2 } from "./sets2";
 
 export const loadKit = () => Promise.resolve({} as Kit);
 
@@ -73,6 +74,7 @@ export class World {
       this.sets.set(name, g); R.add(g);
     }
     buildSets({ G: (n) => this.G(n), mover: (n, f) => this.mover(n, (t) => f(t)) });
+    buildSets2({ G: (n) => this.G(n), mover: (n, f) => this.mover(n, (t) => f(t)) });
   }
   private G(name: SetName) { return this.sets.get(name)!; }
   private mesh(set: SetName, geo: THREE.BufferGeometry, mat: THREE.Material, x = 0, y = 0, z = 0, shadow = true) {

@@ -22,17 +22,17 @@ export const E = (col: string, k = 1) => {
   return m;
 };
 export const B = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number) => boxGeo(V(x0, y0, z0), V(x1, y1, z1));
-const cyl = (r0: number, r1: number, h: number, n = 24) => new THREE.CylinderGeometry(r0, r1, h, n);
-const sph = (r: number, n = 20) => new THREE.SphereGeometry(r, n, Math.max(8, n / 2));
-const mk = (g: THREE.Object3D, geo: THREE.BufferGeometry, mat: THREE.Material, x = 0, y = 0, z = 0, shadow = true) => {
+export const cyl = (r0: number, r1: number, h: number, n = 24) => new THREE.CylinderGeometry(r0, r1, h, n);
+export const sph = (r: number, n = 20) => new THREE.SphereGeometry(r, n, Math.max(8, n / 2));
+export const mk = (g: THREE.Object3D, geo: THREE.BufferGeometry, mat: THREE.Material, x = 0, y = 0, z = 0, shadow = true) => {
   const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = shadow; m.receiveShadow = shadow; g.add(m); return m;
 };
-const sm = (x: number, a: number, b: number) => { const u = Math.max(0, Math.min(1, (x - a) / (b - a))); return u * u * (3 - 2 * u); };
-const FONT = "'Luckiest Guy', 'Arial Black', sans-serif";
+export const sm = (x: number, a: number, b: number) => { const u = Math.max(0, Math.min(1, (x - a) / (b - a))); return u * u * (3 - 2 * u); };
+export const FONT = "'Luckiest Guy', 'Arial Black', sans-serif";
 
 // ---------------- painted textures ----------------
 /** a text panel texture (signs, price boards) */
-const textTex = (key: string, w: number, h: number, bg: string, fg: string, text: string, sub?: string, border = "#1d1420") => ctex("txt" + key, w, h, (g) => {
+export const textTex = (key: string, w: number, h: number, bg: string, fg: string, text: string, sub?: string, border = "#1d1420") => ctex("txt" + key, w, h, (g) => {
   g.fillStyle = bg; g.fillRect(0, 0, w, h);
   g.strokeStyle = border; g.lineWidth = Math.max(6, h * 0.06); g.strokeRect(g.lineWidth / 2, g.lineWidth / 2, w - g.lineWidth, h - g.lineWidth);
   let s = h * (sub ? 0.5 : 0.66);
@@ -41,13 +41,13 @@ const textTex = (key: string, w: number, h: number, bg: string, fg: string, text
   g.fillStyle = fg; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(text, w / 2, sub ? h * 0.42 : h * 0.54);
   if (sub) { g.font = `${h * 0.22}px ${FONT}`; g.fillStyle = border; g.fillText(sub, w / 2, h * 0.8); }
 });
-const tileFloor = (key: string, a: string, b: string, n = 8) => ctex("fl" + key, 512, 512, (g) => {
+export const tileFloor = (key: string, a: string, b: string, n = 8) => ctex("fl" + key, 512, 512, (g) => {
   const s = 512 / n;
   for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { g.fillStyle = (x + y) % 2 ? a : b; g.fillRect(x * s, y * s, s, s); }
   g.strokeStyle = "rgba(40,30,40,0.22)"; g.lineWidth = 2;
   for (let i = 0; i <= n; i++) { g.beginPath(); g.moveTo(i * s, 0); g.lineTo(i * s, 512); g.stroke(); g.beginPath(); g.moveTo(0, i * s); g.lineTo(512, i * s); g.stroke(); }
 });
-const facadeTex = (key: string, wall: string, win: string, rows = 3, cols = 3, arch = false) => ctex("fac" + key, 256, 256, (g, r) => {
+export const facadeTex = (key: string, wall: string, win: string, rows = 3, cols = 3, arch = false) => ctex("fac" + key, 256, 256, (g, r) => {
   g.fillStyle = wall; g.fillRect(0, 0, 256, 256);
   const cw = 256 / cols, rh = 256 / rows;
   for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
@@ -59,12 +59,12 @@ const facadeTex = (key: string, wall: string, win: string, rows = 3, cols = 3, a
     g.fillStyle = "rgba(255,255,255,0.5)"; g.fillRect(x0 + w * 0.47, y0, 3, h);
   }
 });
-const stripeTex = (key: string, a: string, b: string) => ctex("st" + key, 256, 64, (g) => { for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? a : b; g.fillRect(i * 32, 0, 32, 64); } });
+export const stripeTex = (key: string, a: string, b: string) => ctex("st" + key, 256, 64, (g) => { for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? a : b; g.fillRect(i * 32, 0, 32, 64); } });
 const wickerTex = () => ctex("wicker", 256, 256, (g) => {
   g.fillStyle = "#c98a4e"; g.fillRect(0, 0, 256, 256);
   for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) { g.fillStyle = (x + y) % 2 ? "#a86a34" : "#d8a060"; g.fillRect(x * 32 + 3, y * 32 + 3, 26, 26); }
 });
-const coinTex = (key: string, text: string) => ctex("coin" + key, 256, 256, (g) => {
+export const coinTex = (key: string, text: string) => ctex("coin" + key, 256, 256, (g) => {
   g.fillStyle = "#ffcf33"; g.beginPath(); g.arc(128, 128, 126, 0, Math.PI * 2); g.fill();
   g.strokeStyle = "#b8860b"; g.lineWidth = 14; g.beginPath(); g.arc(128, 128, 104, 0, Math.PI * 2); g.stroke();
   g.fillStyle = "#8a5a10"; g.font = `120px ${FONT}`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(text, 128, 138);
@@ -80,7 +80,7 @@ const gaugeTex = () => ctex("gauge", 128, 1024, (g) => {
   g.strokeStyle = "#1d1420"; g.fillStyle = "#1d1420"; g.font = `44px ${FONT}`; g.textAlign = "left"; g.textBaseline = "middle";
   for (let i = 0; i <= 10; i++) { const y = 980 - i * 90; g.lineWidth = i % 5 ? 4 : 8; g.beginPath(); g.moveTo(0, y); g.lineTo(i % 5 ? 30 : 50, y); g.stroke(); if (i % 2 === 0) g.fillText(`${i}%`, 58, y); }
 });
-const boardTex = (key: string, text: string, sub: string) => textTex("pb" + key, 1024, 512, "#1f2a30", "#ffe36a", text, sub, "#ffe36a");
+export const boardTex = (key: string, text: string, sub: string) => textTex("pb" + key, 1024, 512, "#1f2a30", "#ffe36a", text, sub, "#ffe36a");
 
 // ---------------- shared numbers (cast + story use them) ----------------
 /** shop: the counter top height and the candy shelf tags */

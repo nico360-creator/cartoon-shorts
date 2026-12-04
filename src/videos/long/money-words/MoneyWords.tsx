@@ -59,3 +59,14 @@ export const MoneyWordsIntro: React.FC = () => {
     </GridCamera>
   );
 };
+
+/** the whole film: 2D intro, then every word part (3D), the grid returns and the outro */
+import { Series } from "remotion";
+import { MoneyWords3D, MW3D_FRAMES } from "./Scene3D";
+export const MONEY_WORDS_FRAMES = INTRO_FRAMES + MW3D_FRAMES;
+export const MoneyWordsFull: React.FC = () => (
+  <Series>
+    <Series.Sequence durationInFrames={INTRO_FRAMES}><MoneyWordsIntro /></Series.Sequence>
+    <Series.Sequence durationInFrames={MW3D_FRAMES}><MoneyWords3D /></Series.Sequence>
+  </Series>
+);

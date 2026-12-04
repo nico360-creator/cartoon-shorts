@@ -42,3 +42,26 @@ export const CUE = {
   gauge: A(1, "two percent a year"),
   hungary: A(1, "prices doubled"),
 };
+/** first word of the part's own name ("Recession.", ...) ends: the grid zoom lands just after it */
+export const NAMES = ["", "inflation", "recession", "interest", "taxes", "stocks", "crypto", "debt", "mortgage"];
+export const gridEnd = (p: number) => (p >= 2 && p <= 8 && has(p) ? atEnd(p, NAMES[p]) + 0.55 : -1);
+export const CUE2 = {
+  // recession
+  scared: A(2, "people get scared"), cutWorker: A(2, "so it cuts a worker"), smaller: A(2, "smaller and smaller"), regrow: A(2, "start spending again"),
+  loopStart: A(2, "you buy coffee"),
+  // interest
+  snow3: A(3, "its a snowball"), raise: A(3, "raise rates"), lower: A(3, "lower them"), hot: A(3, "prices too hot"), cold: A(3, "economy too cold"),
+  // taxes
+  roads: A(4, "roads"), schools: A(4, "schools"), fire: A(4, "fire trucks"), police: A(4, "police"), hospitals: A(4, "hospitals"),
+  flowIn: A(4, "then money flows"), flowOut: A(4, "flows back out"), brick: A(4, "so people bricked"),
+  // stocks
+  slice: A(5, "own one slice"), build: A(5, "to build factories"), shops: A(5, "open shops"), up: A(5, "the price goes up"), down: A(5, "the price goes down"),
+  bust: A(5, "goes bust"), risk: A(5, "the risk"), divi: A(5, "small payments"),
+  // crypto
+  aside: A(6, "crypto replaces"), send: A(6, "when you send coins"), block: A(6, "in a new page"), chain: A(6, "each new block"), cheat: A(6, "to cheat"), key: A(6, "a secret code"),
+  lose: A(6, "and if you lose"),
+  // debt
+  snow7: A(7, "the snowball that grows"), card: A(7, "meet the credit card"), onTime: A(7, "pay on time"), miss: A(7, "miss payments"),
+  // mortgage
+  split: A(8, "its split in two"), eachMonth: A(8, "but each month"), last: A(8, "until the last payment"), fore: A(8, "stop paying"), payBack: A(8, "step three"),
+};
