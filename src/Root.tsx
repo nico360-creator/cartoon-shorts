@@ -13,6 +13,7 @@ import { LaughShort, LAUGH_FRAMES } from "./videos/laugh/Laugh";
 import { FranklinShort, FRANKLIN_FRAMES } from "./videos/franklin/Franklin";
 import { PenicillinVideo, PENICILLIN_FRAMES, CHAPTERS as PEN_CH, chapterComp as penCh } from "./videos/long/penicillin/Penicillin";
 import { UniverseEndVideo, UNIVERSE_END_FRAMES, CHAPTERS as UE_CH, chapterComp as ueCh } from "./videos/long/universe-end/UniverseEnd";
+import { MoneyWordsIntro, INTRO_FRAMES as MW_INTRO_FRAMES } from "./videos/long/money-words/MoneyWords";
 import { EverydayThingsVideo, EVERYDAY_FRAMES, CHAPTERS as ET_CH, chapterComp as etCh } from "./videos/long/everyday-things/EverydayThings";
 
 // Register each new short here, next to BridgeShort (the skill's example video).
@@ -36,6 +37,7 @@ export const RemotionRoot: React.FC = () => (
     {UE_CH.map((c, i) => <Composition key={c.id} id={c.id} component={ueCh(i)} durationInFrames={c.frames} fps={30} width={1920} height={1080} />)}
     <Composition id="EverydayThings" component={EverydayThingsVideo} durationInFrames={EVERYDAY_FRAMES} fps={30} width={1920} height={1080} />
     {ET_CH.map((c, i) => <Composition key={c.id} id={c.id} component={etCh(i)} durationInFrames={c.frames} fps={30} width={1920} height={1080} />)}
+    <Composition id="MoneyWordsIntro" component={MoneyWordsIntro} durationInFrames={MW_INTRO_FRAMES} fps={30} width={1920} height={1080} />
 
   </>
 );

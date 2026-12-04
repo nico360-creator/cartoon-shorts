@@ -1,0 +1,32 @@
+[
+ {
+  "word": "Money",
+  "start": 0.0,
+  "end": 0.28
+ },
+ {
+  "word": "words",
+  "start": 0.28,
+  "end": 0.46
+ },
+ {
+  "word": "you",
+  "start": 0.46,
+  "end": 0.62
+ },
+ {
+  "word": "need",
+  "start": 0.62,
+  "end": 0.74
+ },
+ {
+  "word": "to",
+  "start": 0.74,
+  "end": 0.88
+ },
+ {
+  "word": "understand.",
+  "start": 0.88,
+  "end": 1.26
+ }
+]
