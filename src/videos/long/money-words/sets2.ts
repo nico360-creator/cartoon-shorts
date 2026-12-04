@@ -6,7 +6,7 @@ import * as THREE from "three";
 import { Batch, lam } from "./build";
 import { ctex, rng, cobble, rep } from "./paint";
 import { SetName, V3, glide } from "./story";
-import { CUE2 } from "./cues";
+import { CUE2, gridEnd } from "./cues";
 import { Kit2, C, TEX, E, B, cyl, sph, mk, sm, FONT, textTex, tileFloor, facadeTex, stripeTex, boardTex } from "./sets";
 
 // ---------------- shared numbers (story + cast use them) ----------------
@@ -150,7 +150,7 @@ const mapTex = () => ctex("worldmap", 1024, 512, (g, r) => {
   g.strokeStyle = "rgba(255,255,255,0.35)"; g.lineWidth = 2; for (let i = 0; i < 9; i++) { g.beginPath(); g.moveTo(0, i * 64); g.lineTo(1024, i * 64); g.stroke(); }
 });
 const cuneiTex = () => ctex("cunei", 256, 512, (g, r) => {
-  g.fillStyle = "#4a4458"; g.fillRect(0, 0, 256, 512); g.fillStyle = "#2a2632";
+  g.fillStyle = "#8a8498"; g.fillRect(0, 0, 256, 512); g.fillStyle = "#3a3448";
   for (let y = 30; y < 500; y += 24) for (let x = 20; x < 236; x += 18 + r() * 10) { g.beginPath(); g.moveTo(x, y); g.lineTo(x + 10, y + 4); g.lineTo(x, y + 8); g.fill(); if (r() < 0.4) g.fillRect(x + 4, y - 6, 3, 14); }
 });
 const brickTex = () => ctex("bricks2", 256, 256, (g) => {
@@ -344,8 +344,9 @@ export function buildSets2(K: Kit2) {
     for (const [x0, x1] of [[-14, -4], [4, 14]] as const) { b.add(B(x0, 0, -8, x1, 3.6, -6.8), C("#d8b07a")); for (let x = x0; x < x1; x += 1.0) b.add(B(x, 3.6, -8, x + 0.5, 4.1, -6.8), C("#d8b07a")); }
     b.add(B(-4, 0, -8, -3, 5, -6.8), C("#3f6fb5")); b.add(B(3, 0, -8, 4, 5, -6.8), C("#3f6fb5")); // the blue gate towers
     // Hammurabi's stone (stele), a tall dark stone with carved writing
-    b.add(cyl(0.55, 0.62, 2.4, 20).translate(1.6, 1.2, -2.2), TEX("cunei", cuneiTex()));
-    b.add(sph(0.56, 20).scale(1, 0.5, 1).translate(1.6, 2.4, -2.2), C("#4a4458"));
+    b.add(B(1.0, 0.15, -2.45, 2.2, 2.75, -1.95), C("#5a5468"));
+    b.add(new THREE.PlaneGeometry(1.1, 2.4).translate(1.6, 1.45, -1.94), TEX("cunei", cuneiTex()));
+    b.add(cyl(0.6, 0.6, 0.5, 20, ).rotateX(Math.PI / 2).scale(1, 0.6, 1).translate(1.6, 2.75, -2.2), C("#5a5468"));
     b.add(B(0.9, 0, -2.9, 2.3, 0.15, -1.5), C("#b89a70"));
     // market stalls with awnings, pots, baskets, palms
     for (const [x, col] of [[-7, "#c8302a"], [7.5, "#3f6fb5"]] as const) {
@@ -369,7 +370,7 @@ export function buildSets2(K: Kit2) {
     // big wall screen + the thermostat dial
     b.add(B(-6.5, 2.0, -4.4, -0.5, 4.6, -4.3), C("#1a1a24"));
     b.add(B(1.2, 1.6, -4.4, 5.6, 4.8, -4.32), C("#1a1a24"));
-    b.add(cyl(1.4, 1.4, 0.06, 40).rotateX(Math.PI / 2).translate(3.4, 3.2, -4.28), lam("thermo", () => ({ map: ctex("thermoDial", 256, 256, (q) => { const gr = q.createLinearGradient(0, 0, 256, 0); gr.addColorStop(0, "#3f8fe8"); gr.addColorStop(0.5, "#f4f6fb"); gr.addColorStop(1, "#e0453c"); q.fillStyle = gr; q.fillRect(0, 0, 256, 256); q.fillStyle = "#1d1420"; q.font = `30px ${FONT}`; q.textAlign = "center"; q.fillText("COLD", 50, 140); q.fillText("HOT", 206, 140); }) })));
+    b.add(new THREE.CircleGeometry(1.4, 40).translate(3.4, 3.2, -4.27), lam("thermo", () => ({ map: ctex("thermoDial", 256, 256, (q) => { const gr = q.createLinearGradient(0, 0, 256, 0); gr.addColorStop(0, "#3f8fe8"); gr.addColorStop(0.5, "#f4f6fb"); gr.addColorStop(1, "#e0453c"); q.fillStyle = gr; q.fillRect(0, 0, 256, 256); q.fillStyle = "#1d1420"; q.font = `30px ${FONT}`; q.textAlign = "center"; q.fillText("COLD", 50, 140); q.fillText("HOT", 206, 140); }) })));
     // desks with monitors in two rows
     for (const z of [-1.8, 0.8]) for (let i = 0; i < 4; i++) {
       const x = -5.4 + i * 3.6; b.add(B(x - 1.2, 0.72, z - 0.5, x + 1.2, 0.78, z + 0.5), C("#c8ccd8")); b.add(B(x - 1.1, 0, z - 0.45, x - 1.0, 0.72, z + 0.45), C("#5a5f6a")); b.add(B(x + 1.0, 0, z - 0.45, x + 1.1, 0.72, z + 0.45), C("#5a5f6a"));
@@ -440,7 +441,7 @@ export function buildSets2(K: Kit2) {
     clouds(K, s, g, 5, 26, -50); birds(K, s, g, 5, 15, -10); cars(K, s, g, 4, 3, 80, 6);
     K.mover(s, (t) => {
       const pk = (t0: number) => sm(t, t0 - 0.05, t0 + 0.3);
-      const on = t > CUE2.roads - 1 && t < CUE2.flowIn + 30; // only the taxes part animates the pop-ins
+      const on = t > gridEnd(4) - 0.1 && t < CUE2.flowIn + 30; // only the taxes part animates the pop-ins (hidden until their word)
       const k = (t0: number) => (on ? Math.max(0.001, pk(t0)) : 1);
       school.scale.setScalar(k(CUE2.schools)); police.scale.setScalar(k(CUE2.police)); hosp.scale.setScalar(k(CUE2.hospitals)); fire.scale.setScalar(k(CUE2.fire));
       lamps.forEach((q, i) => q.scale.setScalar(on ? Math.max(0.001, pk(CUE2.roads + i * 0.06)) : 1));
@@ -811,7 +812,7 @@ export function buildSets2(K: Kit2) {
       tree(b, x + 3.5, -1.0, 0.9, i % 2 ? "#4caf50" : "#5aaf4a");
     });
     // year posts along the pavement (the 30-year timeline)
-    for (let k = 0; k <= 30; k++) b.add(B(-15 + k - 0.04, 0, 2.9, -15 + k + 0.04, k % 5 === 0 ? 0.9 : 0.5, 2.98), C(k % 5 === 0 ? "#f2c230" : "#ffffff"));
+    for (let k = 0; k <= 30; k++) { b.add(B(-15 + k - 0.06, 0, 2.9, -15 + k + 0.06, k % 5 === 0 ? 1.4 : 0.7, 3.02), C(k % 5 === 0 ? "#f2c230" : "#ffffff")); b.add(cyl(0.09, 0.09, 0.03, 12).rotateX(Math.PI / 2).translate(-15 + k, k % 5 === 0 ? 1.2 : 0.55, 3.04), C("#ffcf33")); }
     b.add(B(1.5, 0, 0.1, 3.5, 0.9, 1.6), C("#3f8fe8")); b.add(B(1.8, 0.9, 0.3, 3.2, 1.4, 1.4), C("#cfe8f4"));
     b.build(g);
     cars(K, s, g, 6, 3, 90, 5); birds(K, s, g, 5, 14, -10); clouds(K, s, g, 5, 26, -60);

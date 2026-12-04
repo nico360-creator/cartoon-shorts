@@ -32,41 +32,39 @@ const SIGN_LIST: [number, string, number, string, string, string?][] = [
   [1, "two percent a year", 1.8, "2% A YEAR", GREEN, "normal"],
   [1, "prices doubled", 2.8, "x2 EVERY 15 HOURS", RED, "Hungary, 1946"],
   // 2. recession
-  [2, "a recession is when", 4.0, "ECONOMY SHRINKS", RED, "for months in a row"],
+  [2, "a recession is when", 3.0, "ECONOMY SHRINKS", RED, "for months in a row"],
   [2, "your spending is", 2.8, "YOUR SPENDING", GREEN, "= someone's income"],
   [2, "two quarters in a row", 2.4, "2 QUARTERS", BLUE, "about half a year"],
   [2, "the great recession", 3.0, "DEC 2007 – JUNE 2009", RED, "the Great Recession"],
   [2, "seven million", 2.4, "7 MILLION JOBS", RED, "lost in the U.S."],
   // 3. interest
-  [3, "interest is the price", 3.6, "THE PRICE OF BORROWING", BLUE, "paid on top of the loan"],
+  [3, "interest is the price", 3.0, "THE PRICE OF BORROWING", BLUE, "paid on top of the loan"],
   [3, "its like renting", 2.4, "RENT FOR MONEY", PURPLE],
   [3, "compound interest", 2.4, "COMPOUND INTEREST", GREEN, "interest on interest"],
   [3, "twenty percent a year", 2.4, "MAX 20% A YEAR", RED, "Babylon, ~1750 BC"],
   // 4. taxes
-  [4, "a tax is money", 4.0, "MONEY YOU OWE", RED, "the government, by law"],
+  [4, "a tax is money", 3.0, "MONEY YOU OWE", RED, "the government, by law"],
   [4, "three main taxes", 2.2, "3 MAIN TAXES", BLUE],
   [4, "nothing is certain", 3.0, "DEATH & TAXES", PURPLE, "Benjamin Franklin, 1789"],
   // 5. stocks
-  [5, "a stock is a small", 3.6, "A PIECE OF A COMPANY", RED, "1 piece = 1 share"],
+  [5, "a stock is a small", 3.0, "A PIECE OF A COMPANY", RED, "1 piece = 1 share"],
   [5, "make money in two ways", 2.2, "2 WAYS TO EARN", GREEN],
   [5, "on the stock market", 2.2, "THE STOCK MARKET", BLUE],
   [5, "the risk", 2.6, "PRICES CAN FALL", RED],
   // 6. crypto
-  [6, "crypto short for", 4.0, "DIGITAL MONEY", BLUE, "no bank in the middle"],
+  [6, "crypto short for", 3.0, "DIGITAL MONEY", BLUE, "no bank in the middle"],
   [6, "one big public", 2.6, "1 PUBLIC RECORD BOOK", GREEN],
   [6, "for two pizzas", 2.6, "10,000 BTC = 2 PIZZAS", RED, "May 22, 2010"],
   // 7. debt
-  [7, "debt is money you", 3.4, "MONEY YOU OWE", RED, "paid back with interest"],
+  [7, "debt is money you", 3.0, "MONEY YOU OWE", RED, "paid back with interest"],
   [7, "three parts", 2.0, "3 PARTS", BLUE],
   [7, "rolls the other way", 2.6, "THE SNOWBALL FLIPS", RED],
   [7, "credit score is", 2.6, "CREDIT SCORE", PURPLE, "how well you pay back"],
   // 8. mortgage
-  [8, "a mortgage is a loan", 4.2, "LOAN + HOUSE AS GUARANTEE", BLUE],
+  [8, "a mortgage is a loan", 3.0, "LOAN + HOUSE AS GUARANTEE", BLUE],
   [8, "the down payment", 2.0, "DOWN PAYMENT", GREEN],
   [8, "its split in two", 2.4, "INTEREST + LOAN", PURPLE],
   [8, "it means dead pledge", 2.6, "DEAD PLEDGE", RED, "old French: mort gage"],
-  // outro
-  [9, "eight money words", 2.6, "8 / 8", GREEN],
 ];
 const SIGNS: Sign[] = SIGN_LIST.filter(([p, ph]) => has(p, ph)).map(([p, ph, d, txt, col, sub]): Sign => [at(p, ph) - 0.07, at(p, ph) - 0.07 + d, txt, col, "top", sub])
   .sort((a, b) => a[0] - b[0]).map((s, i, all) => (all[i + 1] && all[i + 1][0] < s[1] ? [s[0], all[i + 1][0] - 0.03, ...s.slice(2)] as Sign : s)); // never two at once

@@ -280,7 +280,7 @@ const narrator = (out: Stage, cam: CamInfo, t: number, s: ShotDef, ox: number) =
     if (!hp) continue;
     const pd = PROPS[h.key](t);
     const [x, y, z] = handWorld(cam, p, [hp[0] + (h.hand ? 0.02 : -0.02), hp[1] + 0.03]);
-    out.fx.push({ key: pd.key, cw: pd.cw, ch: pd.ch, draw: pd.draw, x, y: y + (pd.ch / pd.cw) * h.w * 0.25, z, w: h.w, h: (h.w * pd.ch) / pd.cw });
+    out.fx.push({ key: pd.key, cw: pd.cw, ch: pd.ch, draw: pd.draw, x, y: y + (pd.ch / pd.cw) * h.w * 0.25 * (h.rot ? 0 : 1), z, w: h.w, h: (h.w * pd.ch) / pd.cw, rot: h.rot ?? 0 });
   }
 };
 
@@ -496,8 +496,8 @@ const town: StageFn = (out, cam, t, t0, ox, s) => {
   L(out, 2, "haircuts", "HAIRCUTS", ox + 7, 4.8, -5.5, 1.6, t, "heres how it");
   L(out, 2, "houses", "HOUSES", ox - 4, 5.4, 8, 1.6, t, "heres how it");
   L(out, 2, "the workers buy", "SHOES", ox + 7, 4.2, -5, 1.4, t, "money goes round", GRN);
-  L(out, 2, "money goes round", "MONEY LOOP", ox, 3.2, 0, 2.6, t, "your spending is", GRN);
-  L(out, 2, "the loop feeds", "SMALLER...", ox, 3.0, 0, 2.6, t, "how do experts", RED);
+  L(out, 2, "money goes round", "MONEY LOOP", ox, 3.2, 0, 5.0, t, "your spending is", GRN);
+  L(out, 2, "the loop feeds", "SMALLER...", ox, 3.0, 0, 5.0, t, "how do experts", RED);
   L(out, 2, "grows back", "BACK UP!", ox + 0.6, 3.2, 3.8, 1.6, t, undefined, GRN);
 };
 const cafe: StageFn = (out, cam, t, t0, ox, s) => {
@@ -513,12 +513,12 @@ const kiosk: StageFn = (out, cam, t, t0, ox, s) => {
 const bank: StageFn = (out, cam, t, t0, ox, s) => {
   if (s.part === 2) L(out, 2, "maybe a big bank", "BANK FAILED", ox, 3.4, -1.9, 1.8, t, undefined, RED);
   if (s.part === 3) {
-    L(out, 3, "the borrower", "BORROWER", ox - 1.3, 2.3, -0.6, 1.3, t, "its like renting", BLU);
-    L(out, 3, "the lender", "LENDER", ox + 1.7, 2.9, -1.9, 1.1, t, "its like renting", GRN);
+    L(out, 3, "the borrower", "BORROWER", ox - 0.9, 1.85, -0.5, 0.9, t, "its like renting", BLU);
+    L(out, 3, "the lender", "LENDER", ox + 1.4, 1.7, -1.9, 0.8, t, "its like renting", GRN);
     if (has(3, "the borrower") && t > at(3, "on top of") && t < at(3, "its like renting")) arrowUp(out, "intB", "#ffcf33", ox + 0.9, 1.5, -1.2, 0.3, t, at(3, "on top of"));
     L(out, 3, "a percent per year", "% PER YEAR", ox, 3.4, -1.9, 1.8, t, "borrow one thousand", PUR);
-    L(out, 3, "borrow one thousand", "$1,000 + 10%", ox, 2.5, -1.6, 1.5, t, "plus one hundred", BLU);
-    L(out, 3, "plus one hundred", "= $1,100", ox, 2.5, -1.6, 1.3, t, "it works the other", GRN);
+    L(out, 3, "borrow one thousand", "$1,000 + 10%", ox - 0.7, 1.95, -1.4, 0.9, t, "plus one hundred", BLU);
+    L(out, 3, "plus one hundred", "= $1,100", ox - 0.7, 1.95, -1.4, 0.8, t, "it works the other", GRN);
     L(out, 3, "when you save", "SAVER", ox - 2.2, 2.3, -0.7, 0.9, t, "the bank earns", GRN);
     L(out, 3, "the bank lends", "BANK", ox, 2.9, -1.9, 0.9, t, "the bank earns", BLU);
     L(out, 3, "other people", "BORROWERS", ox + 2.6, 2.3, -0.7, 1.2, t, "the bank earns", PUR);
@@ -526,7 +526,6 @@ const bank: StageFn = (out, cam, t, t0, ox, s) => {
     L(out, 3, "that gap", "THE GAP = PROFIT", ox + 6.2, 3.9, -4.2, 2.0, t, undefined, GRN);
   }
   if (s.part === 7) {
-    L(out, 7, "debt is money", "MONEY YOU OWE", ox + 0.2, 2.6, -1.5, 1.6, t, "how does it work", RED);
     L(out, 7, "the principal", "PRINCIPAL", ox - 2.4, 2.0, -1.9, 1.3, t, "you pay in pieces", BLU);
     L(out, 7, "the interest the", "INTEREST", ox, 2.0, -1.9, 1.2, t, "you pay in pieces", RED);
     L(out, 7, "and the time", "TIME", ox + 2.4, 2.0, -1.9, 0.9, t, "you pay in pieces", PUR);
@@ -549,8 +548,9 @@ const snowhill: StageFn = (out, cam, t, t0, ox, s) => {
 };
 const babylon: StageFn = (out, cam, t, t0, ox, s) => {
   if (s.part !== 3) return;
-  L(out, 3, "four thousand years", "4,000 YEARS", ox - 2.6, 3.2, -3.0, 1.6, t, "king hammurabi", PUR);
-  L(out, 3, "twenty percent", "MAX 20%", ox + 1.6, 3.4, -2.2, 1.3, t, undefined, RED);
+  L(out, 3, "four thousand years", "4,000 YEARS", ox - 2.6, 2.6, -2.0, 2.4, t, "king hammurabi", PUR);
+  L(out, 3, "legal limit", "LEGAL LIMIT", ox + 0.2, 2.4, -1.4, 1.2, t, "twenty percent", PUR);
+  L(out, 3, "twenty percent", "MAX 20%", ox + 0.2, 2.4, -1.4, 1.1, t, undefined, RED);
 };
 const control: StageFn = (out, cam, t, t0, ox, s) => {
   if (s.part === 2) L(out, 2, "jobs income", "JOBS · INCOME · FACTORIES", ox - 3.5, 4.9, -4.2, 3.4, t, undefined, BLU);
@@ -564,11 +564,11 @@ const control: StageFn = (out, cam, t, t0, ox, s) => {
 };
 const civic: StageFn = (out, cam, t, t0, ox, s) => {
   if (s.part === 4) {
-    L(out, 4, "the government sets", "RULES", ox - 2.4, 8.8, -14, 1.6, t, "then money flows", BLU);
-    L(out, 4, "at what rate", "RATE %", ox + 2.4, 8.8, -14, 1.6, t, "then money flows", RED);
+    L(out, 4, "the government sets", "RULES", ox - 3.0, 8.2, -13.5, 3.2, t, "then money flows", BLU);
+    L(out, 4, "at what rate", "RATE %", ox + 3.0, 8.2, -13.5, 3.2, t, "then money flows", RED);
     L(out, 4, "flows in", "TAXES IN", ox - 8, 6, -4, 2.2, t, "you meet three", GRN);
     L(out, 4, "flows back out", "SERVICES OUT", ox + 8, 6, -4, 2.6, t, "you meet three", BLU);
-    L(out, 4, "it often pays", "SCHOOLS + ROADS", ox - 14, 6.4, -3.6, 2.6, t, undefined, GRN);
+    L(out, 4, "it often pays", "SCHOOLS + ROADS", ox - 14, 5.3, -3.6, 2.6, t, undefined, GRN);
   }
   if (s.part === 7) {
     L(out, 7, "study", "STUDY", ox - 14, 6.4, -3.6, 1.6, t, "but debt can also", BLU);
@@ -579,7 +579,6 @@ const civic: StageFn = (out, cam, t, t0, ox, s) => {
 };
 const office: StageFn = (out, cam, t, t0, ox, s) => {
   if (s.part === 2) {
-    L(out, 2, "two quarters", "2 QUARTERS", ox + 0.8, 2.0, -1.4, 1.2, t, "a quarter is", BLU);
     L(out, 2, "a quarter is", "1 QUARTER = 3 MONTHS", ox + 0.8, 2.0, -1.4, 1.9, t, "so about half", PUR);
     L(out, 2, "half a year", "≈ 6 MONTHS", ox + 0.8, 2.0, -1.4, 1.4, t, undefined, RED);
   }
@@ -593,13 +592,12 @@ const office: StageFn = (out, cam, t, t0, ox, s) => {
 };
 const oldeng: StageFn = (out, cam, t, t0, ox, s) => {
   if (s.part === 4) {
-    L(out, 4, "sixteen ninety-six", "1696", ox - 6.5, 5.0, -1.5, 1.2, t, undefined, PUR);
+    L(out, 4, "sixteen ninety-six", "1696", ox - 3.4, 3.4, -2.2, 1.4, t, undefined, PUR);
     L(out, 4, "a tax on windows", "WINDOW TAX", ox, 10.2, -2.9, 2.8, t, undefined, RED);
     L(out, 4, "more windows more", "MORE = MORE TAX", ox + 3, 6.2, -2.6, 2.6, t, "so people bricked", RED);
   }
   if (s.part === 8) {
     L(out, 8, "mort gage", "MORT GAGE", ox - 2.0, 2.9, -1.0, 1.4, t, "it means dead", PUR);
-    L(out, 8, "it means dead", "DEAD PLEDGE", ox - 2.0, 2.9, -1.0, 1.5, t, undefined, RED);
   }
 };
 const rome: StageFn = (out, cam, t, t0, ox, s) => {
@@ -678,29 +676,29 @@ const apartment: StageFn = (out, cam, t, t0, ox, s) => {
 };
 const phoneshop: StageFn = (out, cam, t, t0, ox, s) => {
   if (s.part !== 7) return;
-  L(out, 7, "buy now pay later", "BUY NOW, PAY LATER", ox + 0.6, 2.4, -1.5, 2.2, t, "pay the full bill", PUR);
-  L(out, 7, "theres usually no interest", "FULL = NO INTEREST", ox + 0.6, 2.4, -1.5, 2.2, t, "leave some unpaid", GRN);
-  L(out, 7, "charged interest", "LEFTOVER = INTEREST", ox + 0.6, 2.4, -1.5, 2.3, t, "and that interest", RED);
-  L(out, 7, "the small minimum", "MINIMUM", ox + 0.6, 2.4, -1.5, 1.4, t, "a cheap phone", RED);
-  L(out, 7, "costing much more", "$$$ + YEARS", ox + 0.6, 2.4, -1.5, 1.6, t, undefined, RED);
+  L(out, 7, "buy now pay later", "BUY NOW, PAY LATER", ox + 0.6, 2.0, -1.0, 1.6, t, "pay the full bill", PUR);
+  L(out, 7, "theres usually no interest", "FULL = NO INTEREST", ox + 0.6, 2.0, -1.0, 1.6, t, "leave some unpaid", GRN);
+  L(out, 7, "charged interest", "LEFTOVER = INTEREST", ox + 0.6, 2.0, -1.0, 1.7, t, "and that interest", RED);
+  L(out, 7, "the small minimum", "MINIMUM", ox + 0.6, 2.0, -1.0, 1.0, t, "a cheap phone", RED);
+  L(out, 7, "costing much more", "$$$ + YEARS", ox + 0.6, 2.0, -1.0, 1.1, t, undefined, RED);
 };
 const houses: StageFn = (out, cam, t, t0, ox, s) => {
-  if (s.part === 4) { L(out, 4, "three property tax", "PROPERTY TAX", ox, 6.4, -3.6, 2.4, t, undefined, RED); L(out, 4, "every year", "EVERY YEAR", ox, 5.4, -3.6, 1.8, t, undefined, BLU); }
+  if (s.part === 4) { L(out, 4, "three property tax", "PROPERTY TAX", ox - 1.6, 3.4, -1.6, 1.6, t, undefined, RED); L(out, 4, "every year", "EVERY YEAR", ox + 1.6, 3.4, -1.6, 1.4, t, undefined, BLU); }
   if (s.part !== 8) return;
-  L(out, 8, "the home itself", "HOME = GUARANTEE", ox, 6.6, -3.6, 3.0, t, "how does it work", BLU);
-  L(out, 8, "the lender can take", "BANK CAN TAKE IT", ox, 6.6, -3.6, 3.0, t, "how does it work", RED);
-  L(out, 8, "huge amount", "$$$$$", ox, 6.4, -3.6, 1.8, t, "step one", RED);
+  L(out, 8, "the home itself", "HOME = GUARANTEE", ox, 4.6, -1.8, 2.4, t, "how does it work", BLU);
+  L(out, 8, "the lender can take", "BANK CAN TAKE IT", ox, 4.6, -1.8, 2.4, t, "how does it work", RED);
+  L(out, 8, "huge amount", "$$$$$", ox, 4.6, -1.8, 1.6, t, "step one", RED);
   L(out, 8, "the down payment", "DOWN PAYMENT", ox + 0.2, 2.6, 1.6, 1.6, t, "step two", GRN);
   L(out, 8, "step three", "EVERY MONTH", ox - 15, 2.0, 3.0, 1.8, t, "the house is the", BLU);
   L(out, 8, "fifteen", "15 YEARS", ox, 2.0, 3.0, 1.6, t, "the house is the", BLU);
   L(out, 8, "or thirty", "30 YEARS", ox + 15, 2.0, 3.0, 1.6, t, "the house is the", BLU);
-  L(out, 8, "called foreclosure", "FORECLOSURE", ox, 6.4, -3.6, 2.6, t, "now look inside", RED);
+  L(out, 8, "called foreclosure", "FORECLOSURE", ox, 4.6, -1.8, 2.4, t, "now look inside", RED);
   if (has(8, "now look inside") && t > at(8, "now look inside") - 0.1 && t < at(8, "until the last")) {
     const k = 0.85 - 0.6 * Math.min(1, Math.max(0, (t - at(8, "but each month")) / 3.5));
     const kq = Math.round(k * 24) / 24;
-    pop(out, "pie" + kq, 300, 300, (p) => fxPie(p, kq), ox + 0.9, 1.6, 1.3, 0.9, t, at(8, "its split in two"));
-    L(out, 8, "pays the interest", "INTEREST", ox + 1.9, 2.0, 1.3, 1.0, t, "until the last", RED);
-    L(out, 8, "pays off the loan", "LOAN", ox + 1.9, 1.4, 1.3, 0.8, t, "until the last", GRN);
+    pop(out, "pie" + kq, 300, 300, (p) => fxPie(p, kq), ox + 0.55, 1.6, 1.3, 0.8, t, at(8, "its split in two"));
+    L(out, 8, "pays the interest", "INTEREST", ox + 1.35, 1.95, 1.3, 0.7, t, "until the last", RED);
+    L(out, 8, "pays off the loan", "LOAN", ox + 1.35, 1.35, 1.3, 0.55, t, "until the last", GRN);
   }
   L(out, 8, "fully yours", "PAID!", ox + 0.9, 2.5, 1.2, 1.1, t, "and the word itself", GRN);
 };

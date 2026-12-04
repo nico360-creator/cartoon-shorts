@@ -53,7 +53,7 @@ export const POSE: Record<string, Hands> = {
   sad: [[-0.12, 0.78], [0.12, 0.78]],
 };
 /** a prop card held in one hand: key (cast.ts draws it), hand (0 screen-left, 1 screen-right), width in metres */
-export type Held = { key: string; hand: 0 | 1; w: number; t0?: number; t1?: number };
+export type Held = { key: string; hand: 0 | 1; w: number; t0?: number; t1?: number; rot?: number };
 export type PoseKey = { t: number; pose: keyof typeof POSE };
 export type Nar = { p: V3; ex?: Expr; ex2?: [number, Expr]; look?: number; poses: PoseKey[]; held?: Held[]; ride?: (t: number) => V3 };
 
@@ -172,13 +172,13 @@ const W2: Raw[] = [
   S("town", T(2, "money goes round"), 40, [0, 22, 7], [0, 0, 0], [GO([3, 19, 5], [0, 0, -0.5])]),
   S("town", T(2, "your spending is"), 32, [1.8, 1.7, 8.6], [0.6, 1.3, 4.5], [GO([0, 1.65, 7.8], [0.6, 1.3, 4.5])], N(0.6, 4.5, "grin", [at0(0, "holdL"), at0(W(2, "income"), "give")], { held: [{ key: "gold", hand: 0, w: 0.2 }] })),
   S("town", T(2, "now something goes"), 34, [-3, 4, 14], [0, 1.5, 0], [GO([-1, 3, 11], [0, 1.5, 0])], N(0.6, 4.5, "nervous", [at0(0, "handsHead")])),
-  S("bank", T(2, "maybe a big bank"), 34, [0, 2.4, 6.5], [0, 2.4, -3], [M(T(2, "maybe a big bank"), 0.3, [0, 2.2, 3.4], [0, 2.3, -3], "burst")], N(0, -0.9, "shock", [at0(0, "bothUp")])),
-  S("cafe", T(2, "the caf sells"), 34, [2.5, 2.3, 5], [0, 1, -1], [GO([-1.5, 2.1, 4.6], [0, 1, -1])], N(1.0, -2.65, "nervous", [at0(0, "shrug")])),
+  S("bank", T(2, "maybe a big bank"), 34, [0, 1.9, 7.5], [0, 1.8, -3], [M(T(2, "maybe a big bank"), 0.3, [0, 1.8, 4.2], [0, 1.75, -3], "burst")], N(0, -0.9, "shock", [at0(0, "bothUp")])),
+  S("cafe", T(2, "the caf sells"), 34, [2.5, 2.1, 5], [0.6, 1.2, -1], [GO([-1.0, 2.0, 4.6], [0.6, 1.2, -1])], N(1.7, -0.9, "nervous", [at0(0, "shrug")])),
   S("cafe", T(2, "so it cuts"), 30, [-0.4, 1.5, 3.2], [-2.4, 1.1, 0], [GO([-1.2, 1.45, 2.6], [-2.4, 1.1, 0])], N(-2.4, 0, "pained", [at0(0, "carry")], { held: [{ key: "box", hand: 1, w: 0.5 }] })),
   S("town", T(2, "that worker stops"), 36, [9, 3.4, 4.5], [6, 1.4, -5], [GO([4.5, 3.2, 5], [6, 1.4, -5])]),
   S("town", T(2, "the loop feeds"), 40, [0, 18, 10], [0, 0, 0], [GO([0, 13, 7], [0, 0, 0])]),
   S("office", T(2, "how do experts"), 32, [1.0, 1.7, 3.6], [1.4, 1.3, -1.2], [GO([2.4, 1.7, 3.0], [1.2, 1.3, -1.2])], N(2.4, -0.6, "smile", [at0(0, "pointL")], { look: -0.5 })),
-  S("control", T(2, "in the us a"), 36, [5, 3, 6], [-1, 2, -3], [GO([-4, 3, 6], [0, 2, -3])], N(0.9, 2.2, "stare", [at0(0, "pointL")])),
+  S("control", T(2, "in the us a"), 36, [4, 2.0, 7], [-1, 1.8, -3], [GO([-3, 2.0, 7], [0, 1.8, -3])], N(0.9, 2.4, "stare", [at0(0, "pointL")])),
   S("kiosk", T(2, "the biggest recent"), 32, [3.6, 1.7, 3.8], [0, 1.4, -1], [GO([2.6, 1.6, 2.8], [0.2, 1.4, -1])], N(1.9, 0.2, "stare", [at0(0, "holdL")], { held: [{ key: "paper", hand: 0, w: 0.34 }] })),
   S("kiosk", T(2, "eighteen months"), 30, [0, 1.6, 3.2], [0, 1.5, -0.4], [M(T(2, "eighteen months"), 0.25, [0, 1.5, 1.4], [0, 1.45, -0.4], "burst")], undefined, 0.0015),
   S("factory", T(2, "about seven million"), 34, [3, 2.4, 4], [2, 1.6, -4], [GO([5, 2.2, 3.4], [3, 1.5, -4])], N(5.4, -2.6, "pained", [at0(0, "carry")], { held: [{ key: "box", hand: 1, w: 0.5 }] })),
@@ -189,7 +189,7 @@ const W2: Raw[] = [
 const W3: Raw[] = [
   S("bank", G(3), 34, [0, 3.2, 9], [0, 2.4, -3], [GO([1.2, 2.2, 5.0], [0, 1.9, -3])], N(0, -0.9, "smile", [at0(0, "pointUp")])),
   S("bank", T(3, "the borrower pays"), 32, [2.6, 1.7, 3.6], [0, 1.3, -1.5], [GO([-1.6, 1.7, 3.6], [0, 1.3, -1.5])], N(0, -0.9, "grin", [at0(0, "give")], { held: [{ key: "gold", hand: 1, w: 0.22 }] })),
-  S("square", T(3, "its like renting"), 34, [2, 1.8, 6.5], [0, 1.4, 1], [GO([-1.5, 1.7, 6], [0, 1.4, 1])], N(0, 1.5, "grin", [at0(0, "carry")], { held: [{ key: "ladder", hand: 1, w: 0.9 }] })),
+  S("square", T(3, "its like renting"), 34, [2, 1.8, 6.5], [0, 1.4, 1], [GO([-1.5, 1.7, 6], [0, 1.4, 1])], N(0, 1.5, "grin", [at0(0, "carry")], { held: [{ key: "ladder", hand: 1, w: 0.42, rot: 1.25 }] })),
   S("bank", T(3, "how does it work"), 32, [-2.4, 2.0, 4.2], [0, 2.2, -3], [GO([2.4, 2.0, 4.2], [0, 2.2, -3])], N(0, -0.9, "smile", [at0(0, "pointUp")])),
   S("bank", T(3, "borrow one thousand"), 30, [1.2, 1.6, 3.0], [0, 1.4, -1], [GO([0.5, 1.55, 2.4], [0, 1.4, -1])], N(0, -0.9, "grin", [at0(0, "holdR")], { held: [{ key: "cash", hand: 1, w: 0.3 }] })),
   S("bank", T(3, "it works the other"), 36, [-4, 2.6, 4], [-5.5, 1.0, -3.4], [M(T(3, "it works the other"), 0.8, [3.5, 2.6, 2.5], [6.2, 2.0, -4.8], "burst")]),
@@ -209,7 +209,7 @@ const W3: Raw[] = [
 
 // ======================= 4. TAXES =======================
 const W4: Raw[] = [
-  S("civic", G(4), 38, [0, 9, 9.2], [0, 3, -14], [GO([1.5, 4.5, 9.0], [0, 3.5, -14])], N(0, 0.2, "smile", [at0(0, "pointUp")])),
+  S("civic", G(4), 38, [-2, 3.2, 10.5], [0, 4, -14], [GO([1.5, 3.0, 9.6], [0, 4, -14])], N(0, 0.2, "smile", [at0(0, "pointUp")])),
   S("civic", T(4, "roads"), 40, [-17, 3.2, 9.2], [-14, 2, -4], [GO([15, 3.2, 9.2], [14, 2, -4])]),
   S("civic", T(4, "heres how it"), 34, [-3, 3, 4], [0, 5, -15], [GO([2, 3.5, 3], [0, 5.5, -15])], N(0, 0.2, "smile", [at0(0, "pointUp")])),
   S("civic", T(4, "then money flows"), 42, [0, 22, 18], [0, 0, -2], [GO([-6, 20, 16], [0, 0, -3])]),
@@ -228,21 +228,21 @@ const W4: Raw[] = [
 
 // ======================= 5. STOCKS =======================
 const W5: Raw[] = [
-  S("hq", G(5), 38, [6, 4, 14], [-2, 6, -8], [GO([2, 2.4, 9], [-2, 5, -8])], N(-1, 2.2, "smile", [at0(0, "pointUp")])),
+  S("hq", G(5), 38, [6, 3.6, 15], [-1.5, 4.5, -8], [GO([2.5, 2.2, 10], [-1.5, 3.4, -6])], N(-1, 2.2, "smile", [at0(0, "pointUp")])),
   S("pizzeria", T(5, "one piece is called"), 34, [3.6, 2.4, 4.4], [1, 1.2, -1.7], [GO([2.0, 2.2, 3.6], [1, 1.1, -1.7])], N(2.6, -0.5, "grin", [at0(0, "pointL")])),
   S("pizzeria", T(5, "cut it into"), 30, [-0.6, 2.4, 1.2], [0.9, 1.05, -1.7], [GO([2.2, 2.4, 1.0], [0.9, 1.05, -1.7])]),
   S("pizzeria", T(5, "own one slice"), 32, [2.6, 1.8, 2.8], [1.6, 1.3, -1.3], [GO([1.8, 1.7, 2.4], [1.6, 1.3, -1.3])], N(2.6, -0.5, "laugh", [at0(0, "pointL")])),
   S("hq", T(5, "how does it work"), 38, [-8, 4, 12], [2, 5, -8], [GO([2, 4, 12], [8, 4, -8])], N(-1, 2.2, "smile", [at0(0, "pointR")])),
   S("hq", T(5, "instead of borrowing"), 34, [3, 2.0, 7], [-1, 1.6, 2.2], [GO([1.4, 1.9, 6], [-1, 1.5, 2.2])], N(-1, 2.2, "grin", [at0(0, "holdR")], { held: [{ key: "share", hand: 1, w: 0.36 }] })),
-  S("trading", T(5, "people buy shares"), 38, [4, 3.4, 9], [-1, 2.8, -3], [GO([-3, 3, 8], [0, 2.8, -3])], N(1.5, 3.2, "smile", [at0(0, "pointUp")])),
+  S("trading", T(5, "people buy shares"), 38, [4, 2.3, 9], [-0.5, 2.2, -3], [GO([-3, 2.2, 8.5], [0, 2.2, -3])], N(1.5, 3.2, "smile", [at0(0, "pointUp")])),
   S("trading", T(5, "one the shares"), 32, [0, 3.6, 4], [-1.5, 4.6, -4.8], [GO([-2, 3.8, 3], [-1.5, 4.6, -4.8])], N(1.5, 3.2, "grin", [at0(0, "pointUp")])),
   S("pizzeria", T(5, "two dividends"), 32, [1.0, 1.7, 3.2], [2.2, 1.3, -0.8], [GO([2.6, 1.6, 2.8], [2.4, 1.3, -0.8])], N(2.6, -0.5, "laugh", [at0(0, "holdBoth")], { held: [{ key: "gold", hand: 0, w: 0.2 }, { key: "gold", hand: 1, w: 0.2 }] })),
-  S("trading", T(5, "where are shares"), 40, [0, 7, 12], [0, 2, -3], [GO([0, 4.4, 9], [0, 2.4, -3])], N(1.5, 3.2, "smile", [at0(0, "shrug")])),
+  S("trading", T(5, "where are shares"), 40, [0, 5, 13], [0, 2, -3], [GO([0, 2.6, 10], [0, 2.1, -3])], N(1.5, 3.2, "smile", [at0(0, "shrug")])),
   S("trading", T(5, "more buyers than"), 32, [-1, 3.2, 3.8], [-1.5, 4.6, -4.8], [GO([0.4, 3.2, 3.4], [-1.5, 4.6, -4.8])]),
   S("trading", T(5, "thats why prices"), 30, [0, 2.0, 1.2], [0, 2.0, -4.8], [GO([2, 2.0, 1.2], [2, 2.0, -4.8])]),
   S("amsterdam", T(5, "it started in"), 38, [-8, 9, 14], [0, 4, -2], [GO([-6, 2.6, 9], [0, 3.5, -1])], N(-2, 3.0, "smile", [at0(0, "pointR")])),
-  S("amsterdam", T(5, "the dutch east"), 34, [-5, 2.2, 3.5], [2, 6, 10], [GO([-2, 2.0, 3.2], [3, 6, 10])], N(-3.4, 2.6, "grin", [at0(0, "pointR")], { look: 0.6 })),
-  S("coaster", T(5, "the risk"), 40, [-2, 8, 20], [0, 3, -2], [GO([2, 6, 17], [2, 3, -2])], NY(0, 0, -2, "laugh", [at0(0, "bothUp")], { ride: (t) => { const x = coasterX(t); return [x, TRACK(x) + 0.45, -1.9]; } })),
+  S("amsterdam", T(5, "the dutch east"), 40, [-10, 3.2, 4.0], [2, 4.5, 10], [GO([-7, 3.0, 3.6], [3, 4.5, 10])], N(-6.0, 2.6, "grin", [at0(0, "pointR")], { look: 0.6 })),
+  S("coaster", T(5, "the risk"), 40, [-7, 5, 13], [-5, 3, -2], [GO([5, 5, 13], [6, 3, -2])], NY(0, 0, -2, "laugh", [at0(0, "bothUp")], { ride: (t) => { const x = coasterX(t); return [x, TRACK(x) + 0.45, -1.9]; } })),
   S("coaster", T(5, "a rollercoaster"), 36, [16, 4, 10], [8, 3, -2], [GO([13, 3, 8], [9, 1, -2])], NY(0, 0, -2, "shock", [at0(0, "handsHead")], { ride: (t) => { const x = coasterX(t); return [x, TRACK(x) + 0.45, -1.9]; } })),
 ];
 
@@ -260,7 +260,7 @@ const W6: Raw[] = [
   S("ledger", T(6, "a blockchain"), 34, [7, 1.6, 4.4], [2, 0.6, 1.2], [GO([0, 1.6, 4.6], [3.5, 0.6, 1.2])]),
   S("globe", T(6, "to cheat"), 36, [0, 8, 12], [0, 0.5, 0], [GO([3, 6, 9], [0, 0.5, 0])], N(0.5, 6.2, "shock", [at0(0, "handsHead")])),
   S("ledger", T(6, "and what proves"), 32, [4.4, 1.8, 2.4], [4.6, 1.2, -2.6], [GO([3.0, 1.7, 2.0], [4.6, 1.1, -2.6])], N(3.4, -1.2, "grin", [at0(0, "holdL")], { held: [{ key: "key", hand: 0, w: 0.32 }] })),
-  S("net", T(6, "the first crypto"), 34, [-3, 2.4, 6], [0, 2.6, -2], [GO([3, 2.4, 6], [0, 2.6, -2])], N(0, 1.8, "smile", [at0(0, "holdR")], { held: [{ key: "btc", hand: 1, w: 0.28 }] })),
+  S("net", T(6, "the first crypto"), 34, [-3, 1.8, 6.5], [0, 1.5, -1], [GO([3, 1.8, 6.5], [0, 1.5, -1])], N(0, 1.8, "smile", [at0(0, "holdR")], { held: [{ key: "btc", hand: 1, w: 0.28 }] })),
   S("apartment", T(6, "in two thousand ten"), 32, [0.4, 1.6, 2.8], [0.6, 1.3, -2.4], [GO([1.4, 1.55, 2.3], [0.7, 1.3, -2.4])], N(1.1, -1.8, "grin", [at0(0, "carry")], { held: [{ key: "pizzas", hand: 1, w: 0.5 }] })),
   S("apartment", T(6, "years later"), 30, [1.1, 1.6, 2.2], [1.1, 1.4, -1.8], [M(T(6, "years later"), 0.25, [1.1, 1.5, 0.4], [1.1, 1.45, -1.8], "burst")], N(1.1, -1.8, "shock", [at0(0, "handsHead")])),
   S("trading", T(6, "two warnings"), 36, [2, 3, 7], [-1, 4, -4.8], [GO([-2, 3, 6], [-1, 4, -4.8])], N(1.5, 3.2, "nervous", [at0(0, "shrug")])),
@@ -276,7 +276,7 @@ const W7: Raw[] = [
   S("phoneshop", T(7, "but debt can also"), 34, [0.2, 2.0, 4.8], [0.4, 1.3, -1.6], [GO([1.4, 1.8, 3.8], [0.6, 1.2, -1.4])], N(0.6, -1.1, "grin", [at0(0, "pointUp")])),
   S("phoneshop", T(7, "meet the credit card"), 30, [1.0, 1.6, 2.4], [0.6, 1.3, -1.1], [M(T(7, "meet the credit card"), 0.3, [0.9, 1.5, 1.4], [0.7, 1.3, -1.1], "burst")], N(0.6, -1.1, "grin", [at0(0, "holdR")], { held: [{ key: "card", hand: 1, w: 0.26 }] })),
   S("phoneshop", T(7, "pay the full bill"), 32, [-1.4, 1.7, 3.2], [0.6, 1.2, -1.2], [GO([0.4, 1.7, 3.0], [0.6, 1.2, -1.2])], N(0.6, -1.1, "smile", [at0(0, "holdR"), at0(W(7, "leave some unpaid"), "holdBoth")], { held: [{ key: "card", hand: 1, w: 0.26 }] })),
-  S("snowhill", T(7, "and that interest compounds"), 38, [14, 3, 8], [2, 3, -3], [GO([13, 2.4, 5], [4, 2, -3])], N(9.5, -1.5, "shock", [at0(0, "handsHead")])),
+  S("snowhill", T(7, "and that interest compounds"), 40, [3, 5.5, 12], [0, 3, -3], [GO([8, 3.2, 9.5], [6, 1.6, -3])], N(9.5, -1.5, "shock", [at0(0, "handsHead")])),
   S("phoneshop", T(7, "pay only the small"), 32, [0.0, 1.6, 2.8], [0.6, 1.3, -1.1], [GO([1.2, 1.6, 2.6], [0.6, 1.3, -1.1])], N(0.6, -1.1, "nervous", [at0(0, "holdR")], { held: [{ key: "phone", hand: 1, w: 0.18 }] })),
   S("bank", T(7, "lenders also keep"), 32, [1.6, 3.2, 1.4], [3.2, 3.9, -4.9], [GO([3.6, 3.4, 0.8], [3.2, 3.9, -4.9])]),
   S("bank", T(7, "a good score"), 32, [2.2, 1.9, 3.6], [1.6, 1.8, -2.4], [GO([0.8, 1.8, 3.4], [1.6, 1.8, -2.4])], N(1.6, -0.9, "laugh", [at0(0, "pointUp")])),
@@ -290,9 +290,9 @@ const W8: Raw[] = [
   S("houses", T(8, "how does it work"), 40, [-16, 3.0, 9], [-16, 2, -4], [GO([12, 3.0, 9], [12, 2, -4])]),
   S("houses", T(8, "step one"), 32, [1.6, 1.7, 4.2], [0.3, 1.3, 1.4], [GO([0.6, 1.6, 3.6], [0.2, 1.3, 1.4])], N(0, 1.4, "grin", [at0(0, "holdR")], { held: [{ key: "cash", hand: 1, w: 0.3 }] })),
   S("bank", T(8, "step two"), 32, [0, 2.4, 5], [0, 1.6, -1.8], [GO([1.2, 2.0, 3.6], [0, 1.6, -1.8])], N(0, -0.9, "grin", [at0(0, "holdBoth")], { held: [{ key: "contract", hand: 1, w: 0.36 }] })),
-  S("houses", T(8, "step three"), 34, [-15, 1.8, 5.2], [-15, 0.6, 2.9], [GO([15, 1.8, 5.2], [15, 0.6, 2.9], "glide")]),
-  S("houses", T(8, "the house is the"), 32, [0, 3.0, 4.0], [0, 2.2, -4], [GO([0, 2.4, 2.8], [0, 2.4, -4])], N(-1.4, 0.4, "smile", [at0(0, "pointR")])),
-  S("houses", T(8, "stop paying"), 32, [0, 2.4, 3.6], [0, 2.4, -4], [M(T(8, "stop paying"), 0.3, [0, 2.6, 1.8], [0, 2.6, -4], "burst")], N(-1.4, 0.4, "shock", [at0(0, "handsHead")])),
+  S("houses", T(8, "step three"), 38, [-15, 3.4, 9.5], [-15, 1.0, 2.9], [GO([15, 3.4, 9.5], [15, 1.0, 2.9], "glide")]),
+  S("houses", T(8, "the house is the"), 36, [1.5, 2.6, 7.5], [0, 2.6, -4], [GO([-0.5, 2.4, 6.4], [0, 2.6, -4])], N(-1.4, 0.4, "smile", [at0(0, "pointR")])),
+  S("houses", T(8, "stop paying"), 32, [0, 2.4, 3.6], [0, 2.4, -4], [M(T(8, "stop paying"), 0.3, [0, 2.4, 4.2], [0, 2.7, -4], "burst")], N(-1.4, 0.4, "shock", [at0(0, "handsHead")])),
   S("houses", T(8, "now look inside"), 32, [-0.4, 1.7, 4.4], [0.4, 1.5, 1.2], [GO([0.6, 1.7, 3.8], [0.6, 1.5, 1.2])], N(-0.6, 1.4, "smile", [at0(0, "pointR")])),
   S("houses", T(8, "until the last"), 32, [1.4, 1.7, 4.2], [0, 1.4, 1.4], [GO([0.4, 1.6, 3.2], [0, 1.4, 1.4])], N(0, 1.4, "laugh", [at0(0, "holdR"), at0(W(8, "fully yours"), "bothUp")], { held: [{ key: "housekey", hand: 1, w: 0.26 }] })),
   S("oldeng", T(8, "and the word itself"), 34, [-1, 2.2, 6], [-1.5, 2.0, -2], [GO([0.4, 2.0, 4.8], [-1.6, 1.8, -2])], N(-2.0, -1.0, "smile", [at0(0, "holdR")], { held: [{ key: "scroll", hand: 1, w: 0.3 }] })),
