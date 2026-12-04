@@ -1,0 +1,23 @@
+Chapter four.
+Wi-Fi.
+Here's a weird one.
+Sometimes, when someone starts the microwave, the Wi-Fi stutters.
+
+That's because the most common Wi-Fi uses waves at almost the same speed: about two point four billion flips a second.
+They're cousins.
+
+The difference is power.
+A microwave pushes out about a thousand watts.
+A router, usually around a tenth of a watt.
+Far too weak to warm anything.
+
+So how do waves carry a movie?
+The router turns everything into ones and zeros.
+Then it nudges the wave's height and timing to stand for them.
+Your laptop reads those tiny changes, millions of times a second.
+
+Everything is chopped into little packets, each with an address.
+If one gets lost, it's simply sent again.
+
+And walls, water and metal soak the waves up.
+That's why some rooms are dead zones.
