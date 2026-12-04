@@ -1,0 +1,96 @@
+name: Voice samples (Qwen3-TTS, Chatterbox, VibeVoice)
+
+on:
+  push:
+    branches: [claude/changes]
+    paths: [.github/workflows/voice-samples.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  qwen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [design, custom]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-qwen3-tts-${{ matrix.mode }}-v1
+      - name: Install
+        run: |
+          pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -U qwen-tts soundfile
+      - name: Generate
+        run: python scripts/voice_sample_qwen.py ${{ matrix.mode }} voice-ref/test_lines.txt out/samples
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: samples-qwen-${{ matrix.mode }}
+          path: out/samples
+
+  chatterbox:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-chatterbox-samples-v1
+      - name: Install
+        run: |
+          pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install chatterbox-tts==0.1.7 scipy
+      - name: Generate
+        run: python scripts/voice_sample_chatterbox.py voice-ref/test_lines.txt out/samples
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: samples-chatterbox
+          path: out/samples
+
+  vibevoice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: |
+          git clone --depth 1 https://github.com/microsoft/VibeVoice.git vv
+          pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -e "./vv[streamingtts]"
+      - name: Generate
+        working-directory: vv
+        run: |
+          python demo/realtime_model_inference_from_file.py --help || true
+          ls demo/voices 2>/dev/null || true
+          touch /tmp/start
+          python demo/realtime_model_inference_from_file.py --model_path microsoft/VibeVoice-Realtime-0.5B \
+            --txt_path ../voice-ref/test_lines.txt --speaker_name Carter --device cpu \
+          || python demo/realtime_model_inference_from_file.py --model_path microsoft/VibeVoice-Realtime-0.5B \
+            --txt_path ../voice-ref/test_lines.txt --speaker_name Carter
+          mkdir -p ../out/samples
+          find . -name "*.wav" -newer /tmp/start -exec cp {} ../out/samples/ \;
+          ls -la ../out/samples
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: samples-vibevoice
+          path: out/samples
