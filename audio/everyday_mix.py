@@ -60,7 +60,7 @@ def at(p, phrase):
         if all(i + j < len(_W) and _W[i + j][:2] == (p, q[j]) for j in range(len(q))): return _W[i][2]
     raise KeyError((p, phrase))
 STINGS = ["sting-playful-short", "sting-bright-short", "sting-airy-short", "sting-warm-short", "sting-tech-short"]
-FULL_CUES = list(PARTS["intro"]["cues"]) + [(at(p, "chapter") - 0.05, STINGS[(p - 1) % 5], -16) for p in range(1, 11)] + [
+FULL_CUES = list(PARTS["intro"]["cues"]) + [(at(p, "chapter") - 1.4, STINGS[(p - 1) % 5], -24) for p in range(1, 11)] + [
     # 1 microwave
     (at(1, "you press start") + 0.3, "tone-ding-high", -14), (at(1, "magnetron"), "digital-power-up", -16), (at(1, "all that jiggling"), "move-spring", -14),
     (at(1, "cant get out"), "click-latch-medium", -14), (at(1, "melted"), "transform-deflate", -14),
@@ -73,13 +73,13 @@ FULL_CUES = list(PARTS["intro"]["cues"]) + [(at(p, "chapter") - 0.05, STINGS[(p 
     (at(4, "sometimes when"), "tone-ding-mid", -14), (at(4, "stutters"), "digital-glitch-subtle", -14), (at(4, "your laptop"), "digital-blip-clear", -14),
     (at(4, "everything is chopped"), "data-tick", -14), (at(4, "dead zones"), "digital-signal-drop", -14),
     # 5 wings
-    (at(5, "chapter five") + 3.4, "whoosh-slow-medium", -12), (at(5, "and yet it flies"), "riser-2s-soft", -16), (at(5, "myth"), "notification-error-clear", -14),
+    (at(5, "chapter five") + 3.4, "whoosh-slow-medium", -18), (at(5, "and yet it flies") - 1.2, "riser-2s-soft", -22), (at(5, "myth") + 0.35, "notification-error-clear", -20),
     (at(5, "downward"), "whoosh-medium-soft", -14), (at(5, "up it goes"), "move-bounce", -14), (at(5, "tilt it up"), "swish-medium", -14),
     # 6 tap to pay
     (at(6, "heres the strange") - 0.3, "money-card-tap", -12), (at(6, "through thin air"), "digital-interference", -16), (at(6, "the chip wakes"), "digital-power-up", -16),
     (at(6, "half a second") + 0.8, "notification-success-ding-ding", -12),
     # 7 soap
-    (at(7, "dont mix"), "notification-failure-wobble", -14), (at(7, "when you scrub"), "props-splash", -14), (at(7, "carries it away"), "whoosh-fast-soft", -14),
+    (at(7, "dont mix") + 0.3, "notification-failure-wobble", -20), (at(7, "when you scrub"), "props-splash", -14), (at(7, "carries it away"), "whoosh-fast-soft", -14),
     (at(7, "apart"), "pop-large-bubble", -12), (at(7, "twenty seconds"), "time-stopwatch", -16),
     # 8 elevator
     (at(8, "climb on top"), "mechanical-slider-light", -14), (at(8, "a stack of heavy"), "impact-medium-soft", -12), (at(8, "cut") - 0.12, "props-scissors", -12),
@@ -88,7 +88,7 @@ FULL_CUES = list(PARTS["intro"]["cues"]) + [(at(p, "chapter") - 0.05, STINGS[(p 
     (at(9, "nineteen ninety-four"), "pop-small-in", -14), (at(9, "go"), "click-clap-soft", -14), (at(9, "and which way"), "digital-scan-clear", -14),
     (at(9, "even if up to"), "transform-fill", -14), (at(9, "and a big one"), "whoosh-slow-soft", -14),
     # 10 headphones
-    (at(10, "listen to the noise"), "bass-rumble-medium", -16), (at(10, "a chip instantly"), "digital-process-subtle", -16), (at(10, "cancel out"), "appear-dissolve", -14),
+    (at(10, "listen to the noise"), "bass-rumble-medium", -22), (at(10, "a chip instantly"), "digital-process-subtle", -16), (at(10, "cancel out"), "appear-dissolve", -14),
     (at(10, "amar bose"), "writing-pencil-write", -16),
     # recap: one swish per quick picture, then the gag
     *[(at(11, ph) - 0.07, sid, -16) for ph, sid in [("fridges move", "reverse-whoosh-short-soft"), ("screens feel", "swipe-fast-soft"), ("wifi rides", "zip-in-soft"), ("wings push", "swipe-medium-soft"),
@@ -101,8 +101,9 @@ PARTS["full"] = dict(
     # act 1 intro-ch3 curious, act 2 ch4-ch7 bright, act 3 ch8-recap warm (crossfades over the chapter-title stings)
     music=[(0.0, _PS[4] + 1.0, "Syntheticity", 0.0), (_PS[4], _PS[8] + 1.0, "From Here", 0.0), (_PS[8], None, "Familiar Roads", 0.0)],
     hum=[(at(1, "you press start"), at(1, "inside sits")), (at(2, "then a pump"), at(2, "so in the coils")), (at(4, "sometimes when"), at(4, "thats because")),
-         (_PS[10], at(10, "how do you erase")), (at(10, "it works best"), at(10, "sudden high")), (at(11, "every one"), _PS[12] - 0.3)],
-    dips=[],
+         (_PS[10], at(10, "how do you erase")), (at(11, "every one"), _PS[12] - 0.3)],
+    # music dips under the chapter titles and the recap ending (short words need room)
+    dips=[(at(p, "chapter") - 0.2, at(p, "chapter") + 2.2, -7) for p in range(1, 11)] + [(at(11, "ten everyday") - 0.2, at(11, "ten everyday") + 2.0, -6)],
     cues=FULL_CUES,
 )
 
@@ -133,7 +134,7 @@ env = np.sqrt(np.maximum(signal.convolve(env ** 2, np.ones(win) / win, mode="sam
 active = (env > 10 ** (-40 / 20)).astype(float)
 b_, a_ = signal.butter(1, 1.5 / (SR / 2))
 duck = signal.filtfilt(b_, a_, active)
-music *= 10 ** ((-9 * np.clip(duck, 0, 1)) / 20)
+music *= 10 ** ((-11 * np.clip(duck, 0, 1)) / 20)
 music = gain_to(music, -30)
 for a, b, db in P.get("dips", []):  # local music dips, 0.3 s ramps
     g = np.ones(N); i0, i1, r = int(a * SR), int(b * SR), int(0.3 * SR); lo = 10 ** (db / 20)
@@ -151,7 +152,7 @@ for a, b in P.get("hum", []):
     h = 0.6 * np.sin(2 * np.pi * 100 * tt) + 0.3 * np.sin(2 * np.pi * 200 * tt) + 0.1 * np.sin(2 * np.pi * 300 * tt)
     h *= np.minimum(1, np.minimum(tt / 0.15, (tt[-1] - tt) / 0.3))
     place(hum, np.stack([h, h]), a)
-if np.any(hum): hum = gain_to(hum, -46)
+if np.any(hum): hum = gain_to(hum, -52)
 amb = room + hum
 
 # ---------------- SFX cues ----------------
