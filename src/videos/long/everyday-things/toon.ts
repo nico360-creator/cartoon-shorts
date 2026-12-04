@@ -25,6 +25,10 @@ export type Outfit = {
   patch?: number; patchUp?: boolean; beard?: string;
   /** astronaut: glass bubble helmet (rim colour), suit badge colour */
   helmet?: string; badge?: string;
+  /** everyday-things narrator: dark sunglasses */
+  shades?: boolean;
+  /** headphones (band colour) over the head */
+  phones?: string;
 };
 type P2 = [number, number];
 
@@ -317,7 +321,7 @@ const mouth = (p: Pen, kind: MouthK, mx: number, my: number, u: number, k = 1) =
 /** face v2 (front / 3-4). u = 1 % of the head path width W. Eyes 26u apart on the centre line, brows 20u up, mouth 20u
  *  down, everything slid toward the facing side. No blush, no catchlights. */
 const faceFront = (p: Pen, cx: number, cy: number, W: number, expr: Expr, facing: number, look: number, lid: number, brim: boolean,
-  skin: string, moustache?: string, stout = false, extra: { mask?: string; glasses?: boolean; patch?: number; patchUp?: boolean; beard?: string } = {}) => {
+  skin: string, moustache?: string, stout = false, extra: { mask?: string; glasses?: boolean; patch?: number; patchUp?: boolean; beard?: string; shades?: boolean } = {}) => {
   const u = W / 100, F = FACE[expr], fx = cx + 7 * u * facing;
   const ex = (F.eye[0] === "shock" ? 12 : 13) * u, ey = cy;
   if (extra.mask) { // burglar mask with eye holes
@@ -357,6 +361,15 @@ const faceFront = (p: Pen, cx: number, cy: number, W: number, expr: Expr, facing
     for (const side of [-1, 1]) p.ell(fx + side * ex, ey, 11 * u, 10 * u, null, 2.6 * u);
     p.stroke([[fx - ex + 11 * u, ey], [fx + ex - 11 * u, ey]], 2.2 * u);
   }
+  if (extra.shades) { // dark sunglasses: two rounded lenses, a bridge, a white glint on each lens
+    for (const side of [-1, 1]) {
+      const x = fx + side * ex;
+      p.poly([[x - 12.5 * u, ey - 8 * u], [x + 12.5 * u, ey - 8 * u], [x + 11 * u, ey + 6 * u], [x + 5 * u, ey + 10 * u], [x - 5 * u, ey + 10 * u], [x - 11 * u, ey + 6 * u]], "#1b1824", 2.6 * u);
+      p.stroke([[x - 7 * u, ey - 4 * u], [x - 3 * u, ey - 4.5 * u]], 2.4 * u, "#e8f0ff");
+    }
+    p.stroke([[fx - ex + 12 * u, ey - 5 * u], [fx + ex - 12 * u, ey - 5 * u]], 2.6 * u);
+    for (const side of [-1, 1]) p.stroke([[fx + side * (ex + 12.5 * u), ey - 7 * u], [fx + side * 46 * u, ey - 9 * u]], 2.4 * u);
+  }
   const mx = cx + 8 * u * facing, my = cy + 20 * u;
   mouth(p, F.mouth, mx, my, u);
   if (moustache) for (const s of [-1, 1])
@@ -365,10 +378,14 @@ const faceFront = (p: Pen, cx: number, cy: number, W: number, expr: Expr, facing
 };
 
 /** profile face (facing screen-right): one eye, brow, nose tick, mouth near the front edge; no skin bump nose, no ear */
-const faceSide = (p: Pen, hx: number, hy: number, W: number, expr: Expr, lid: number, brim: boolean, skin: string, moustache?: string, stout = false) => {
+const faceSide = (p: Pen, hx: number, hy: number, W: number, expr: Expr, lid: number, brim: boolean, skin: string, moustache?: string, stout = false, shades = false) => {
   const u = W / 100, F = FACE[expr], ex = hx + 27 * u, ey = hy;
   const kind = eyeKind(F.eye[1], lid);
   eye(p, kind, ex, ey, u, 1, 0.6, skin);
+  if (shades) {
+    p.poly([[ex - 9 * u, ey - 8 * u], [ex + 9 * u, ey - 8 * u], [ex + 8 * u, ey + 6 * u], [ex - 6 * u, ey + 9 * u]], "#1b1824", 2.6 * u);
+    p.stroke([[ex - 9 * u, ey - 6 * u], [ex - 40 * u, ey - 9 * u]], 2.4 * u);
+  }
   const by = ey - (brim ? 17 : 20) * u, [dI, dO] = F.brow;
   if (kind === "shock" || kind === "shockHalf") p.arc(ex, by - 6 * u, 9 * u, 3 * u, 200, 340, 4 * u);
   else taper(p, [ex + 8 * u, by + dI * u], [ex - 7 * u, by - u + dO * u], 5 * u, 2.5 * u);
@@ -544,6 +561,13 @@ const helmetFront = (p: Pen, cx: number, hc: number, a: number, b: number, u: nu
   ring(r, 12 * u, INK); ring(r, 6.5 * u, rim);
   ring(r * 0.82, 5 * u, "#ffffff", 3.55, 4.25); ring(r * 0.82, 5 * u, "#ffffff", 4.42, 4.55);
   g.beginPath(); g.ellipse(nx, ny, 0.82 * a, 0.16 * b, 0, 0, Math.PI * 2); g.fillStyle = rim; g.fill(); g.lineWidth = 3.2 * u; g.strokeStyle = INK; g.stroke();
+};
+/** headphones: a thick band over the crown and two cups at the ears (side view: one cup in the middle of the head) */
+const phonesFront = (p: Pen, cx: number, hc: number, a: number, b: number, u: number, col: string, side = false) => {
+  const g = p.g, [x, y] = p.P(cx, hc);
+  g.beginPath(); g.ellipse(x, y - 0.05 * b, a * 1.08, b * 1.08, 0, Math.PI * 1.05, Math.PI * 1.95); g.lineCap = "round";
+  g.lineWidth = 15 * u; g.strokeStyle = INK; g.stroke(); g.lineWidth = 9 * u; g.strokeStyle = col; g.stroke();
+  for (const s of side ? [0] : [-1, 1]) p.poly(blobPts(cx + s * a * 1.02, hc + 0.12 * b, { a: 16 * u, b: 24 * u, nTop: 2, nBot: 2, egg: 0, asym: 0, rot: 0, noise: 0, seed: 1 }, 24), "#2a2a36", 3 * u);
 };
 export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   const { phase = 0, expr = "neutral", mode = "march", look = 0, blink = false, lift = 60, prop = null, tilt = 0, headTilt = 0, wave,
@@ -797,8 +821,9 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     p.ell(300 + 1.08 * H.a, hc - 0.38 * H.b, 9 * u, 5 * u, "#f4f1ea", 2.4 * u, 0, 360, -20);
   }
   const brim = !!o.hat && o.hat !== "hair" && o.hat !== "bonnet" && o.hat !== "cap" && o.hat !== "bandana";
-  faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout", { mask: o.mask, glasses: o.glasses, patch: o.patch, patchUp: o.patchUp, beard: o.beard });
+  faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout", { mask: o.mask, glasses: o.glasses, patch: o.patch, patchUp: o.patchUp, beard: o.beard, shades: o.shades });
   if (o.helmet) helmetFront(p, 300, hc, H.a, H.b, u, o.helmet, chin);
+  if (o.phones) phonesFront(p, 300, hc, H.a, H.b, u, o.phones);
   p.rot = null;
   if (o.badge) { const by = chin + 0.32 * Bd.torso * HH; p.ell(300 - 18 * u, by, 8 * u, 8 * u, o.badge, 2.2 * u); }
   if (prop === "nose") for (const a of arms) if (a.front) drawArm(a);
@@ -923,8 +948,9 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
   p.inkRing(hp, ow, thick);
   hatOn(p, o, hp, H, hx, hc, light, seed, 1, true);
   const brim = !!o.hat && o.hat !== "hair" && o.hat !== "bonnet" && o.hat !== "cap";
-  faceSide(p, hx, hc, W, expr, lid, brim, skin, o.moustache, o.build === "stout");
+  faceSide(p, hx, hc, W, expr, lid, brim, skin, o.moustache, o.build === "stout", !!o.shades);
   if (o.helmet) helmetFront(p, hx, hc, H.a, H.b, u, o.helmet, chin);
+  if (o.phones) phonesFront(p, hx, hc, H.a, H.b, u, o.phones, true);
   p.rot = null;
 };
 

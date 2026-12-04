@@ -7,6 +7,7 @@ import React from "react";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import "@fontsource/luckiest-guy/400.css";
 import { chunkWords, Word } from "../../../overlay/Overlay";
+import { at } from "./cues";
 
 const FONT = "'Luckiest Guy', 'Arial Black', sans-serif";
 const clean = (w: string) => w.replace(/[^A-Za-z0-9'’¢$%-]/g, "").toUpperCase();
@@ -30,10 +31,34 @@ const SIGNS: Sign[] = [
   [5.35, 6.09, "ELEVATOR", GREEN],
   [6.09, 7.05, "QR CODES", RED],
   [7.05, 8.48, "NOISE-CANCELLING HEADPHONES", BLUE],
+  // chapter titles (from "Chapter N" until the title has been said + a beat)
+  ...([[1, "THE MICROWAVE", "you press"], [2, "THE FRIDGE", "heres the twist"], [3, "THE TOUCHSCREEN", "why does it"], [4, "WI-FI", "heres a weird"],
+    [5, "AIRPLANE WINGS", "a full jumbo"], [6, "TAP TO PAY", "heres the strange"], [7, "SOAP", "water alone"], [8, "THE ELEVATOR", "lots of people"],
+    [9, "QR CODES", "they were invented"], [10, "NOISE-CANCELLING HEADPHONES", "how do you"]] as [number, string, string][])
+    .map(([p, name, nxt], i): Sign => [at(p, "chapter") - 0.07, Math.min(at(p, nxt) + 0.5, at(p, "chapter") + 3.2), name, [RED, BLUE, PURPLE, GREEN][i % 4], "top", `CHAPTER ${p}`]),
+  ...([
+    [1, "two point four five", 2.6, "2.45 BILLION", RED, "flips per second"], [1, "cant get out", 2.0, "TRAPPED", BLUE], [1, "percy spencer", 2.2, "PERCY SPENCER", PURPLE, "1940s"],
+    [2, "moves heat", 2.2, "NO COLD MADE", BLUE], [2, "warmer", 1.8, "NOPE", RED],
+    [3, "indium tin oxide", 2.4, "INVISIBLE WIRES", PURPLE], [3, "salty wet", 2.2, "IT WORKS", GREEN],
+    [4, "theyre cousins", 2.0, "SAME WAVES?", GREEN], [4, "a router usually", 2.8, "1000 W vs 0.1 W", RED],
+    [5, "four hundred tonnes", 2.4, "400 TONNES", RED], [5, "myth", 2.0, "MYTH!", RED],
+    [6, "no battery", 2.0, "NO BATTERY", BLUE], [6, "a secret code", 2.6, "NEW CODE", PURPLE, "every single time"],
+    [7, "the head loves", 3.0, "HEAD: WATER", BLUE, "tail: oil and fat"], [7, "twenty seconds", 2.2, "20 SECONDS", GREEN],
+    [8, "several steel cables", 2.2, "MANY CABLES", BLUE], [8, "in eighteen fifty-four", 2.2, "1854", PURPLE, "New York"], [8, "spring brakes", 2.0, "SAFE!", GREEN],
+    [9, "nineteen ninety-four", 2.2, "1994", RED, "Japan"], [9, "thirty percent", 2.6, "30% DAMAGE?", BLUE, "still reads fine"],
+    [10, "exact opposite", 2.4, "ANTI-NOISE", BLUE], [10, "a patent", 2.0, "1930s", PURPLE, "first patent"], [10, "seventy-eight", 1.8, "1978", RED],
+    [11, "every one", 2.6, "10 / 10", GREEN],
+  ] as [number, string, number, string, string, string?][]).map(([p, ph, d, txt, col, sub]): Sign => [at(p, ph) - 0.07, at(p, ph) - 0.07 + d, txt, col, "top", sub]),
 ];
 /** sound words: [from s, to s, text, x %, y %, colour] */
 type Sfx = [number, number, string, number, number, string];
-const SFX: Sfx[] = [];
+const SFX: Sfx[] = ([
+  [1, "all that jiggling", "JIGGLE JIGGLE", "#ffd83a"], [2, "boiling soaks", "FSSST", "#8fe0ff"], [2, "squeezed gas", "HUMMM", "#ff9a5a"],
+  [3, "pulls a tiny", "ZIP!", "#ffd83a"], [4, "your laptop", "BEEP BOOP", "#8fffb0"], [5, "downward", "WHOOSH", "#8fe0ff"],
+  [6, "through thin air", "BZZT", "#ffd83a"], [6, "half a second", "BEEP!", "#8fffb0"], [7, "dont mix", "BLEH", "#c8e86a"], [7, "carries it away", "SWOOSH", "#8fe0ff"],
+  [7, "apart", "POP!", "#ff9ad0"], [8, "a stack of heavy", "CLUNK", "#ffd83a"], [8, "cut", "SNAP!", "#ff6b5a"], [9, "and which way", "LOCK ON", "#8fffb0"],
+  [10, "listen to the noise", "RUMBLE", "#ff9a5a"], [10, "cancel out", "SHHH...", "#8fe0ff"],
+] as [number, string, string, string][]).map(([p, ph, txt, col], i): Sfx => [at(p, ph) - 0.05, at(p, ph) + 1.3, txt, i % 2 ? 76 : 24, 42, col]);
 /** spans with no captions: the intro list (its sign cards already name each machine) */
 const NO_CAPTIONS: [number, number][] = [[0, 8.55]];
 

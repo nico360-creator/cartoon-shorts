@@ -17,8 +17,8 @@ import { Kit } from "./build";
 import { TOTAL, SHOTS, CHAPTER_STARTS, layersAt } from "./story";
 import { Word } from "../../../overlay/Overlay";
 import { Overlay16 } from "./Overlay16";
-import WORDS_JSON from "./words.json";
-const WORDS = WORDS_JSON as Word[];
+import { TIMELINE } from "./cues";
+const WORDS: Word[] = TIMELINE.words.map((w) => ({ w: w.w, s: w.s, e: w.e }));
 
 export const EVERYDAY_FRAMES = TOTAL;
 
@@ -97,7 +97,7 @@ export const EverydayThingsVideo: React.FC = () => {
 };
 
 /** chapter i (0-based): the same video, shifted so frame 0 = the chapter's first frame */
-export const CHAPTERS = CHAPTER_STARTS.slice(0, -1).map((a, i) => ({ id: i === 0 ? "EverydayThingsIntro" : `EverydayThingsCh${String(i).padStart(2, "0")}`, from: a, frames: CHAPTER_STARTS[i + 1] - a }));
+export const CHAPTERS = CHAPTER_STARTS.slice(0, -1).map((a, i) => ({ id: i === 0 ? "EverydayThingsIntro" : i === CHAPTER_STARTS.length - 2 ? "EverydayThingsRecap" : `EverydayThingsCh${String(i).padStart(2, "0")}`, from: a, frames: CHAPTER_STARTS[i + 1] - a }));
 export const chapterComp = (i: number): React.FC => {
   const C: React.FC = () => (
     <Sequence from={-CHAPTERS[i].from} layout="none">

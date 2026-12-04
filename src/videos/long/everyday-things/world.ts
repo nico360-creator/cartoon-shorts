@@ -12,6 +12,8 @@ import { TONE, CHAR, untone } from "./shade";
 import { NOINK } from "./ink";
 import { Pool, Actor, Fx, stage } from "./cast";
 import { FPS, SHOTS, camAt, ShotDef, SET, SX, SetName, SHOW_R, showYaw, SHOW_N, ELEV_T } from "./story";
+import { buildSets, SKY_OF } from "./sets";
+import { at } from "./cues";
 
 const smoothT = (x: number, a: number, b: number) => { const u = Math.max(0, Math.min(1, (x - a) / (b - a))); return u * u * (3 - 2 * u); };
 export const loadKit = () => Promise.resolve({} as Kit);
@@ -118,6 +120,7 @@ export class World {
       this.sets.set(name, g); R.add(g);
     }
     this.buildKitchen(); this.buildShow();
+    buildSets({ G: (n) => this.G(n), mover: (n, f) => this.mover(n, (t) => f(t)) });
   }
   private G(name: SetName) { return this.sets.get(name)!; }
   private mesh(set: SetName, geo: THREE.BufferGeometry, mat: THREE.Material, x = 0, y = 0, z = 0, shadow = true) {
@@ -229,7 +232,7 @@ export class World {
       jet.position.x = -52 + t * 6;
       leds.forEach((l, i) => { l.visible = Math.sin(t * 9 + i * 2.1) > -0.2; });
       screen.visible = true;
-      micro.visible = t > 7.7 && t < 10.9; // the microwave runs while "waves" is said
+      micro.visible = (t >= at(1, "you press start") && t < at(1, "inside sits")) || (t >= at(4, "sometimes when") && t < at(4, "thats because")) || t >= at(11, "every one"); // the microwave runs
     });
   }
 
@@ -413,6 +416,8 @@ export class World {
     TONE.uLambert.value = L.lambert; TONE.uSideK.value = L.sideK; TONE.uTerm.value = L.term; TONE.uBounce.value.set(...K.bounce); TONE.uSat.value = K.sat;
     CHAR.uCharTint.value.set(...L.charTint); CHAR.uCharShade.value = L.charShade; CHAR.uGrad.value = L.charGrad;
     CHAR.uBodyGrad.value = L.bodyGrad; CHAR.uSideTint.value.set(...L.sideTint);
+    const skc = SKY_OF[s.place] ?? LOOK.day.sky.c;
+    (['c0', 'c1', 'c2', 'c3', 'c4'] as const).forEach((k, i) => (this.skyMat.uniforms[k].value as THREE.Color).copy(untone(skc[i])));
     this.sky.position.copy(cam.position);
     scene.fog = null; scene.background = null;
     for (const m of this.movers) if (m.set === s.place) m.pose(t, id, cam);

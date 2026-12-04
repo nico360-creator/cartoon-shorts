@@ -1,10 +1,12 @@
-// Our cast as cards in the 3D world of "How Everyday Things Actually Work": the crew (Pip, Bo, Kiki) plus effect
-// cards (sparkle pings, question marks, wave / pressure / charge icons).
+// Our cast as cards in the 3D world of "How Everyday Things Actually Work": ONE narrator (bald, dark sunglasses,
+// red shirt: user 2026-12-03) plus effect cards (props in hand, icons, arrows, soap molecules, pings).
 // Cards and effects live on the NOINK layer.
 import * as THREE from "three";
-import { INK, Pen, bodyFront, bodySide, fxContact, fxShadow, Outfit, Expr, FrontOpts, SideOpts, fxSparkle, fxBoard } from "./toon";
-import { fxQuestion, fxGauge } from "./fx";
-import { FPS, SHOTS, V3, smooth, clamp01, hh, SX, SET, SetName, camAt, booth, LIST_END } from "./story";
+import { INK, Pen, bodyFront, bodySide, fxContact, fxShadow, Outfit, Expr, FrontOpts, SideOpts, fxSparkle, fxBoard, fxScissors } from "./toon";
+import { fxQuestion, fxCross, fxSweat2 } from "./fx";
+import { FPS, SHOTS, V3, clamp01, hh, SX, SET, SetName, booth, LIST_END, ShotDef } from "./story";
+import { at, CUE } from "./cues";
+import { LIFT_Y, PLATFORM_Y } from "./sets";
 import { NOINK } from "./ink";
 import { cardShade, blobMaterial, CARD_K } from "./cardshade";
 
@@ -247,34 +249,31 @@ const card = (out: Stage, key: string, cw: number, ch: number, draw: (p: Pen) =>
   out.fx.push({ key, cw, ch, draw, x, y, z, w, h: (w * ch) / cw, mirror, rot });
 
 
-// ---------------- the crew ----------------
-/** Pip: curious leader (orange jacket). Bo: big and hungry (stout, green). Kiki: small and sharp (kid build, glasses). */
-const PIP: Outfit = { jacket: "#f08a2c", pants: "#3b5b9a", boots: "#5a3b2a", hat: "hair", hair: "#6b4a2a", skin: "#f0d2b4" };
-const BO: Outfit = { jacket: "#3fae5a", pants: "#5a4a3a", boots: "#2a201a", hat: "hair", hair: "#1d1a1c", skin: "#8f5c3e", build: "stout" };
-const KIKI: Outfit = { jacket: "#7b5ac9", pants: "#2f3440", boots: "#f4f1ea", hat: "hair", hair: "#a8432e", skin: "#f5c9a0", build: "kid", glasses: true };
-const CREW: [Outfit, string, number][] = [[PIP, "pip", 1], [BO, "bo", 1.02], [KIKI, "kiki", 1.12]];
-const PIP_I = 0, BO_I = 1, KIKI_I = 2;
-/** one crew member standing at (x, z) on the floor y, facing the camera */
-const member = (out: Stage, cam: CamInfo, t: number, k: number, x: number, y: number, z: number, fo: FrontOpts, sc = 1) => {
-  const [o, key, base] = CREW[k];
-  put(out, cam, 10 + k, o, key, x, y, z, { mode: "stand", ...fo }, t, base * sc);
-};
-/** one crew member walking along +x (side view); dist = metres walked so far (feet planted: phase from distance) */
-const walker = (out: Stage, cam: CamInfo, t: number, k: number, x: number, z: number, dist: number, moving: boolean, expr: Expr) => {
-  const [o, key, base] = CREW[k];
-  if (!moving) { put(out, cam, 10 + k, o, key, x, 0, z, { mode: "stand", expr }, t, base); return; }
-  putSide(out, cam, 10 + k, o, key, x, 0, z, 1, { mode: "march", phase: Math.round(((dist / 0.8) % 1) * 24) / 24, stride: 0.5, expr }, t, base);
-};
-/** expression helpers */
-const at = (t: number, t0: number) => t >= t0 - LEAD;
-const F = (expr: Expr, extra: Partial<FrontOpts> = {}): FrontOpts => ({ expr, ...extra });
-const lookAt = (k: number, t: number) => Math.sin(t * 0.7 + k * 2.1) * 0.5;
 
-// ---------------- icons ----------------
+// ---------------- the narrator ----------------
+const NARRATOR: Outfit = { jacket: "#d8323a", pants: "#2f3440", boots: "#1d1b22", hat: null, skin: "#e9c09a", shades: true };
+const NARRATOR_P: Outfit = { ...NARRATOR, phones: "#2a2a36" };
+/** expression helpers */
+const at0 = (t: number, t0: number) => t >= t0 - LEAD;
+/** feet position of the shot's narrator (world space) */
+const narAt = (s: ShotDef, t: number, ox: number): V3 | null => {
+  const n = s.nar;
+  if (!n) return null;
+  const y = n.p[1] + (n.ride === "lift" ? LIFT_Y(t) + 2.65 : n.ride === "plat" ? PLATFORM_Y(t) : 0);
+  return [ox + n.p[0], y, n.p[2]];
+};
+const narrator = (out: Stage, cam: CamInfo, t: number, s: ShotDef, ox: number) => {
+  const n = s.nar, p = narAt(s, t, ox);
+  if (!n || !p) return;
+  const ex = n.ex2 && at0(t, n.ex2[0]) ? n.ex2[1] : n.ex ?? "smile";
+  const look = (n.look ?? 0) + Math.round(Math.sin(t * 0.6) * 4) / 20;
+  const fo: FrontOpts = { mode: "stand", expr: ex, look, wave: n.wave ? Math.floor(t * 4) % 2 : undefined };
+  put(out, cam, 1, n.phones ? NARRATOR_P : NARRATOR, n.phones ? "narP" : "nar", p[0], p[1], p[2], fo, t, n.sc ?? 1);
+};
+
+// ---------------- icons and props ----------------
 /** three radio-wave arcs, 300 x 300 */
 const fxWaves = (p: Pen) => { for (let i = 0; i < 3; i++) { p.arc(60, 150, 60 + i * 70, 60 + i * 70, -50, 50, 34, INK); p.arc(60, 150, 60 + i * 70, 60 + i * 70, -50, 50, 18, "#ffd23e"); } p.ell(60, 150, 26, 26, "#ffd23e", 9); };
-/** a lightning bolt, 200 x 300 */
-const fxBolt = (p: Pen) => p.poly([[120, 10], [40, 165], [95, 165], [70, 290], [165, 120], [108, 120], [150, 10]], "#ffd23e", 12);
 /** a ping: a sparkle that pops and fades out over 0.5 s at t0 (size w in metres) */
 const ping = (out: Stage, t: number, t0: number, x: number, y: number, z: number, w: number) => {
   const u = (t - t0) / 0.55;
@@ -282,6 +281,54 @@ const ping = (out: Stage, t: number, t0: number, x: number, y: number, z: number
   const k = Math.round(Math.sin(u * Math.PI) * 8) / 8;
   if (k <= 0) return;
   out.fx.push({ key: "ping" + k, cw: 200, ch: 200, draw: (p) => fxSparkle(p, 0.25 * k), x, y, z, w: w * (0.6 + 0.6 * k), h: w * (0.6 + 0.6 * k) });
+};
+/** a phone, 200 x 340: screen colour, optional loading wheel step (0..7) */
+const fxPhone = (p: Pen, wheel = -1) => {
+  p.poly([[20, 10], [180, 10], [180, 330], [20, 330]], "#2a2a36", 12);
+  p.poly([[38, 36], [162, 36], [162, 300], [38, 300]], wheel >= 0 ? "#1f2a44" : "#7fd8ff", 0);
+  if (wheel >= 0) for (let i = 0; i < 8; i++) { const a = (i / 8) * Math.PI * 2, r = 42; const on = (i - wheel + 8) % 8; p.ell(100 + Math.cos(a) * r, 168 + Math.sin(a) * r, 11, 11, on < 3 ? "#ffffff" : "#5a6a8a", 0); }
+};
+/** a bank card, 340 x 220 */
+const fxCard = (p: Pen) => {
+  p.poly([[10, 10], [330, 10], [330, 210], [10, 210]], "#2f6fd0", 12);
+  p.poly([[40, 70], [100, 70], [100, 120], [40, 120]], "#f2c230", 6);
+  for (let i = 0; i < 3; i++) p.arc(270, 80, 20 + i * 18, 20 + i * 18, -50, 50, 8, "#ffffff");
+  p.stroke([[40, 170], [230, 170]], 12, "#cfe0ff");
+};
+/** a candy bar, 320 x 160; melt 0..1 adds drips */
+const fxCandy = (p: Pen, melt: number) => {
+  p.poly([[10, 40], [310, 40], [310, 120], [10, 120]], "#7a4a2a", 12);
+  p.poly([[10, 40], [120, 40], [120, 120], [10, 120]], "#d8323a", 0);
+  p.stroke([[30, 80], [100, 80]], 10, "#ffd23e");
+  if (melt > 0) for (const [x, l] of [[160, 1], [220, 0.6], [280, 0.85]] as const) p.poly([[x - 14, 118], [x + 14, 118], [x + 8, 120 + 38 * l * melt], [x - 8, 120 + 38 * l * melt]], "#7a4a2a", 6);
+};
+/** a sausage, 320 x 140 */
+const fxSausage = (p: Pen) => { p.poly([[40, 40], [280, 40], [310, 70], [280, 100], [40, 100], [10, 70]], "#c8643a", 12); p.stroke([[60, 58], [200, 58]], 8, "#e8956a"); };
+/** heat squiggles, 200 x 300 */
+const fxHeat = (p: Pen, ph: number) => { for (let i = 0; i < 3; i++) { const x = 40 + i * 60; const pts: [number, number][] = []; for (let k = 0; k <= 12; k++) pts.push([x + Math.sin(k * 0.9 + ph + i) * 14, 280 - k * 22]); p.stroke(pts, 18, INK); p.stroke(pts, 10, "#ff7a3a"); } };
+/** a fat arrow pointing up, 200 x 300 */
+const fxArrow = (p: Pen, col: string) => p.poly([[100, 10], [190, 120], [135, 120], [135, 290], [65, 290], [65, 120], [10, 120]], col, 12);
+/** a soap molecule: round water-loving head (right) + wiggly oil-loving tail (left), 320 x 120 */
+const fxTadpole = (p: Pen, wig: number) => {
+  const pts: [number, number][] = []; for (let k = 0; k <= 10; k++) pts.push([230 - k * 21, 60 + Math.sin(k * 0.9 + wig) * 14]);
+  p.stroke(pts, 22, INK); p.stroke(pts, 12, "#f2c230");
+  p.ell(260, 60, 46, 46, "#3f8fe8", 10);
+};
+/** a Go board with stones, 300 x 300 */
+const fxGo = (p: Pen) => {
+  p.poly([[10, 10], [290, 10], [290, 290], [10, 290]], "#e0b060", 12);
+  for (let i = 0; i < 7; i++) { p.stroke([[40 + i * 37, 40], [40 + i * 37, 262]], 4, INK); p.stroke([[40, 40 + i * 37], [262, 40 + i * 37]], 4, INK); }
+  const st = [[1, 1, 0], [2, 3, 1], [3, 2, 0], [4, 4, 1], [5, 1, 0], [2, 5, 1], [4, 2, 1], [1, 4, 0], [5, 5, 0]];
+  for (const [x, y, w] of st) p.ell(40 + x * 37, 40 + y * 37, 16, 16, w ? "#ffffff" : "#1a1620", 5);
+};
+/** a snow flake dot, 60 x 60 */
+const fxSnow = (p: Pen) => p.ell(30, 30, 20, 20, "#ffffff", 4);
+
+/** a card held at the narrator's hand (screen-right of the body), popping in at t0 */
+const held = (out: Stage, s: ShotDef, t: number, ox: number, key: string, cw: number, ch: number, draw: (p: Pen) => void, w: number, t0 = -1e9, dy = 1.0, dx = 0.42) => {
+  const p = narAt(s, t, ox);
+  if (!p || t < t0 - 0.02) return;
+  pop(out, key, cw, ch, draw, p[0] + dx, p[1] + dy, p[2] + 0.12, w, t, t0);
 };
 
 // ---------------- the stage: who is where at time t ----------------
@@ -291,65 +338,108 @@ export const stage = (id: number, f: number, cam: CamInfo): Stage => {
   LNAME = "day";
   findSun(cam, SUN);
   const place = s.place, ox = SX(SET[place]);
-  STAGES[place](out, cam, t, t0, ox, id);
+  narrator(out, cam, t, s, ox);
+  STAGES[place]?.(out, cam, t, t0, ox, s);
   return out;
 };
-type StageFn = (out: Stage, cam: CamInfo, t: number, t0: number, ox: number, id: number) => void;
-const near = (t0: number, x: number) => Math.abs(t0 - x) < 0.05;
+type StageFn = (out: Stage, cam: CamInfo, t: number, t0: number, ox: number, s: ShotDef) => void;
+const inPart = (s: ShotDef, p: number) => s.part === p;
+const after = (t: number, p: number, phrase: string) => t >= at(p, phrase) - LEAD;
 
-/** the ten machines, in script order, as [x, y, z, ping size] in the kitchen (lift and jet move: see world.ts) */
-const liftY = (t: number) => 0.5 + 9 * (0.5 - 0.5 * Math.cos(t * 0.5));
-const jetX = (t: number) => -52 + t * 6;
-const TEN = (t: number): [number, number, number, number][] => [
-  [0.35, 1.3, -2.55, 0.3],    // microwave
-  [1.95, 1.9, -2.3, 0.45],    // fridge
-  [-2.16, 0.86, -1.0, 0.22],  // phone (touchscreen)
-  [1.0, 1.12, -2.8, 0.25],    // router (Wi-Fi)
-  [jetX(t), 13, -168, 16],    // the jet's wings through the window
-  [-1.8, 0.84, -0.83, 0.2],   // bank card
-  [-0.45, 1.22, -2.7, 0.22],  // soap
-  [-11, liftY(t) + 1.2, -57.6, 4], // the glass lift
-  [2.08, 1.48, -2.27, 0.3],   // QR magnet
-  [-1.75, 0.95, -1.18, 0.22], // headphones
-];
-
-const kitchen: StageFn = (out, cam, t, t0, ox, id) => {
-  if (near(t0, 0)) {
-    // hook: ten pings, one per machine; then "can you explain even one?" -> three question marks
-    TEN(t).forEach(([x, y, z, w], i) => ping(out, t, 0.2 + i * 0.19, ox + x, y, z, w));
-    const ask = at(t, 3.03);
-    member(out, cam, t, PIP_I, ox - 0.75, 0, -0.55, ask ? F("stare", { look: 0.3 }) : F("grin", { look: lookAt(0, t) }));
-    member(out, cam, t, KIKI_I, ox + 0.05, 0, -0.3, ask ? F("nervous") : F("smile", { look: lookAt(1, t) }));
-    member(out, cam, t, BO_I, ox + 0.9, 0, -0.65, ask ? F("nervous", { look: -0.4 }) : F("grin", { look: lookAt(2, t) }));
-    ([[-0.75, 1.95, -0.55, 3.15], [0.05, 1.7, -0.3, 3.3], [0.9, 2.05, -0.65, 3.45]] as const).forEach(([x, y, z, tq], k) =>
-      pop(out, "q" + k, 200, 300, fxQuestion, ox + x + 0.25, y, z, 0.26, t, tq));
-  } else if (near(t0, 4.9)) {
-    // theme: the crew walks along with the camera; icons pop on "waves", "pressure", "electric charge"
-    const c0 = camAt(id, s0(id)).pos[0], cx = camAt(id, Math.round(t * FPS)).pos[0], dist = cx - c0, moving = t > 5.05 && t < 10.5;
-    const look = at(t, 7.99);
-    walker(out, cam, t, PIP_I, cx + 1.0, -1.2, dist, moving, look ? "grin" : "smile");
-    walker(out, cam, t, KIKI_I, cx - 0.5, -1.2, dist + 0.3, moving, look ? "grin" : "smile");
-    walker(out, cam, t, BO_I, cx - 1.1, -1.3, dist + 0.6, moving, at(t, 8.71) ? "shock" : "grin");
-    if (at(t, 7.99)) pop(out, "waves", 300, 300, fxWaves, ox + 0.75, 1.88, -2.5, 0.42, t, 7.99);
-    if (at(t, 8.71)) pop(out, "gauge", 300, 310, (p) => fxGauge(p, 0.8), ox + 1.95, 1.62, -2.2, 0.42, t, 8.71);
-    if (at(t, 9.39)) pop(out, "bolt", 200, 300, fxBolt, ox + 1.45, 1.55, -1.9, 0.3, t, 9.39);
-  } else if (near(t0, 10.9)) {
-    // shrink: a flash, the crew shrinks to ant size, the camera drops to the floor with them
-    const shr = (k: number) => { const u = smooth((t - 11.25 - k * 0.09) / 0.45); return 1 - 0.88 * u; };
-    const shocked = at(t, 11.25) && !at(t, 12.1);
-    member(out, cam, t, BO_I, ox + 0.15, 0, -0.9, F(shocked ? "shock" : at(t, 12.1) ? "laugh" : "grin"), shr(2));
-    member(out, cam, t, KIKI_I, ox + 0.5, 0, -0.85, F(shocked ? "shock" : at(t, 12.1) ? "grin" : "smile", { wave: at(t, 12.1) ? (Math.floor(t * 4) % 2) : undefined }), shr(0));
-    member(out, cam, t, PIP_I, ox + 0.85, 0, -0.95, F(shocked ? "shock" : at(t, 12.1) ? "grin" : "smile"), shr(1));
-    for (let k = 0; k < 5; k++) ping(out, t, 11.2 + k * 0.05, ox + 0.5 + (hh(k, 3) - 0.5) * 1.4, 0.4 + hh(k, 5) * 1.2, -0.85, 0.35);
+const kitchen: StageFn = (out, cam, t, t0, ox, s) => {
+  if (inPart(s, 1) && after(t, 1, "the whole thing")) {
+    const m = clamp01((t - at(1, "melted")) / 0.8);
+    held(out, s, t, ox, "candy" + Math.round(m * 6), 320, 160, (p) => fxCandy(p, Math.round(m * 6) / 6), 0.3, at(1, "candy bar"));
+  }
+  if (inPart(s, 2) && after(t, 2, "put your hand")) {
+    const ph = Math.floor(t * 6) % 6;
+    pop(out, "heat" + ph, 200, 300, (p) => fxHeat(p, ph), ox + 2.25, 1.25, -2.4, 0.45, t, at(2, "its warm"));
+  }
+  if (inPart(s, 4) && after(t, 4, "sometimes when")) {
+    const frozen = after(t, 4, "stutters");
+    const w = frozen ? Math.floor(t * 10) % 8 : -1;
+    held(out, s, t, ox, "phone" + w, 200, 340, (p) => fxPhone(p, w), 0.16, at(4, "sometimes when"), 1.05, 0.36);
+  }
+  if (inPart(s, 4) && t < at(4, "sometimes when")) {
+    const pulse = Math.floor(t * 6) % 3;
+    out.fx.push({ key: "waves", cw: 300, ch: 300, draw: fxWaves, x: ox + 1.15, y: 1.25 + pulse * 0.01, z: -2.75, w: 0.24 + pulse * 0.03, h: 0.24 + pulse * 0.03, rot: 0.5 });
+  }
+  if (inPart(s, 7) && after(t, 7, "thats why doctors") && t < at(7, "and its an old")) {
+    for (let k = 0; k < 6; k++) { const u = ((t * 0.6 + k / 6) % 1); out.fx.push({ key: "bub", cw: 60, ch: 60, draw: fxSnow, x: ox - 1.0 + (hh(k, 2) - 0.5) * 0.5, y: 0.95 + u * 0.5, z: -2.6, w: 0.05 + 0.03 * hh(k, 4), h: 0.05 + 0.03 * hh(k, 4) }); }
+  }
+  if (inPart(s, 11)) {
+    const w = after(t, 11, "every one") ? Math.floor(t * 10) % 8 : -1;
+    held(out, s, t, ox, "phone" + w, 200, 340, (p) => fxPhone(p, w), 0.16, at(11, "ten everyday"), 1.05, 0.36);
   }
 };
-const s0 = (id: number) => SHOTS[id - 1].a;
-/** the intro's showcase ring: Wi-Fi waves over the router, a big question mark for the reveal (no characters: user 2026-12-03) */
 const show: StageFn = (out, cam, t, t0, ox) => {
   const [wx, wy, wz] = booth(3, [0.62, 1.0, 0]);
   const pulse = Math.floor(t * 6) % 3;
   out.fx.push({ key: "waves", cw: 300, ch: 300, draw: fxWaves, x: ox + wx, y: wy + pulse * 0.03, z: wz, w: 0.42 + pulse * 0.05, h: 0.42 + pulse * 0.05, rot: 0.5 });
-  if (t0 >= LIST_END - 0.05) pop(out, "bigq", 200, 300, fxQuestion, ox, 2.2, 0, 2.4, t, 9.3);
+  if (t0 >= LIST_END - 0.05 && t0 < LIST_END + 1) pop(out, "bigq", 200, 300, fxQuestion, ox, 2.2, 0, 2.4, t, 9.3);
 };
-const STAGES: Record<SetName, StageFn> = { kitchen, show };
+const fridgein: StageFn = (out, cam, t, t0, ox) => {
+  board(out, "INSIDE THE FRIDGE", ox - 7, 9.0, -7.4, 4.5, t, -1e9, 0, "#dff4ff", "#1f5ab8");
+  board(out, "YOUR KITCHEN", ox + 7, 9.0, -7.4, 4.5, t, -1e9, 0, "#ffe6cc", "#c8302a");
+};
+const busstop: StageFn = (out, cam, t, t0, ox, s) => {
+  for (let k = 0; k < 40; k++) {
+    const u = ((t * 0.12 + hh(k, 1)) % 1);
+    out.fx.push({ key: "snow", cw: 60, ch: 60, draw: fxSnow, x: ox - 6 + hh(k, 2) * 12, y: 4.5 - u * 4.6, z: -3 + hh(k, 3) * 7, w: 0.05, h: 0.05 });
+  }
+  if (inPart(s, 3) && after(t, 3, "sausages")) held(out, s, t, ox, "sausage", 320, 140, fxSausage, 0.26, at(3, "sausages"));
+  else held(out, s, t, ox, "phone-1", 200, 340, (p) => fxPhone(p, -1), 0.15, -1e9, 1.02, 0.36);
+};
+const grid: StageFn = () => undefined;
+const mwin: StageFn = () => undefined;
+const waves: StageFn = (out, cam, t, t0, ox) => {
+  const pulse = Math.floor(t * 6) % 3;
+  out.fx.push({ key: "waves", cw: 300, ch: 300, draw: fxWaves, x: ox - 9.5, y: 6.4 + pulse * 0.05, z: -2.4, w: 1.4 + pulse * 0.2, h: 1.4 + pulse * 0.2, rot: 0.6 });
+};
+const airport: StageFn = () => undefined;
+const wing: StageFn = (out, cam, t, t0, ox, s) => {
+  if (!inPart(s, 5)) return;
+  if (after(t, 5, "thats a myth") && t < at(5, "heres what really")) pop(out, "myth", 300, 300, fxCross, ox + 0, 2.6, -4.5, 3.2, t, at(5, "myth"));
+  if (after(t, 5, "downward")) for (let k = 0; k < 3; k++) { const b = Math.floor(t * 3) % 2 * 0.15; pop(out, "dn", 200, 300, (p) => fxArrow(p, "#5ab8ff"), ox + 6.5 + k * 1.6, -1.6 - k * 0.4 - b, -4.5, 1.2, t, at(5, "downward") + k * 0.12, Math.PI); }
+  if (after(t, 5, "pushes the wing up")) pop(out, "up", 200, 300, (p) => fxArrow(p, "#ffd23e"), ox + 0.5, 3.4, -4.5, 1.8, t, at(5, "pushes the wing up"));
+};
+const cafe: StageFn = (out, cam, t, t0, ox, s) => {
+  if (inPart(s, 6)) {
+    held(out, s, t, ox, "card", 340, 220, fxCard, 0.16, -1e9, 1.1, 0.4);
+    ping(out, t, at(6, "half a second") + 0.8, ox + 1.6, 1.32, -2.7, 0.3);
+    if (after(t, 6, "heres the strange")) ping(out, t, at(6, "no battery"), ox + 1.6, 1.32, -2.7, 0.25);
+  }
+  if (inPart(s, 9)) held(out, s, t, ox, "phone-1", 200, 340, (p) => fxPhone(p, -1), 0.16, -1e9, 1.05, 0.36);
+};
+const cardin: StageFn = () => undefined;
+/** soap molecules around a centre in the camera-facing plane: tails in, heads out */
+const ring = (out: Stage, t: number, cx: number, cy: number, cz: number, R: number, n: number, sz: number) => {
+  for (let k = 0; k < n; k++) {
+    const a = (k / n) * Math.PI * 2 + 0.2, wig = Math.floor(t * 8 + k) % 4;
+    out.fx.push({ key: "tad" + wig, cw: 320, ch: 120, draw: (p) => fxTadpole(p, wig * 1.5), x: cx + Math.cos(a) * R, y: cy + Math.sin(a) * R * 0.8, z: cz + 0.2, w: sz, h: sz * 0.375, rot: a });
+  }
+};
+const skin: StageFn = (out, cam, t, t0, ox, s) => {
+  if (!inPart(s, 7)) { ring(out, t, ox + 24, 3, -4.0, 2.9, 14, 1.3); return; }
+  if (t < at(7, "when you scrub")) { const wig = Math.floor(t * 8) % 4; pop(out, "bigtad" + wig, 320, 120, (p) => fxTadpole(p, wig * 1.5), ox - 6, 1.9, -4, 4.2, t, at(7, "soap molecules")); return; }
+  const wrap = clamp01((t - at(7, "when you scrub")) / Math.max(0.5, CUE.soapBall + 1.5 - at(7, "when you scrub")));
+  const away = clamp01((t - CUE.soapRinse) / 2.5), ease = away * away * (3 - 2 * away);
+  if (t < at(7, "its tough on")) ring(out, t, ox + ease * 14, 2.0 + ease * 1.5, -6 - ease * 4 + 2.0, 8 - 5.2 * wrap, 18, 1.4);
+  else { const pry = clamp01((t - (CUE.virusPry - 1.6)) / 1.6); ring(out, t, ox + 24, 3, -4.0, 6 - 3.1 * pry, 14, 1.3); }
+};
+const lobby: StageFn = (out, cam, t, t0, ox, s) => {
+  if (after(t, 8, "what if the")) held(out, s, t, ox, "sweat", 200, 200, fxSweat2, 0.2, at(8, "cable snaps"), 1.95, 0.28);
+};
+const shaft: StageFn = () => undefined;
+const fair: StageFn = (out, cam, t, t0, ox) => {
+  const y = PLATFORM_Y(t);
+  if (t > CUE.otisCut - 0.5 && t < CUE.otisCut + 0.6) pop(out, "scis", 300, 380, (p) => fxScissors(p, t < CUE.otisCut ? 1 : 0), ox + 0.35, y + 2.2, 0.1, 0.5, t, CUE.otisCut - 0.5);
+};
+const qrcity: StageFn = () => undefined;
+const factory: StageFn = (out, cam, t, t0, ox, s) => {
+  if (inPart(s, 9) && after(t, 9, "he got the")) pop(out, "go", 300, 300, fxGo, ox + 1.6, 2.6, -2.6, 1.5, t, at(9, "go"));
+};
+const cabin: StageFn = () => undefined;
+const earcup: StageFn = () => undefined;
+const STAGES: Record<SetName, StageFn> = { kitchen, show, mwin, fridgein, busstop, grid, waves, airport, wing, cafe, cardin, skin, lobby, shaft, fair, qrcity, factory, cabin, earcup };
 export type { V3 };
