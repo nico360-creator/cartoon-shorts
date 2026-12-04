@@ -1,0 +1,19 @@
+Chapter six.
+Tap to pay.
+Here's the strange part: your card has no battery.
+So where does the power come from?
+
+Hidden in the plastic is a coil of wire, looping around the edge, connected to a tiny chip.
+
+The payment reader makes a magnetic field that flips back and forth, thirteen and a half million times a second.
+When the coil enters that field, electricity starts to flow in it.
+That's called induction.
+The reader powers your card through thin air.
+
+The chip wakes up and answers with your card details and a secret code that's new for every single payment.
+Copy it, and it's useless next time.
+
+The field is weak and fades fast, so it only works a few centimetres away.
+That's why you tap.
+
+The whole thing takes about half a second.

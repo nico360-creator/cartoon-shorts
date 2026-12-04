@@ -1,0 +1,18 @@
+Chapter nine.
+QR codes.
+They were invented in nineteen ninety-four in Japan, by Masahiro Hara, to track car parts in factories.
+He got the idea from the black and white stones of the board game Go.
+
+Every little square is one bit of data.
+Black for one, white for zero.
+
+See the three big squares in the corners?
+They tell the camera where the code is, and which way is up.
+So you can scan it sideways, tilted, even upside down.
+
+But the cleverest part is the backup.
+The code stores extra repair data.
+Even if up to thirty percent is scratched or covered, it still reads.
+That's why some codes have a logo stuck in the middle.
+
+And a big one can hold over seven thousand digits.

@@ -1,0 +1,20 @@
+Chapter three.
+The touchscreen.
+Why does it ignore you when you wear gloves?
+
+Under the glass is a grid of invisible wires, made of a see-through metal mix called indium tin oxide.
+The grid holds a small electric field.
+
+Your finger is full of salty water, so it conducts electricity.
+When it comes close, it pulls a tiny bit of charge away from the crossings right under it.
+
+A chip scans every crossing over and over, many times a second, looking for that dip.
+That's how it finds your finger.
+Even two or three fingers at once.
+
+A glove doesn't conduct.
+No charge moves, so the screen feels nothing.
+
+In South Korea, one cold winter, people found a fix.
+They tapped their phones with sausages.
+Salty, wet, and conductive.
