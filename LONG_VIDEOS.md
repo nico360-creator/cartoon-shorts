@@ -17,12 +17,11 @@ Long videos live in the same Remotion project as the shorts, so they use the sam
 - Captions font: Luckiest Guy (`@fontsource/luckiest-guy`, already installed). No new packages unless needed.
 - Do not upgrade React / Remotion / three versions (see README): the shorts would break.
 
-## Voice (free, Kokoro)
-One file per chapter:
-```powershell
-python scripts\make_voice.py out\long\<slug>\ch01.txt out\long\<slug>\voice\ch01 am_michael 1.0 1.0
-```
-(5th argument `1.0` turns off the slow hook except for chapter 1.)
+## Voice (Chatterbox expressive, free)
+Same narrator as the shorts: see README "Voice". One text file per chapter, all chapters at once:
+`voice-in/<slug>/ch01.txt`, `ch02.txt`... then `gh workflow run "Make voice (Chatterbox)" --ref $(git branch --show-current) -f slug=<slug>`.
+Download each to `out/long/<slug>/voice/chNN/`. Kokoro (`scripts\make_voice.py ... am_michael`) is the offline
+fallback only: it sounds robotic.
 
 ## Cloud render (GitHub Actions)
 1. Put the mix in `audio-final/<Slug>.wav`, commit and push.

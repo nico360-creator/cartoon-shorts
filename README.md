@@ -20,7 +20,23 @@ React 18 + `@react-three/fiber` 8 + `@react-three/postprocessing` 2 + three 0.17
 The newest set (React 19 / fiber 9 / postprocessing 3) renders **blank frames** in Remotion. Don't upgrade.
 
 ## Commands
-Free voice (text -> voice.wav + words.json). Kokoro, Apache 2.0, OK for monetized videos. Default voice `am_fenrir`:
+Voice (shorts AND long videos): **Chatterbox expressive** (MIT, free, OK for monetized videos), the channel
+narrator picked 2026-12-04. Built-in voice, `exaggeration 0.75`, `cfg 0.3`. Questions rise, excited lines get
+bigger, sleepy lines go soft. Made on GitHub servers (this PC has no NVIDIA card), one server per text file:
+1. Text in `voice-in/<slug>/<part>.txt`: one sentence per line, blank line = longer pause. No `[laugh]` tags
+   (the expressive model can't do them; they are removed). Spell numbers out.
+2. Commit + push, then:
+```powershell
+gh workflow run "Make voice (Chatterbox)" --ref $(git branch --show-current) -f slug=<slug>
+```
+3. `gh run watch <run-id>`, then `gh run download <run-id> -n <slug>-<part>-voice -D out\<slug>\voice\<part>`
+   -> `voice.wav` + `words.json` + `heard.txt` (diff heard.txt against the script).
+Speed ~3.5 words/s incl. pauses (test: 76 words = 21.4 s; a 70 s short = about 240 words). No speed knob: too long -> cut words, or tighten pauses with
+`python scripts\voice_tighten.py <voice.wav> <script.txt> <out> --speed 1.0` (keep speed 1.0; speeding up flattens the tone).
+Never clone a Kokoro clip (`voice-ref/am_*_ref.wav`): it copies Kokoro's flat tone.
+Old flatter voices: `-f model=turbo` (Chatterbox Turbo, supports `[laugh]`), or Kokoro below (offline fallback only).
+
+Offline fallback, Kokoro (flat, robotic tone; text -> voice.wav + words.json):
 ```powershell
 python scripts\make_voice.py out\<name>\script.txt out\<name>\voice
 ```
