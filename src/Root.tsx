@@ -10,6 +10,7 @@ import { RomanShort, ROMAN_FRAMES } from "./videos/roman/Roman";
 import { PirateShort, PIRATE_FRAMES } from "./videos/pirate/Pirate";
 import { PigShort, PIG_FRAMES } from "./videos/pig/Pig";
 import { LaughShort, LAUGH_FRAMES } from "./videos/laugh/Laugh";
+import { FranklinShort, FRANKLIN_FRAMES } from "./videos/franklin/Franklin";
 import { PenicillinVideo, PENICILLIN_FRAMES, CHAPTERS as PEN_CH, chapterComp as penCh } from "./videos/long/penicillin/Penicillin";
 import { UniverseEndVideo, UNIVERSE_END_FRAMES, CHAPTERS as UE_CH, chapterComp as ueCh } from "./videos/long/universe-end/UniverseEnd";
 import { EverydayThingsVideo, EVERYDAY_FRAMES, CHAPTERS as ET_CH, chapterComp as etCh } from "./videos/long/everyday-things/EverydayThings";
@@ -26,6 +27,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="PirateShort" component={PirateShort} durationInFrames={PIRATE_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="PigShort" component={PigShort} durationInFrames={PIG_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="LaughShort" component={LaughShort} durationInFrames={LAUGH_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="FranklinShort" component={FranklinShort} durationInFrames={FRANKLIN_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="BarberShort" component={BarberShort} durationInFrames={BARBER_FRAMES} fps={30} width={1080} height={1920} />
     {/* long videos (16:9): whole video + one composition per chapter for stills */}
     <Composition id="Penicillin" component={PenicillinVideo} durationInFrames={PENICILLIN_FRAMES} fps={30} width={1920} height={1080} />
