@@ -1,0 +1,28 @@
+Next.
+Crypto.
+Crypto, short for cryptocurrency, is digital money that works without a bank.
+It's kept safe by codes and by a shared record book.
+Normally, when you pay someone, a bank sits in the middle.
+It checks you have the money, and writes the payment in its private record book.
+Crypto replaces that bank with everyone.
+Here's how it works.
+There is one big public record book of every payment.
+Thousands of computers around the world each keep a copy.
+When you send coins, your payment is shared with all of them.
+They check you really own those coins.
+Then the payment is added to the book in a new page, called a block.
+Each new block is locked to the one before it.
+A chain of blocks.
+A blockchain.
+To cheat, you'd have to change the same page on most of those computers at once.
+Practically impossible.
+And what proves the coins are yours?
+A secret code called a private key.
+Like the only key to a lockbox.
+The first crypto was Bitcoin, in two thousand nine.
+In two thousand ten, a programmer named Laszlo paid ten thousand bitcoin for two pizzas.
+Years later, those coins were worth hundreds of millions of dollars.
+Two warnings.
+Crypto prices can jump up and down fast.
+And if you lose your key, there's no bank to call.
+No reset.
