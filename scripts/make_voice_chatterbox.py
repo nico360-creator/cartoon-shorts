@@ -1,15 +1,21 @@
-"""Make a human-sounding voice track with Chatterbox Turbo (MIT, free).
+"""Make a human-sounding voice track with Chatterbox (MIT, free).
+
+Default model = "expressive": original Chatterbox, built-in voice, exaggeration 0.75, cfg 0.3.
+This is the channel narrator the user picked on 2026-12-04 (sample 4_chatterbox_expressive:
+questions rise, excited lines get bigger, sleepy lines go soft). "--model turbo" = the older
+Chatterbox Turbo (supports [laugh]/[sigh] tags, flatter tone).
 
 Writes <out_dir>/voice.wav and <out_dir>/words.json (word timings for captions).
 
 Usage:
   python make_voice_chatterbox.py <chapter.txt> <out_dir> [--voice clone.wav]
-      [--temperature 0.8] [--line-gap 0.25] [--para-gap 0.7] [--seed 42]
+      [--model expressive|turbo] [--exaggeration 0.75] [--cfg 0.3] [--temperature 0.8] [--line-gap 0.25] [--para-gap 0.7] [--seed 42]
       [--lufs -16] [--whisper small.en] [--dry-run]
 
 Input text rules:
   - One sentence per line. A blank line = longer pause (chapter end, punch line).
-  - Tags [laugh] [chuckle] [sigh] are spoken as sounds, never shown in captions.
+  - Tags [laugh] [chuckle] [sigh] are spoken as sounds with --model turbo, never shown in captions.
+    The expressive model cannot do them: there they are removed before speaking.
 
 Adapted from github.com/kedbin/chatterbox-skills (Apache-2.0):
 fixed for chatterbox-tts 0.1.7 (no seed_num argument), added per-line pauses,
@@ -108,6 +114,9 @@ def main():
     p.add_argument("input")
     p.add_argument("out_dir")
     p.add_argument("--voice", default=None, help="WAV to clone (5+ s). Omit = built-in voice.")
+    p.add_argument("--model", choices=["expressive", "turbo"], default="expressive")
+    p.add_argument("--exaggeration", type=float, default=0.75, help="expressive only: 0.5 calm, 0.75 lively, 1.0 wild")
+    p.add_argument("--cfg", type=float, default=0.3, help="expressive only: lower = slower, more natural pacing")
     p.add_argument("--temperature", type=float, default=0.8)
     p.add_argument("--line-gap", type=float, default=0.25)
     p.add_argument("--para-gap", type=float, default=0.7)
@@ -131,16 +140,26 @@ def main():
     import pyloudnorm as ln
     import scipy.io.wavfile as wavfile
     import torch
-    from chatterbox.tts_turbo import ChatterboxTurboTTS
-
     device = "cuda" if torch.cuda.is_available() else "cpu"
-    print(f"Device: {device}. Loading Chatterbox Turbo...", flush=True)
+    print(f"Device: {device}. Loading Chatterbox ({args.model})...", flush=True)
     torch.manual_seed(args.seed)
-    model = ChatterboxTurboTTS.from_pretrained(device=device)
+    if args.model == "turbo":
+        from chatterbox.tts_turbo import ChatterboxTurboTTS
+
+        model = ChatterboxTurboTTS.from_pretrained(device=device)
+        gen_kw = dict(temperature=args.temperature, repetition_penalty=1.2)
+    else:
+        from chatterbox.tts import ChatterboxTTS
+
+        model = ChatterboxTTS.from_pretrained(device=device)
+        gen_kw = dict(temperature=args.temperature, exaggeration=args.exaggeration, cfg_weight=args.cfg)
     if args.voice:
         if not os.path.exists(args.voice):
             sys.exit(f"Error: voice file {args.voice} not found.")
-        model.prepare_conditionals(args.voice)
+        if args.model == "turbo":
+            model.prepare_conditionals(args.voice)
+        else:
+            model.prepare_conditionals(args.voice, exaggeration=args.exaggeration)
     sr = model.sr
 
     gaps = {"line": args.line_gap, "para": args.para_gap, "end": 0.3}
@@ -148,6 +167,10 @@ def main():
     total = sum(len(split_long(t)) for t, _ in items)
     n = 0
     for text, kind in items:
+        if args.model == "expressive":
+            text = re.sub(r"\s+", " ", TAG_RE.sub(" ", text)).strip()
+            if not text:
+                continue
         parts = split_long(text)
         for j, part in enumerate(parts):
             n += 1
@@ -155,7 +178,7 @@ def main():
             wav = None
             for attempt in range(3):
                 try:
-                    wav = model.generate(part, temperature=args.temperature, repetition_penalty=1.2)
+                    wav = model.generate(part, **gen_kw)
                     break
                 except Exception as e:  # retry odd failures once or twice
                     print(f"  retry {attempt + 1}: {e}", flush=True)
