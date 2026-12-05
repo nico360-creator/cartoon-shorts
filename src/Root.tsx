@@ -12,6 +12,7 @@ import { PigShort, PIG_FRAMES } from "./videos/pig/Pig";
 import { LaughShort, LAUGH_FRAMES } from "./videos/laugh/Laugh";
 import { VioletJessop, VIOLET_FRAMES } from "./videos/history/violet-jessop/VioletJessop";
 import { KitDemo, KIT_DEMO_FRAMES } from "./videos/history/_demo/KitDemo";
+import { JulianeKoepcke, JULIANE_FRAMES, CHAPTER_RANGES as JK_CH } from "./videos/history/juliane-koepcke/Juliane";
 import VIOLET_T from "./videos/history/violet-jessop/timing.json";
 import { PenicillinVideo, PENICILLIN_FRAMES, CHAPTERS as PEN_CH, chapterComp as penCh } from "./videos/long/penicillin/Penicillin";
 import { UniverseEndVideo, UNIVERSE_END_FRAMES, CHAPTERS as UE_CH, chapterComp as ueCh } from "./videos/long/universe-end/UniverseEnd";
@@ -42,5 +43,7 @@ export const RemotionRoot: React.FC = () => (
       const b = i === VIOLET_T.chapters.length - 1 ? VIOLET_FRAMES : Math.round(VIOLET_T.chapters[i + 1].s * 30) - 3;
       return <Composition key={c.id} id={`VioletJessopCh0${i + 1}`} component={VioletJessop} defaultProps={{ from: a }} durationInFrames={b - a} fps={30} width={1920} height={1080} />;
     })}
+    <Composition id="JulianeKoepcke" component={JulianeKoepcke} durationInFrames={JULIANE_FRAMES} fps={30} width={1920} height={1080} />
+    {JK_CH.map((c) => <Composition key={c.id} id={c.id} component={JulianeKoepcke} defaultProps={{ from: c.from }} durationInFrames={c.frames} fps={30} width={1920} height={1080} />)}
   </>
 );
