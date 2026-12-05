@@ -49,7 +49,7 @@ def at(lid, word=None, nth=0):
 # ---- voice: high-pass + gentle compression, then -16 LUFS
 vpath = os.path.join(ROOT, "out", "history", "violet-jessop", "voice", "voice.wav")
 pol = os.path.join(ROOT, "tmp", "violet", "voice_pol.wav"); os.makedirs(os.path.dirname(pol), exist_ok=True)
-subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", vpath, "-af", "highpass=f=80,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120:makeup=2", "-ar", str(SR), "-ac", "2", pol], check=True)
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", vpath, "-af", "highpass=f=80,equalizer=f=7000:t=q:w=1.4:g=-2.5,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120:makeup=2", "-ar", str(SR), "-ac", "2", pol], check=True)
 voice = np.zeros((2, N), np.float32); place(voice, gain_to(load(pol), -16), 0)
 
 # ---- music: three acts, 2.5 s crossfades
@@ -90,23 +90,23 @@ CUES = [
     (at("a15", "boring") - 0.1, "pop-medium-bubble", -28),
     (at("o1") - 0.1, "swish-medium", -28),
     (at("o4") - 0.1, "whoosh-slow-medium", -28),
-    (at("o7", "smashed") - 0.05, "impact-heavy-firm", -19),
-    (at("o7", "smashed") + 0.05, "bass-rumble-short", -25),
+    (at("o7", "smashed") - 0.05, "impact-heavy-firm", -25),
+    (at("o7", "smashed") + 0.05, "bass-rumble-short", -30),
     (at("o8", "repairs") - 0.1, "appear-flip-quick", -27),
     (at("o10") - 0.1, "boom-hit-soft", -27),
     (at("t3") - 0.1, "whoosh-slow-soft", -28),
-    (at("t3", "crunching") - 0.05, "impact-deep-hard", -20),
-    (at("t3", "crunching") + 0.05, "bass-rumble-medium", -25),
+    (at("t3", "crunching") - 0.05, "impact-deep-hard", -28),
+    (at("t3", "crunching") + 0.05, "bass-rumble-medium", -31),
     (at("t12") - 0.1, "appear-flip-quick", -27),
     (at("t13", "toothbrush") - 0.1, "pop-small-bubble", -28),
-    (at("b1") - 0.1, "cinematic-drum-big", -27),
+    (at("b1") - 0.1, "cinematic-drum-big", -31),
     (at("b5") - 0.1, "whoosh-medium-medium", -28),
-    (at("b6", "hit") - 0.05, "cinematic-metal-big", -20),
-    (at("b6", "hit") + 0.15, "props-splash", -25),
+    (at("b6", "hit") - 0.05, "cinematic-metal-big", -29),
+    (at("b6", "hit") + 0.15, "props-splash", -30),
     (at("b9", "toothbrush") - 0.1, "pop-large-in", -27),
     (at("b10", "fifty") - 0.1, "time-clock", -31),
-    (at("b13", "jumped") + 0.2, "props-splash", -24),
-    (at("b13", "head") - 0.05, "impact-medium-soft", -24),
+    (at("b13", "jumped") + 0.2, "props-splash", -29),
+    (at("b13", "head") - 0.05, "impact-medium-soft", -29),
     (at("b15") - 0.1, "appear-flip-slow", -27),
     (at("e2", "nineteen") - 0.1, "swish-soft", -28),
     (at("e3") - 0.1, "whoosh-slow-medium", -29),
@@ -136,6 +136,6 @@ for nm, x in (("voice", voice), ("music", music), ("sfx", fx)):
 pre = os.path.join(stems, "pre.wav"); sf.write(pre, mix.T, SR, subtype="FLOAT")
 out = os.path.join(ROOT, "audio-final", "VioletJessop.wav")
 g = -13.8 - lufs(mix)
-subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", pre, "-af", f"volume={g:.2f}dB,alimiter=limit=0.84:level=false,atrim=0:{DUR}", "-ar", str(SR), "-c:a", "pcm_s16le", out], check=True)
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", pre, "-af", f"volume={g:.2f}dB,alimiter=limit=0.75:level=false:attack=1:release=60,atrim=0:{DUR}", "-ar", str(SR), "-c:a", "pcm_s16le", out], check=True)
 json.dump([w for l in T["lines"] for w in l["words"]], open(os.path.join(stems, "words.json"), "w"))
 print(out, f"{DUR:.2f}s", f"{len(CUES)} cues", used)

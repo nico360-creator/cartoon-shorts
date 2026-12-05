@@ -52,6 +52,8 @@ for ch, lines in data:
             pcm = resample_poly(a, 16000, sr).astype(np.float32)
             segs, _ = wm.transcribe(pcm, word_timestamps=True, language="en")
             wcache[lid] = [{"w": w.word.strip(), "s": round(w.start, 3), "e": round(w.end, 3)} for s in segs for w in s.words]
+        fz = int(sr * 0.008)  # 8 ms fades: no clicks where lines join
+        a = a.copy(); a[:fz] *= np.linspace(0, 1, fz); a[-fz:] *= np.linspace(1, 0, fz)
         d = len(a) / sr
         timing["lines"].append({"id": lid, "ch": ch, "text": text, "s": round(t, 3), "e": round(t + d, 3),
                                 "words": [{"w": w["w"], "s": round(t + w["s"], 3), "e": round(t + w["e"], 3)} for w in wcache[lid]],
