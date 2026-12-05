@@ -44,6 +44,11 @@ export type Outfit = {
 
 export type StickProps = {
   x: number; y: number; s?: number; look: Look; pose?: PoseName | { la?: Arm; ra?: Arm; ll?: number; rl?: number };
+  /** Hand targets in the character's own unscaled coords (feet = 0,0; head centre = 0,-268; +x = character's right
+   *  before flip). Arms bend to reach them (2-bone IK), so hands really hold phones, ropes, trays, rails. */
+  lh?: [number, number]; rh?: [number, number];
+  /** Lean in degrees around the feet (+ = forward/right), and squash [sx, sy] around the feet (1 = none). */
+  lean?: number; squash?: [number, number];
   expr?: Expr; talk?: boolean; frame: number; seed?: number; look_dir?: number; flip?: boolean;
   prop?: { kind: "sign" | "baby" | "toothbrush" | "bag" | "lantern" | "phone" | "tray" | "oar" | "book" | "bucket" | "clipboard" | "letter"; text?: string; hand?: "L" | "R"; size?: number };
   walk?: number; // walk cycle speed (0 = still)
@@ -94,12 +99,33 @@ export const Stickman: React.FC<StickProps> = (p) => {
   if (p.pose === "wave") ra = [150 + Math.sin(f / 4) * 14, 25];
   if (walkSp) { la = [10 - ph * 22, -10]; ra = [10 + ph * 22, -10]; }
   const arm = (side: number, a: Arm) => {
-    const sx = side * 6, sy = shY;
+    // shoulders sit at the edges of the shirt/coat (torso top is ±30 wide), not on the centre line
+    const sx = side * (o.top ? 27 : 6), sy = o.top ? shY + 2 : shY;
     const a1 = rad(a[0]), a2 = rad(a[0] + a[1]);
     const ex = sx + side * Math.sin(a1) * up, ey = sy + Math.cos(a1) * up;
     const hx = ex + side * Math.sin(a2) * fo, hy = ey + Math.cos(a2) * fo;
     return { sx, sy, ex, ey, hx, hy };
   };
+  // IK: aim the hand at a target point, elbow bending down/outward
+  const ik = (side: number, t: [number, number]): Arm => {
+    const sx = side * (o.top ? 27 : 6), sy = o.top ? shY + 2 : shY;
+    const dx = (t[0] - sx) * side, dy = t[1] - sy;
+    const d = Math.max(4, Math.min(up + fo - 0.5, Math.hypot(dx, dy)));
+    const th = Math.atan2(dx, dy);
+    const al = Math.acos(Math.max(-1, Math.min(1, (up * up + d * d - fo * fo) / (2 * up * d))));
+    const pick = (a0: number) => {
+      const ex = Math.sin(a0) * up, ey = Math.cos(a0) * up;
+      const hx = Math.sin(th) * d, hy = Math.cos(th) * d;
+      const a2 = Math.atan2(hx - ex, hy - ey);
+      return { a0, a1: a2 - a0, ey, ex };
+    };
+    const c1 = pick(th + al), c2 = pick(th - al);
+    // prefer the elbow that sits lower; on a tie, the one further outward
+    const c = Math.abs(c1.ey - c2.ey) > 4 ? (c1.ey > c2.ey ? c1 : c2) : (c1.ex > c2.ex ? c1 : c2);
+    return [(c.a0 * 180) / Math.PI, (c.a1 * 180) / Math.PI];
+  };
+  if (p.lh) la = ik(-1, p.lh);
+  if (p.rh) ra = ik(1, p.rh);
   const A = { L: arm(-1, la), R: arm(1, ra) };
   // legs
   const llA = pose.ll ?? 8, rlA = pose.rl ?? 8;
@@ -309,8 +335,9 @@ export const Stickman: React.FC<StickProps> = (p) => {
   };
 
   const flip = p.flip ? -1 : 1;
+  const sq = p.squash ?? [1, 1];
   return (
-    <g transform={`translate(${p.x},${p.y - bob * s}) scale(${s * flip},${s})`} opacity={p.opacity ?? 1}>
+    <g transform={`translate(${p.x},${p.y - bob * s}) rotate(${(p.lean ?? 0) * flip}) scale(${s * flip * sq[0]},${s * sq[1]})`} opacity={p.opacity ?? 1}>
       {/* back hair / veil */}
       {hairBack()}
       {L.hat === "nurse" || L.hat === "wimple" ? hat() : null}

@@ -11,6 +11,7 @@ import { PirateShort, PIRATE_FRAMES } from "./videos/pirate/Pirate";
 import { PigShort, PIG_FRAMES } from "./videos/pig/Pig";
 import { LaughShort, LAUGH_FRAMES } from "./videos/laugh/Laugh";
 import { VioletJessop, VIOLET_FRAMES } from "./videos/history/violet-jessop/VioletJessop";
+import { KitDemo, KIT_DEMO_FRAMES } from "./videos/history/_demo/KitDemo";
 import VIOLET_T from "./videos/history/violet-jessop/timing.json";
 import { PenicillinVideo, PENICILLIN_FRAMES, CHAPTERS as PEN_CH, chapterComp as penCh } from "./videos/long/penicillin/Penicillin";
 
@@ -30,6 +31,7 @@ export const RemotionRoot: React.FC = () => (
     {/* long videos (16:9): whole video + one composition per chapter for stills */}
     <Composition id="Penicillin" component={PenicillinVideo} durationInFrames={PENICILLIN_FRAMES} fps={30} width={1920} height={1080} />
     {PEN_CH.map((c, i) => <Composition key={c.id} id={`PenicillinCh0${i + 1}`} component={penCh(i)} durationInFrames={c.frames} fps={30} width={1920} height={1080} />)}
+    <Composition id="HistoryKitDemo" component={KitDemo} durationInFrames={KIT_DEMO_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="VioletJessop" component={VioletJessop} durationInFrames={VIOLET_FRAMES} fps={30} width={1920} height={1080} />
     {VIOLET_T.chapters.map((c, i) => {
       const a = i === 0 ? 0 : Math.round(c.s * 30) - 3;
