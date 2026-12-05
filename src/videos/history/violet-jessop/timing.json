@@ -1,0 +1,5007 @@
+{
+ "lines": [
+  {
+   "id": "h1",
+   "ch": "c1",
+   "text": "You've heard of the Titanic.",
+   "s": 0.25,
+   "e": 1.679,
+   "words": [
+    {
+     "w": "You've",
+     "s": 0.25,
+     "e": 0.49
+    },
+    {
+     "w": "heard",
+     "s": 0.49,
+     "e": 0.61
+    },
+    {
+     "w": "of",
+     "s": 0.61,
+     "e": 0.75
+    },
+    {
+     "w": "the",
+     "s": 0.75,
+     "e": 0.83
+    },
+    {
+     "w": "Titanic.",
+     "s": 0.83,
+     "e": 1.23
+    }
+   ],
+   "heard": "You've heard of the Titanic."
+  },
+  {
+   "id": "h2",
+   "ch": "c1",
+   "text": "Maybe you even know it had two sister ships, the Olympic and the Britannic.",
+   "s": 1.929,
+   "e": 6.111,
+   "words": [
+    {
+     "w": "Maybe",
+     "s": 1.929,
+     "e": 2.129
+    },
+    {
+     "w": "you",
+     "s": 2.129,
+     "e": 2.309
+    },
+    {
+     "w": "even",
+     "s": 2.309,
+     "e": 2.569
+    },
+    {
+     "w": "know",
+     "s": 2.569,
+     "e": 2.809
+    },
+    {
+     "w": "it",
+     "s": 2.809,
+     "e": 2.949
+    },
+    {
+     "w": "had",
+     "s": 2.949,
+     "e": 3.129
+    },
+    {
+     "w": "two",
+     "s": 3.129,
+     "e": 3.369
+    },
+    {
+     "w": "sisterships,",
+     "s": 3.369,
+     "e": 4.109
+    },
+    {
+     "w": "the",
+     "s": 4.369,
+     "e": 4.389
+    },
+    {
+     "w": "Olympic",
+     "s": 4.389,
+     "e": 4.689
+    },
+    {
+     "w": "and",
+     "s": 4.689,
+     "e": 5.049
+    },
+    {
+     "w": "the",
+     "s": 5.049,
+     "e": 5.129
+    },
+    {
+     "w": "Britannic.",
+     "s": 5.129,
+     "e": 5.689
+    }
+   ],
+   "heard": "Maybe you even know it had two sisterships, the Olympic and the Britannic."
+  },
+  {
+   "id": "h3",
+   "ch": "c1",
+   "text": "But here's the strange part.",
+   "s": 6.461,
+   "e": 7.975,
+   "words": [
+    {
+     "w": "But",
+     "s": 6.461,
+     "e": 6.581
+    },
+    {
+     "w": "here's",
+     "s": 6.581,
+     "e": 6.821
+    },
+    {
+     "w": "the",
+     "s": 6.821,
+     "e": 6.921
+    },
+    {
+     "w": "strange",
+     "s": 6.921,
+     "e": 7.181
+    },
+    {
+     "w": "part.",
+     "s": 7.181,
+     "e": 7.561
+    }
+   ],
+   "heard": "But here's the strange part."
+  },
+  {
+   "id": "h4",
+   "ch": "c1",
+   "text": "One woman was on board all three... at the exact moment each one had a disaster.",
+   "s": 8.275,
+   "e": 13.502,
+   "words": [
+    {
+     "w": "One",
+     "s": 8.275,
+     "e": 8.495
+    },
+    {
+     "w": "woman",
+     "s": 8.495,
+     "e": 8.735
+    },
+    {
+     "w": "was",
+     "s": 8.735,
+     "e": 9.015
+    },
+    {
+     "w": "on",
+     "s": 9.015,
+     "e": 9.255
+    },
+    {
+     "w": "board",
+     "s": 9.255,
+     "e": 9.575
+    },
+    {
+     "w": "all",
+     "s": 9.575,
+     "e": 9.875
+    },
+    {
+     "w": "three,",
+     "s": 9.875,
+     "e": 10.255
+    },
+    {
+     "w": "at",
+     "s": 10.595,
+     "e": 10.695
+    },
+    {
+     "w": "the",
+     "s": 10.695,
+     "e": 10.835
+    },
+    {
+     "w": "exact",
+     "s": 10.835,
+     "e": 11.215
+    },
+    {
+     "w": "moment",
+     "s": 11.215,
+     "e": 11.615
+    },
+    {
+     "w": "each",
+     "s": 11.615,
+     "e": 11.915
+    },
+    {
+     "w": "one",
+     "s": 11.915,
+     "e": 12.115
+    },
+    {
+     "w": "had",
+     "s": 12.115,
+     "e": 12.275
+    },
+    {
+     "w": "a",
+     "s": 12.275,
+     "e": 12.395
+    },
+    {
+     "w": "disaster.",
+     "s": 12.395,
+     "e": 12.735
+    }
+   ],
+   "heard": "One woman was on board all three, at the exact moment each one had a disaster."
+  },
+  {
+   "id": "h5",
+   "ch": "c1",
+   "text": "Her name was Violet Jessop.",
+   "s": 13.952,
+   "e": 15.573,
+   "words": [
+    {
+     "w": "Her",
+     "s": 13.952,
+     "e": 14.092
+    },
+    {
+     "w": "name",
+     "s": 14.092,
+     "e": 14.232
+    },
+    {
+     "w": "was",
+     "s": 14.232,
+     "e": 14.412
+    },
+    {
+     "w": "Violet",
+     "s": 14.412,
+     "e": 14.752
+    },
+    {
+     "w": "Jessup.",
+     "s": 14.752,
+     "e": 15.252
+    }
+   ],
+   "heard": "Her name was Violet Jessup."
+  },
+  {
+   "id": "h6",
+   "ch": "c1",
+   "text": "So who was she, and how did she keep walking away?",
+   "s": 15.873,
+   "e": 18.668,
+   "words": [
+    {
+     "w": "So",
+     "s": 15.873,
+     "e": 16.013
+    },
+    {
+     "w": "who",
+     "s": 16.013,
+     "e": 16.193
+    },
+    {
+     "w": "was",
+     "s": 16.193,
+     "e": 16.373
+    },
+    {
+     "w": "she",
+     "s": 16.373,
+     "e": 16.593
+    },
+    {
+     "w": "and",
+     "s": 16.593,
+     "e": 16.893
+    },
+    {
+     "w": "how",
+     "s": 16.893,
+     "e": 17.073
+    },
+    {
+     "w": "did",
+     "s": 17.073,
+     "e": 17.213
+    },
+    {
+     "w": "she",
+     "s": 17.213,
+     "e": 17.353
+    },
+    {
+     "w": "keep",
+     "s": 17.353,
+     "e": 17.553
+    },
+    {
+     "w": "walking",
+     "s": 17.553,
+     "e": 17.873
+    },
+    {
+     "w": "away?",
+     "s": 17.873,
+     "e": 18.173
+    }
+   ],
+   "heard": "So who was she and how did she keep walking away?"
+  },
+  {
+   "id": "a1",
+   "ch": "c2",
+   "text": "Our story starts in eighteen eighty-seven, on the grassy plains near Bahía Blanca, Argentina.",
+   "s": 19.368,
+   "e": 25.469,
+   "words": [
+    {
+     "w": "Our",
+     "s": 19.368,
+     "e": 19.508
+    },
+    {
+     "w": "story",
+     "s": 19.508,
+     "e": 19.828
+    },
+    {
+     "w": "starts",
+     "s": 19.828,
+     "e": 20.208
+    },
+    {
+     "w": "in",
+     "s": 20.208,
+     "e": 20.408
+    },
+    {
+     "w": "1887",
+     "s": 20.408,
+     "e": 21.428
+    },
+    {
+     "w": "on",
+     "s": 21.428,
+     "e": 21.888
+    },
+    {
+     "w": "the",
+     "s": 21.888,
+     "e": 22.008
+    },
+    {
+     "w": "grassy",
+     "s": 22.008,
+     "e": 22.428
+    },
+    {
+     "w": "plains",
+     "s": 22.428,
+     "e": 22.728
+    },
+    {
+     "w": "near",
+     "s": 22.728,
+     "e": 23.008
+    },
+    {
+     "w": "Bahia",
+     "s": 23.008,
+     "e": 23.568
+    },
+    {
+     "w": "Blanca,",
+     "s": 23.568,
+     "e": 24.208
+    },
+    {
+     "w": "Argentina.",
+     "s": 24.208,
+     "e": 24.668
+    }
+   ],
+   "heard": "Our story starts in 1887 on the grassy plains near Bahia Blanca, Argentina."
+  },
+  {
+   "id": "a2",
+   "ch": "c2",
+   "text": "Violet's parents were Irish immigrants who raised sheep.",
+   "s": 25.819,
+   "e": 28.87,
+   "words": [
+    {
+     "w": "Violet's",
+     "s": 25.819,
+     "e": 26.319
+    },
+    {
+     "w": "parents",
+     "s": 26.319,
+     "e": 26.539
+    },
+    {
+     "w": "were",
+     "s": 26.539,
+     "e": 26.779
+    },
+    {
+     "w": "Irish",
+     "s": 26.779,
+     "e": 27.119
+    },
+    {
+     "w": "immigrants",
+     "s": 27.119,
+     "e": 27.519
+    },
+    {
+     "w": "who",
+     "s": 27.519,
+     "e": 27.799
+    },
+    {
+     "w": "raised",
+     "s": 27.799,
+     "e": 28.039
+    },
+    {
+     "w": "sheep.",
+     "s": 28.039,
+     "e": 28.379
+    }
+   ],
+   "heard": "Violet's parents were Irish immigrants who raised sheep."
+  },
+  {
+   "id": "a3",
+   "ch": "c2",
+   "text": "She was the eldest of nine children, and spent a lot of her childhood looking after the others.",
+   "s": 29.12,
+   "e": 34.304,
+   "words": [
+    {
+     "w": "She",
+     "s": 29.12,
+     "e": 29.28
+    },
+    {
+     "w": "was",
+     "s": 29.28,
+     "e": 29.4
+    },
+    {
+     "w": "the",
+     "s": 29.4,
+     "e": 29.54
+    },
+    {
+     "w": "eldest",
+     "s": 29.54,
+     "e": 29.88
+    },
+    {
+     "w": "of",
+     "s": 29.88,
+     "e": 30.18
+    },
+    {
+     "w": "nine",
+     "s": 30.18,
+     "e": 30.42
+    },
+    {
+     "w": "children",
+     "s": 30.42,
+     "e": 30.8
+    },
+    {
+     "w": "and",
+     "s": 30.8,
+     "e": 31.24
+    },
+    {
+     "w": "spent",
+     "s": 31.24,
+     "e": 31.46
+    },
+    {
+     "w": "a",
+     "s": 31.46,
+     "e": 31.62
+    },
+    {
+     "w": "lot",
+     "s": 31.62,
+     "e": 31.82
+    },
+    {
+     "w": "of",
+     "s": 31.82,
+     "e": 31.94
+    },
+    {
+     "w": "her",
+     "s": 31.94,
+     "e": 32.06
+    },
+    {
+     "w": "childhood",
+     "s": 32.06,
+     "e": 32.48
+    },
+    {
+     "w": "looking",
+     "s": 32.48,
+     "e": 32.84
+    },
+    {
+     "w": "after",
+     "s": 32.84,
+     "e": 33.16
+    },
+    {
+     "w": "the",
+     "s": 33.16,
+     "e": 33.36
+    },
+    {
+     "w": "others.",
+     "s": 33.36,
+     "e": 33.64
+    }
+   ],
+   "heard": "She was the eldest of nine children and spent a lot of her childhood looking after the others."
+  },
+  {
+   "id": "a4",
+   "ch": "c2",
+   "text": "Then, as a girl, she fell seriously ill.",
+   "s": 34.704,
+   "e": 36.816,
+   "words": [
+    {
+     "w": "Then",
+     "s": 34.704,
+     "e": 34.844
+    },
+    {
+     "w": "as",
+     "s": 34.844,
+     "e": 35.004
+    },
+    {
+     "w": "a",
+     "s": 35.004,
+     "e": 35.104
+    },
+    {
+     "w": "girl,",
+     "s": 35.104,
+     "e": 35.264
+    },
+    {
+     "w": "she",
+     "s": 35.364,
+     "e": 35.444
+    },
+    {
+     "w": "fell",
+     "s": 35.444,
+     "e": 35.624
+    },
+    {
+     "w": "seriously",
+     "s": 35.624,
+     "e": 36.144
+    },
+    {
+     "w": "ill.",
+     "s": 36.144,
+     "e": 36.444
+    }
+   ],
+   "heard": "Then as a girl, she fell seriously ill."
+  },
+  {
+   "id": "a5",
+   "ch": "c2",
+   "text": "Doctors thought it was tuberculosis, and they did not expect her to survive.",
+   "s": 37.066,
+   "e": 41.397,
+   "words": [
+    {
+     "w": "Doctors",
+     "s": 37.066,
+     "e": 37.466
+    },
+    {
+     "w": "thought",
+     "s": 37.466,
+     "e": 37.726
+    },
+    {
+     "w": "it",
+     "s": 37.726,
+     "e": 37.866
+    },
+    {
+     "w": "was",
+     "s": 37.866,
+     "e": 38.006
+    },
+    {
+     "w": "tuberculosis",
+     "s": 38.006,
+     "e": 38.446
+    },
+    {
+     "w": "and",
+     "s": 38.446,
+     "e": 39.226
+    },
+    {
+     "w": "they",
+     "s": 39.226,
+     "e": 39.366
+    },
+    {
+     "w": "did",
+     "s": 39.366,
+     "e": 39.486
+    },
+    {
+     "w": "not",
+     "s": 39.486,
+     "e": 39.686
+    },
+    {
+     "w": "expect",
+     "s": 39.686,
+     "e": 40.066
+    },
+    {
+     "w": "her",
+     "s": 40.066,
+     "e": 40.286
+    },
+    {
+     "w": "to",
+     "s": 40.286,
+     "e": 40.426
+    },
+    {
+     "w": "survive.",
+     "s": 40.426,
+     "e": 40.766
+    }
+   ],
+   "heard": "Doctors thought it was tuberculosis and they did not expect her to survive."
+  },
+  {
+   "id": "a6",
+   "ch": "c2",
+   "text": "She survived anyway.",
+   "s": 41.897,
+   "e": 43.113,
+   "words": [
+    {
+     "w": "She",
+     "s": 41.897,
+     "e": 42.017
+    },
+    {
+     "w": "survived",
+     "s": 42.017,
+     "e": 42.297
+    },
+    {
+     "w": "anyway.",
+     "s": 42.297,
+     "e": 42.657
+    }
+   ],
+   "heard": "She survived anyway."
+  },
+  {
+   "id": "a7",
+   "ch": "c2",
+   "text": "Remember that. It becomes a habit.",
+   "s": 43.413,
+   "e": 45.269,
+   "words": [
+    {
+     "w": "Remember",
+     "s": 43.413,
+     "e": 43.693
+    },
+    {
+     "w": "that",
+     "s": 43.693,
+     "e": 44.033
+    },
+    {
+     "w": "it",
+     "s": 44.033,
+     "e": 44.233
+    },
+    {
+     "w": "becomes",
+     "s": 44.233,
+     "e": 44.453
+    },
+    {
+     "w": "a",
+     "s": 44.453,
+     "e": 44.633
+    },
+    {
+     "w": "habit.",
+     "s": 44.633,
+     "e": 44.873
+    }
+   ],
+   "heard": "Remember that it becomes a habit."
+  },
+  {
+   "id": "a8",
+   "ch": "c2",
+   "text": "When she was sixteen, her father died after an operation, and the family moved to England.",
+   "s": 45.819,
+   "e": 50.917,
+   "words": [
+    {
+     "w": "When",
+     "s": 45.819,
+     "e": 45.959
+    },
+    {
+     "w": "she",
+     "s": 45.959,
+     "e": 46.059
+    },
+    {
+     "w": "was",
+     "s": 46.059,
+     "e": 46.219
+    },
+    {
+     "w": "16,",
+     "s": 46.219,
+     "e": 46.659
+    },
+    {
+     "w": "her",
+     "s": 46.919,
+     "e": 46.979
+    },
+    {
+     "w": "father",
+     "s": 46.979,
+     "e": 47.239
+    },
+    {
+     "w": "died",
+     "s": 47.239,
+     "e": 47.659
+    },
+    {
+     "w": "after",
+     "s": 47.659,
+     "e": 48.019
+    },
+    {
+     "w": "an",
+     "s": 48.019,
+     "e": 48.159
+    },
+    {
+     "w": "operation",
+     "s": 48.159,
+     "e": 48.619
+    },
+    {
+     "w": "and",
+     "s": 48.619,
+     "e": 49.039
+    },
+    {
+     "w": "the",
+     "s": 49.039,
+     "e": 49.139
+    },
+    {
+     "w": "family",
+     "s": 49.139,
+     "e": 49.439
+    },
+    {
+     "w": "moved",
+     "s": 49.439,
+     "e": 49.739
+    },
+    {
+     "w": "to",
+     "s": 49.739,
+     "e": 49.999
+    },
+    {
+     "w": "England.",
+     "s": 49.999,
+     "e": 50.239
+    }
+   ],
+   "heard": "When she was 16, her father died after an operation and the family moved to England."
+  },
+  {
+   "id": "a9",
+   "ch": "c2",
+   "text": "Her mother found work as a stewardess on ocean liners, and Violet went to a convent school.",
+   "s": 51.267,
+   "e": 56.515,
+   "words": [
+    {
+     "w": "Her",
+     "s": 51.267,
+     "e": 51.407
+    },
+    {
+     "w": "mother",
+     "s": 51.407,
+     "e": 51.567
+    },
+    {
+     "w": "found",
+     "s": 51.567,
+     "e": 51.907
+    },
+    {
+     "w": "work",
+     "s": 51.907,
+     "e": 52.167
+    },
+    {
+     "w": "as",
+     "s": 52.167,
+     "e": 52.367
+    },
+    {
+     "w": "a",
+     "s": 52.367,
+     "e": 52.527
+    },
+    {
+     "w": "stewardess",
+     "s": 52.527,
+     "e": 52.987
+    },
+    {
+     "w": "on",
+     "s": 52.987,
+     "e": 53.207
+    },
+    {
+     "w": "ocean",
+     "s": 53.207,
+     "e": 53.567
+    },
+    {
+     "w": "liners,",
+     "s": 53.567,
+     "e": 54.087
+    },
+    {
+     "w": "and",
+     "s": 54.287,
+     "e": 54.427
+    },
+    {
+     "w": "Violet",
+     "s": 54.427,
+     "e": 54.727
+    },
+    {
+     "w": "went",
+     "s": 54.727,
+     "e": 55.027
+    },
+    {
+     "w": "to",
+     "s": 55.027,
+     "e": 55.207
+    },
+    {
+     "w": "a",
+     "s": 55.207,
+     "e": 55.327
+    },
+    {
+     "w": "convent",
+     "s": 55.327,
+     "e": 55.567
+    },
+    {
+     "w": "school.",
+     "s": 55.567,
+     "e": 55.927
+    }
+   ],
+   "heard": "Her mother found work as a stewardess on ocean liners, and Violet went to a convent school."
+  },
+  {
+   "id": "a10",
+   "ch": "c2",
+   "text": "Then her mother got sick too.",
+   "s": 56.865,
+   "e": 58.295,
+   "words": [
+    {
+     "w": "Then",
+     "s": 56.865,
+     "e": 56.985
+    },
+    {
+     "w": "her",
+     "s": 56.985,
+     "e": 57.065
+    },
+    {
+     "w": "mother",
+     "s": 57.065,
+     "e": 57.185
+    },
+    {
+     "w": "got",
+     "s": 57.185,
+     "e": 57.385
+    },
+    {
+     "w": "sick",
+     "s": 57.385,
+     "e": 57.625
+    },
+    {
+     "w": "too.",
+     "s": 57.625,
+     "e": 57.885
+    }
+   ],
+   "heard": "Then her mother got sick too."
+  },
+  {
+   "id": "a11",
+   "ch": "c2",
+   "text": "So in nineteen-oh-eight, at twenty-one, Violet went to sea herself.",
+   "s": 58.545,
+   "e": 62.406,
+   "words": [
+    {
+     "w": "So",
+     "s": 58.545,
+     "e": 58.745
+    },
+    {
+     "w": "in",
+     "s": 58.745,
+     "e": 58.905
+    },
+    {
+     "w": "1908",
+     "s": 58.905,
+     "e": 59.585
+    },
+    {
+     "w": "at",
+     "s": 59.585,
+     "e": 59.885
+    },
+    {
+     "w": "21,",
+     "s": 59.885,
+     "e": 60.405
+    },
+    {
+     "w": "Violet",
+     "s": 60.825,
+     "e": 60.925
+    },
+    {
+     "w": "went",
+     "s": 60.925,
+     "e": 61.205
+    },
+    {
+     "w": "to",
+     "s": 61.205,
+     "e": 61.385
+    },
+    {
+     "w": "see",
+     "s": 61.385,
+     "e": 61.525
+    },
+    {
+     "w": "herself.",
+     "s": 61.525,
+     "e": 61.885
+    }
+   ],
+   "heard": "So in 1908 at 21, Violet went to see herself."
+  },
+  {
+   "id": "a12",
+   "ch": "c2",
+   "text": "There was one problem.",
+   "s": 62.806,
+   "e": 64.022,
+   "words": [
+    {
+     "w": "There",
+     "s": 62.806,
+     "e": 62.906
+    },
+    {
+     "w": "is",
+     "s": 62.906,
+     "e": 63.006
+    },
+    {
+     "w": "one",
+     "s": 63.006,
+     "e": 63.186
+    },
+    {
+     "w": "problem.",
+     "s": 63.186,
+     "e": 63.606
+    }
+   ],
+   "heard": "There is one problem."
+  },
+  {
+   "id": "a13",
+   "ch": "c2",
+   "text": "The shipping company thought she was too young... and too pretty.",
+   "s": 64.222,
+   "e": 67.315,
+   "words": [
+    {
+     "w": "The",
+     "s": 64.222,
+     "e": 64.362
+    },
+    {
+     "w": "shipping",
+     "s": 64.362,
+     "e": 64.642
+    },
+    {
+     "w": "company",
+     "s": 64.642,
+     "e": 64.902
+    },
+    {
+     "w": "thought",
+     "s": 64.902,
+     "e": 65.182
+    },
+    {
+     "w": "she",
+     "s": 65.182,
+     "e": 65.342
+    },
+    {
+     "w": "was",
+     "s": 65.342,
+     "e": 65.462
+    },
+    {
+     "w": "too",
+     "s": 65.462,
+     "e": 65.622
+    },
+    {
+     "w": "young",
+     "s": 65.622,
+     "e": 65.922
+    },
+    {
+     "w": "and",
+     "s": 65.922,
+     "e": 66.302
+    },
+    {
+     "w": "too",
+     "s": 66.302,
+     "e": 66.502
+    },
+    {
+     "w": "pretty.",
+     "s": 66.502,
+     "e": 66.762
+    }
+   ],
+   "heard": "The shipping company thought she was too young and too pretty."
+  },
+  {
+   "id": "a14",
+   "ch": "c2",
+   "text": "Stewardesses were supposed to look older and plainer.",
+   "s": 67.615,
+   "e": 70.303,
+   "words": [
+    {
+     "w": "Stewardesses",
+     "s": 67.615,
+     "e": 68.115
+    },
+    {
+     "w": "were",
+     "s": 68.115,
+     "e": 68.355
+    },
+    {
+     "w": "supposed",
+     "s": 68.355,
+     "e": 68.655
+    },
+    {
+     "w": "to",
+     "s": 68.655,
+     "e": 68.855
+    },
+    {
+     "w": "look",
+     "s": 68.855,
+     "e": 68.975
+    },
+    {
+     "w": "older",
+     "s": 68.975,
+     "e": 69.295
+    },
+    {
+     "w": "and",
+     "s": 69.295,
+     "e": 69.555
+    },
+    {
+     "w": "planer.",
+     "s": 69.555,
+     "e": 69.955
+    }
+   ],
+   "heard": "Stewardesses were supposed to look older and planer."
+  },
+  {
+   "id": "a15",
+   "ch": "c2",
+   "text": "So Violet showed up in her dullest clothes, and did her best to look boring.",
+   "s": 70.603,
+   "e": 74.955,
+   "words": [
+    {
+     "w": "So",
+     "s": 70.603,
+     "e": 70.783
+    },
+    {
+     "w": "Violet",
+     "s": 70.783,
+     "e": 71.123
+    },
+    {
+     "w": "showed",
+     "s": 71.123,
+     "e": 71.483
+    },
+    {
+     "w": "up",
+     "s": 71.483,
+     "e": 71.723
+    },
+    {
+     "w": "in",
+     "s": 71.723,
+     "e": 71.823
+    },
+    {
+     "w": "her",
+     "s": 71.823,
+     "e": 71.963
+    },
+    {
+     "w": "dullest",
+     "s": 71.963,
+     "e": 72.403
+    },
+    {
+     "w": "clothes",
+     "s": 72.403,
+     "e": 72.743
+    },
+    {
+     "w": "and",
+     "s": 72.743,
+     "e": 73.203
+    },
+    {
+     "w": "did",
+     "s": 73.203,
+     "e": 73.343
+    },
+    {
+     "w": "her",
+     "s": 73.343,
+     "e": 73.483
+    },
+    {
+     "w": "best",
+     "s": 73.483,
+     "e": 73.703
+    },
+    {
+     "w": "to",
+     "s": 73.703,
+     "e": 73.883
+    },
+    {
+     "w": "look",
+     "s": 73.883,
+     "e": 74.043
+    },
+    {
+     "w": "boring.",
+     "s": 74.043,
+     "e": 74.343
+    }
+   ],
+   "heard": "So Violet showed up in her dullest clothes and did her best to look boring."
+  },
+  {
+   "id": "a16",
+   "ch": "c2",
+   "text": "It worked. Her first ship was the Orinoco.",
+   "s": 75.405,
+   "e": 77.837,
+   "words": [
+    {
+     "w": "It",
+     "s": 75.405,
+     "e": 75.525
+    },
+    {
+     "w": "worked,",
+     "s": 75.525,
+     "e": 75.785
+    },
+    {
+     "w": "her",
+     "s": 75.945,
+     "e": 76.065
+    },
+    {
+     "w": "first",
+     "s": 76.065,
+     "e": 76.245
+    },
+    {
+     "w": "ship",
+     "s": 76.245,
+     "e": 76.505
+    },
+    {
+     "w": "was",
+     "s": 76.505,
+     "e": 76.685
+    },
+    {
+     "w": "the",
+     "s": 76.685,
+     "e": 76.825
+    },
+    {
+     "w": "Arunoko.",
+     "s": 76.825,
+     "e": 77.325
+    }
+   ],
+   "heard": "It worked, her first ship was the Arunoko."
+  },
+  {
+   "id": "o1",
+   "ch": "c3",
+   "text": "In nineteen eleven, she joined the White Star Line, on the brand new Olympic, one of the biggest ships in the world.",
+   "s": 78.537,
+   "e": 85.065,
+   "words": [
+    {
+     "w": "In",
+     "s": 78.537,
+     "e": 78.677
+    },
+    {
+     "w": "1911,",
+     "s": 78.677,
+     "e": 79.377
+    },
+    {
+     "w": "she",
+     "s": 79.697,
+     "e": 79.757
+    },
+    {
+     "w": "joined",
+     "s": 79.757,
+     "e": 80.077
+    },
+    {
+     "w": "the",
+     "s": 80.077,
+     "e": 80.237
+    },
+    {
+     "w": "White",
+     "s": 80.237,
+     "e": 80.477
+    },
+    {
+     "w": "Star",
+     "s": 80.477,
+     "e": 80.837
+    },
+    {
+     "w": "Line",
+     "s": 80.837,
+     "e": 81.277
+    },
+    {
+     "w": "on",
+     "s": 81.277,
+     "e": 81.537
+    },
+    {
+     "w": "the",
+     "s": 81.537,
+     "e": 81.677
+    },
+    {
+     "w": "brand",
+     "s": 81.677,
+     "e": 81.897
+    },
+    {
+     "w": "new",
+     "s": 81.897,
+     "e": 82.137
+    },
+    {
+     "w": "Olympic,",
+     "s": 82.137,
+     "e": 82.577
+    },
+    {
+     "w": "one",
+     "s": 82.917,
+     "e": 82.977
+    },
+    {
+     "w": "of",
+     "s": 82.977,
+     "e": 83.057
+    },
+    {
+     "w": "the",
+     "s": 83.057,
+     "e": 83.197
+    },
+    {
+     "w": "biggest",
+     "s": 83.197,
+     "e": 83.477
+    },
+    {
+     "w": "ships",
+     "s": 83.477,
+     "e": 83.797
+    },
+    {
+     "w": "in",
+     "s": 83.797,
+     "e": 84.037
+    },
+    {
+     "w": "the",
+     "s": 84.037,
+     "e": 84.137
+    },
+    {
+     "w": "world.",
+     "s": 84.137,
+     "e": 84.417
+    }
+   ],
+   "heard": "In 1911, she joined the White Star Line on the brand new Olympic, one of the biggest ships in the world."
+  },
+  {
+   "id": "o2",
+   "ch": "c3",
+   "text": "Its captain was a calm man with a white beard, called Edward Smith.",
+   "s": 85.415,
+   "e": 89.127,
+   "words": [
+    {
+     "w": "Its",
+     "s": 85.415,
+     "e": 85.555
+    },
+    {
+     "w": "captain",
+     "s": 85.555,
+     "e": 85.855
+    },
+    {
+     "w": "was",
+     "s": 85.855,
+     "e": 86.035
+    },
+    {
+     "w": "a",
+     "s": 86.035,
+     "e": 86.155
+    },
+    {
+     "w": "calm",
+     "s": 86.155,
+     "e": 86.395
+    },
+    {
+     "w": "man",
+     "s": 86.395,
+     "e": 86.655
+    },
+    {
+     "w": "with",
+     "s": 86.655,
+     "e": 86.815
+    },
+    {
+     "w": "a",
+     "s": 86.815,
+     "e": 86.935
+    },
+    {
+     "w": "white",
+     "s": 86.935,
+     "e": 87.135
+    },
+    {
+     "w": "beard",
+     "s": 87.135,
+     "e": 87.535
+    },
+    {
+     "w": "called",
+     "s": 87.535,
+     "e": 87.935
+    },
+    {
+     "w": "Edward",
+     "s": 87.935,
+     "e": 88.275
+    },
+    {
+     "w": "Smith.",
+     "s": 88.275,
+     "e": 88.595
+    }
+   ],
+   "heard": "Its captain was a calm man with a white beard called Edward Smith."
+  },
+  {
+   "id": "o3",
+   "ch": "c3",
+   "text": "Remember that name too.",
+   "s": 89.377,
+   "e": 90.743,
+   "words": [
+    {
+     "w": "Remember",
+     "s": 89.377,
+     "e": 89.637
+    },
+    {
+     "w": "that",
+     "s": 89.637,
+     "e": 89.837
+    },
+    {
+     "w": "name",
+     "s": 89.837,
+     "e": 90.037
+    },
+    {
+     "w": "too.",
+     "s": 90.037,
+     "e": 90.357
+    }
+   ],
+   "heard": "Remember that name too."
+  },
+  {
+   "id": "o4",
+   "ch": "c3",
+   "text": "On September twentieth, the Olympic was leaving Southampton.",
+   "s": 91.243,
+   "e": 94.677,
+   "words": [
+    {
+     "w": "On",
+     "s": 91.243,
+     "e": 91.423
+    },
+    {
+     "w": "September",
+     "s": 91.423,
+     "e": 91.703
+    },
+    {
+     "w": "20th,",
+     "s": 91.703,
+     "e": 92.503
+    },
+    {
+     "w": "the",
+     "s": 92.603,
+     "e": 92.623
+    },
+    {
+     "w": "Olympic",
+     "s": 92.623,
+     "e": 92.883
+    },
+    {
+     "w": "was",
+     "s": 92.883,
+     "e": 93.183
+    },
+    {
+     "w": "leaving",
+     "s": 93.183,
+     "e": 93.483
+    },
+    {
+     "w": "Southampton.",
+     "s": 93.483,
+     "e": 93.983
+    }
+   ],
+   "heard": "On September 20th, the Olympic was leaving Southampton."
+  },
+  {
+   "id": "o5",
+   "ch": "c3",
+   "text": "Next to it sailed a Royal Navy cruiser, H M S Hawke.",
+   "s": 94.927,
+   "e": 98.426,
+   "words": [
+    {
+     "w": "Next",
+     "s": 94.927,
+     "e": 95.187
+    },
+    {
+     "w": "it",
+     "s": 95.187,
+     "e": 95.347
+    },
+    {
+     "w": "sailed",
+     "s": 95.347,
+     "e": 95.627
+    },
+    {
+     "w": "a",
+     "s": 95.627,
+     "e": 95.807
+    },
+    {
+     "w": "Royal",
+     "s": 95.807,
+     "e": 96.007
+    },
+    {
+     "w": "Navy",
+     "s": 96.007,
+     "e": 96.407
+    },
+    {
+     "w": "cruiser,",
+     "s": 96.407,
+     "e": 96.787
+    },
+    {
+     "w": "HMS",
+     "s": 97.127,
+     "e": 97.547
+    },
+    {
+     "w": "Hawke.",
+     "s": 97.547,
+     "e": 98.107
+    }
+   ],
+   "heard": "Next it sailed a Royal Navy cruiser, HMS Hawke."
+  },
+  {
+   "id": "o6",
+   "ch": "c3",
+   "text": "The giant liner's pull dragged the smaller warship sideways.",
+   "s": 98.776,
+   "e": 102.232,
+   "words": [
+    {
+     "w": "The",
+     "s": 98.776,
+     "e": 98.916
+    },
+    {
+     "w": "giant",
+     "s": 98.916,
+     "e": 99.196
+    },
+    {
+     "w": "liner's",
+     "s": 99.196,
+     "e": 99.636
+    },
+    {
+     "w": "pull",
+     "s": 99.636,
+     "e": 99.896
+    },
+    {
+     "w": "dragged",
+     "s": 99.896,
+     "e": 100.316
+    },
+    {
+     "w": "the",
+     "s": 100.316,
+     "e": 100.516
+    },
+    {
+     "w": "smaller",
+     "s": 100.516,
+     "e": 100.896
+    },
+    {
+     "w": "warship",
+     "s": 100.896,
+     "e": 101.296
+    },
+    {
+     "w": "sideways.",
+     "s": 101.296,
+     "e": 101.696
+    }
+   ],
+   "heard": "The giant liner's pull dragged the smaller warship sideways."
+  },
+  {
+   "id": "o7",
+   "ch": "c3",
+   "text": "And Hawke's bow smashed into the Olympic, tearing a hole below the waterline.",
+   "s": 102.432,
+   "e": 106.635,
+   "words": [
+    {
+     "w": "and",
+     "s": 102.432,
+     "e": 102.572
+    },
+    {
+     "w": "hawksbow",
+     "s": 102.572,
+     "e": 103.052
+    },
+    {
+     "w": "smashed",
+     "s": 103.052,
+     "e": 103.492
+    },
+    {
+     "w": "into",
+     "s": 103.492,
+     "e": 103.752
+    },
+    {
+     "w": "the",
+     "s": 103.752,
+     "e": 103.892
+    },
+    {
+     "w": "olympic",
+     "s": 103.892,
+     "e": 104.472
+    },
+    {
+     "w": "tearing",
+     "s": 104.472,
+     "e": 104.752
+    },
+    {
+     "w": "a",
+     "s": 104.752,
+     "e": 104.952
+    },
+    {
+     "w": "hole",
+     "s": 104.952,
+     "e": 105.172
+    },
+    {
+     "w": "below",
+     "s": 105.172,
+     "e": 105.452
+    },
+    {
+     "w": "the",
+     "s": 105.452,
+     "e": 105.592
+    },
+    {
+     "w": "waterline",
+     "s": 105.592,
+     "e": 106.132
+    }
+   ],
+   "heard": "and hawksbow smashed into the olympic tearing a hole below the waterline"
+  },
+  {
+   "id": "o8",
+   "ch": "c3",
+   "text": "Nobody died. The Olympic limped back to port for repairs.",
+   "s": 107.135,
+   "e": 110.676,
+   "words": [
+    {
+     "w": "Nobody",
+     "s": 107.135,
+     "e": 107.455
+    },
+    {
+     "w": "died,",
+     "s": 107.455,
+     "e": 107.835
+    },
+    {
+     "w": "the",
+     "s": 108.155,
+     "e": 108.215
+    },
+    {
+     "w": "Olympic",
+     "s": 108.215,
+     "e": 108.495
+    },
+    {
+     "w": "limped",
+     "s": 108.495,
+     "e": 108.915
+    },
+    {
+     "w": "back",
+     "s": 108.915,
+     "e": 109.075
+    },
+    {
+     "w": "to",
+     "s": 109.075,
+     "e": 109.275
+    },
+    {
+     "w": "port",
+     "s": 109.275,
+     "e": 109.495
+    },
+    {
+     "w": "for",
+     "s": 109.495,
+     "e": 109.715
+    },
+    {
+     "w": "repairs.",
+     "s": 109.715,
+     "e": 110.075
+    }
+   ],
+   "heard": "Nobody died, the Olympic limped back to port for repairs."
+  },
+  {
+   "id": "o9",
+   "ch": "c3",
+   "text": "Those repairs pushed back the first voyage of its sister ship.",
+   "s": 111.026,
+   "e": 114.354,
+   "words": [
+    {
+     "w": "Those",
+     "s": 111.026,
+     "e": 111.226
+    },
+    {
+     "w": "repairs",
+     "s": 111.226,
+     "e": 111.566
+    },
+    {
+     "w": "pushed",
+     "s": 111.566,
+     "e": 111.906
+    },
+    {
+     "w": "back",
+     "s": 111.906,
+     "e": 112.206
+    },
+    {
+     "w": "the",
+     "s": 112.206,
+     "e": 112.426
+    },
+    {
+     "w": "first",
+     "s": 112.426,
+     "e": 112.686
+    },
+    {
+     "w": "voyage",
+     "s": 112.686,
+     "e": 113.066
+    },
+    {
+     "w": "of",
+     "s": 113.066,
+     "e": 113.246
+    },
+    {
+     "w": "its",
+     "s": 113.246,
+     "e": 113.366
+    },
+    {
+     "w": "sister",
+     "s": 113.366,
+     "e": 113.606
+    },
+    {
+     "w": "ship.",
+     "s": 113.606,
+     "e": 113.946
+    }
+   ],
+   "heard": "Those repairs pushed back the first voyage of its sister ship."
+  },
+  {
+   "id": "o10",
+   "ch": "c3",
+   "text": "That ship was the Titanic.",
+   "s": 114.654,
+   "e": 116.083,
+   "words": [
+    {
+     "w": "That",
+     "s": 114.654,
+     "e": 114.814
+    },
+    {
+     "w": "ship",
+     "s": 114.814,
+     "e": 114.994
+    },
+    {
+     "w": "was",
+     "s": 114.994,
+     "e": 115.174
+    },
+    {
+     "w": "the",
+     "s": 115.174,
+     "e": 115.294
+    },
+    {
+     "w": "Titanic.",
+     "s": 115.294,
+     "e": 115.674
+    }
+   ],
+   "heard": "That ship was the Titanic."
+  },
+  {
+   "id": "o11",
+   "ch": "c3",
+   "text": "As for Violet? She barely mentioned the crash in her memoir.",
+   "s": 116.633,
+   "e": 119.919,
+   "words": [
+    {
+     "w": "As",
+     "s": 116.633,
+     "e": 116.813
+    },
+    {
+     "w": "for",
+     "s": 116.813,
+     "e": 116.993
+    },
+    {
+     "w": "Violet,",
+     "s": 116.993,
+     "e": 117.313
+    },
+    {
+     "w": "she",
+     "s": 117.653,
+     "e": 117.753
+    },
+    {
+     "w": "barely",
+     "s": 117.753,
+     "e": 117.973
+    },
+    {
+     "w": "mentioned",
+     "s": 117.973,
+     "e": 118.313
+    },
+    {
+     "w": "the",
+     "s": 118.313,
+     "e": 118.493
+    },
+    {
+     "w": "crash",
+     "s": 118.493,
+     "e": 118.773
+    },
+    {
+     "w": "in",
+     "s": 118.773,
+     "e": 118.953
+    },
+    {
+     "w": "her",
+     "s": 118.953,
+     "e": 119.053
+    },
+    {
+     "w": "memoir.",
+     "s": 119.053,
+     "e": 119.353
+    }
+   ],
+   "heard": "As for Violet, she barely mentioned the crash in her memoir."
+  },
+  {
+   "id": "o12",
+   "ch": "c3",
+   "text": "A warship hitting her ship apparently wasn't worth a chapter.",
+   "s": 120.219,
+   "e": 123.547,
+   "words": [
+    {
+     "w": "A",
+     "s": 120.219,
+     "e": 120.359
+    },
+    {
+     "w": "warship",
+     "s": 120.359,
+     "e": 120.759
+    },
+    {
+     "w": "hitting",
+     "s": 120.759,
+     "e": 120.939
+    },
+    {
+     "w": "her",
+     "s": 120.939,
+     "e": 121.119
+    },
+    {
+     "w": "ship",
+     "s": 121.119,
+     "e": 121.339
+    },
+    {
+     "w": "apparently",
+     "s": 121.339,
+     "e": 121.739
+    },
+    {
+     "w": "wasn't",
+     "s": 121.739,
+     "e": 122.379
+    },
+    {
+     "w": "worth",
+     "s": 122.379,
+     "e": 122.499
+    },
+    {
+     "w": "a",
+     "s": 122.499,
+     "e": 122.699
+    },
+    {
+     "w": "chapter.",
+     "s": 122.699,
+     "e": 122.959
+    }
+   ],
+   "heard": "A warship hitting her ship apparently wasn't worth a chapter."
+  },
+  {
+   "id": "t1",
+   "ch": "c4",
+   "text": "On April tenth, nineteen twelve, Violet, now twenty-four, joined the Titanic as a stewardess.",
+   "s": 124.247,
+   "e": 130.22,
+   "words": [
+    {
+     "w": "On",
+     "s": 124.247,
+     "e": 124.407
+    },
+    {
+     "w": "April",
+     "s": 124.407,
+     "e": 124.627
+    },
+    {
+     "w": "10th,",
+     "s": 124.627,
+     "e": 125.207
+    },
+    {
+     "w": "1912,",
+     "s": 125.687,
+     "e": 125.847
+    },
+    {
+     "w": "Violet,",
+     "s": 126.347,
+     "e": 126.527
+    },
+    {
+     "w": "now",
+     "s": 126.767,
+     "e": 126.907
+    },
+    {
+     "w": "24,",
+     "s": 126.907,
+     "e": 127.427
+    },
+    {
+     "w": "joined",
+     "s": 127.967,
+     "e": 128.067
+    },
+    {
+     "w": "the",
+     "s": 128.067,
+     "e": 128.227
+    },
+    {
+     "w": "Titanic",
+     "s": 128.227,
+     "e": 128.667
+    },
+    {
+     "w": "as",
+     "s": 128.667,
+     "e": 129.027
+    },
+    {
+     "w": "a",
+     "s": 129.027,
+     "e": 129.147
+    },
+    {
+     "w": "stewardess.",
+     "s": 129.147,
+     "e": 129.667
+    }
+   ],
+   "heard": "On April 10th, 1912, Violet, now 24, joined the Titanic as a stewardess."
+  },
+  {
+   "id": "t2",
+   "ch": "c4",
+   "text": "The captain? Edward Smith.",
+   "s": 130.52,
+   "e": 131.928,
+   "words": [
+    {
+     "w": "The",
+     "s": 130.52,
+     "e": 130.62
+    },
+    {
+     "w": "Captain",
+     "s": 130.62,
+     "e": 130.92
+    },
+    {
+     "w": "Edward",
+     "s": 130.92,
+     "e": 131.28
+    },
+    {
+     "w": "Smith",
+     "s": 131.28,
+     "e": 131.58
+    }
+   ],
+   "heard": "The Captain Edward Smith"
+  },
+  {
+   "id": "t3",
+   "ch": "c4",
+   "text": "Four nights later, at eleven forty p.m., she was in her bunk, when she heard a long, crunching, ripping sound.",
+   "s": 132.478,
+   "e": 139.646,
+   "words": [
+    {
+     "w": "Four",
+     "s": 132.478,
+     "e": 132.698
+    },
+    {
+     "w": "nights",
+     "s": 132.698,
+     "e": 132.938
+    },
+    {
+     "w": "later,",
+     "s": 132.938,
+     "e": 133.358
+    },
+    {
+     "w": "at",
+     "s": 133.518,
+     "e": 133.558
+    },
+    {
+     "w": "11",
+     "s": 133.558,
+     "e": 133.878
+    },
+    {
+     "w": ".40",
+     "s": 133.878,
+     "e": 134.278
+    },
+    {
+     "w": "p",
+     "s": 134.278,
+     "e": 134.578
+    },
+    {
+     "w": ".m.,",
+     "s": 134.578,
+     "e": 135.678
+    },
+    {
+     "w": "she",
+     "s": 135.678,
+     "e": 135.758
+    },
+    {
+     "w": "was",
+     "s": 135.758,
+     "e": 135.878
+    },
+    {
+     "w": "in",
+     "s": 135.878,
+     "e": 136.038
+    },
+    {
+     "w": "her",
+     "s": 136.038,
+     "e": 136.158
+    },
+    {
+     "w": "bunk",
+     "s": 136.158,
+     "e": 136.458
+    },
+    {
+     "w": "when",
+     "s": 136.458,
+     "e": 136.678
+    },
+    {
+     "w": "she",
+     "s": 136.678,
+     "e": 136.798
+    },
+    {
+     "w": "heard",
+     "s": 136.798,
+     "e": 136.998
+    },
+    {
+     "w": "a",
+     "s": 136.998,
+     "e": 137.218
+    },
+    {
+     "w": "long,",
+     "s": 137.218,
+     "e": 137.518
+    },
+    {
+     "w": "crunching,",
+     "s": 137.638,
+     "e": 138.238
+    },
+    {
+     "w": "ripping",
+     "s": 138.238,
+     "e": 138.498
+    },
+    {
+     "w": "sound.",
+     "s": 138.498,
+     "e": 138.938
+    }
+   ],
+   "heard": "Four nights later, at 11 .40 p .m., she was in her bunk when she heard a long, crunching, ripping sound."
+  },
+  {
+   "id": "t4",
+   "ch": "c4",
+   "text": "She was sent up on deck to stand calmly, as an example for passengers who didn't speak English.",
+   "s": 140.146,
+   "e": 145.885,
+   "words": [
+    {
+     "w": "She",
+     "s": 140.146,
+     "e": 140.306
+    },
+    {
+     "w": "was",
+     "s": 140.306,
+     "e": 140.426
+    },
+    {
+     "w": "sent",
+     "s": 140.426,
+     "e": 140.626
+    },
+    {
+     "w": "up",
+     "s": 140.626,
+     "e": 140.806
+    },
+    {
+     "w": "on",
+     "s": 140.806,
+     "e": 141.006
+    },
+    {
+     "w": "deck",
+     "s": 141.006,
+     "e": 141.186
+    },
+    {
+     "w": "to",
+     "s": 141.186,
+     "e": 141.406
+    },
+    {
+     "w": "stand",
+     "s": 141.406,
+     "e": 141.726
+    },
+    {
+     "w": "calmly",
+     "s": 141.726,
+     "e": 142.206
+    },
+    {
+     "w": "as",
+     "s": 142.206,
+     "e": 142.646
+    },
+    {
+     "w": "an",
+     "s": 142.646,
+     "e": 142.746
+    },
+    {
+     "w": "example",
+     "s": 142.746,
+     "e": 143.106
+    },
+    {
+     "w": "for",
+     "s": 143.106,
+     "e": 143.446
+    },
+    {
+     "w": "passengers",
+     "s": 143.446,
+     "e": 143.926
+    },
+    {
+     "w": "who",
+     "s": 143.926,
+     "e": 144.326
+    },
+    {
+     "w": "didn't",
+     "s": 144.326,
+     "e": 144.646
+    },
+    {
+     "w": "speak",
+     "s": 144.646,
+     "e": 144.826
+    },
+    {
+     "w": "English.",
+     "s": 144.826,
+     "e": 145.206
+    }
+   ],
+   "heard": "She was sent up on deck to stand calmly as an example for passengers who didn't speak English."
+  },
+  {
+   "id": "t5",
+   "ch": "c4",
+   "text": "Then she was ordered into Lifeboat sixteen.",
+   "s": 146.235,
+   "e": 148.539,
+   "words": [
+    {
+     "w": "Then",
+     "s": 146.235,
+     "e": 146.395
+    },
+    {
+     "w": "she",
+     "s": 146.395,
+     "e": 146.555
+    },
+    {
+     "w": "was",
+     "s": 146.555,
+     "e": 146.655
+    },
+    {
+     "w": "ordered",
+     "s": 146.655,
+     "e": 146.935
+    },
+    {
+     "w": "into",
+     "s": 146.935,
+     "e": 147.195
+    },
+    {
+     "w": "lifeboat",
+     "s": 147.195,
+     "e": 147.675
+    },
+    {
+     "w": "16.",
+     "s": 147.675,
+     "e": 148.055
+    }
+   ],
+   "heard": "Then she was ordered into lifeboat 16."
+  },
+  {
+   "id": "t6",
+   "ch": "c4",
+   "text": "As it was lowered, an officer handed her a baby.",
+   "s": 148.739,
+   "e": 151.576,
+   "words": [
+    {
+     "w": "As",
+     "s": 148.739,
+     "e": 148.859
+    },
+    {
+     "w": "it",
+     "s": 148.859,
+     "e": 148.939
+    },
+    {
+     "w": "was",
+     "s": 148.939,
+     "e": 149.079
+    },
+    {
+     "w": "lowered,",
+     "s": 149.079,
+     "e": 149.439
+    },
+    {
+     "w": "an",
+     "s": 149.719,
+     "e": 149.779
+    },
+    {
+     "w": "officer",
+     "s": 149.779,
+     "e": 150.119
+    },
+    {
+     "w": "handed",
+     "s": 150.119,
+     "e": 150.519
+    },
+    {
+     "w": "her",
+     "s": 150.519,
+     "e": 150.719
+    },
+    {
+     "w": "a",
+     "s": 150.719,
+     "e": 150.819
+    },
+    {
+     "w": "baby.",
+     "s": 150.819,
+     "e": 151.059
+    }
+   ],
+   "heard": "As it was lowered, an officer handed her a baby."
+  },
+  {
+   "id": "t7",
+   "ch": "c4",
+   "text": "Less than three hours after the iceberg, the Titanic was gone.",
+   "s": 152.126,
+   "e": 155.795,
+   "words": [
+    {
+     "w": "Less",
+     "s": 152.126,
+     "e": 152.326
+    },
+    {
+     "w": "than",
+     "s": 152.326,
+     "e": 152.566
+    },
+    {
+     "w": "three",
+     "s": 152.566,
+     "e": 152.766
+    },
+    {
+     "w": "hours",
+     "s": 152.766,
+     "e": 153.066
+    },
+    {
+     "w": "after",
+     "s": 153.066,
+     "e": 153.426
+    },
+    {
+     "w": "the",
+     "s": 153.426,
+     "e": 153.566
+    },
+    {
+     "w": "iceberg,",
+     "s": 153.566,
+     "e": 154.006
+    },
+    {
+     "w": "the",
+     "s": 154.326,
+     "e": 154.346
+    },
+    {
+     "w": "Titanic",
+     "s": 154.346,
+     "e": 154.726
+    },
+    {
+     "w": "was",
+     "s": 154.726,
+     "e": 155.026
+    },
+    {
+     "w": "gone.",
+     "s": 155.026,
+     "e": 155.306
+    }
+   ],
+   "heard": "Less than three hours after the iceberg, the Titanic was gone."
+  },
+  {
+   "id": "t8",
+   "ch": "c4",
+   "text": "More than fifteen hundred people died.",
+   "s": 156.145,
+   "e": 158.087,
+   "words": [
+    {
+     "w": "More",
+     "s": 156.145,
+     "e": 156.285
+    },
+    {
+     "w": "than",
+     "s": 156.285,
+     "e": 156.445
+    },
+    {
+     "w": "1",
+     "s": 156.445,
+     "e": 156.585
+    },
+    {
+     "w": ",500",
+     "s": 156.585,
+     "e": 156.885
+    },
+    {
+     "w": "people",
+     "s": 156.885,
+     "e": 157.285
+    },
+    {
+     "w": "died.",
+     "s": 157.285,
+     "e": 157.645
+    }
+   ],
+   "heard": "More than 1 ,500 people died."
+  },
+  {
+   "id": "t9",
+   "ch": "c4",
+   "text": "The next morning, the ship Carpathia picked them up.",
+   "s": 158.887,
+   "e": 161.489,
+   "words": [
+    {
+     "w": "The",
+     "s": 158.887,
+     "e": 159.007
+    },
+    {
+     "w": "next",
+     "s": 159.007,
+     "e": 159.187
+    },
+    {
+     "w": "morning",
+     "s": 159.187,
+     "e": 159.507
+    },
+    {
+     "w": "the",
+     "s": 159.507,
+     "e": 159.727
+    },
+    {
+     "w": "ship",
+     "s": 159.727,
+     "e": 159.927
+    },
+    {
+     "w": "Carpathia",
+     "s": 159.927,
+     "e": 160.547
+    },
+    {
+     "w": "picked",
+     "s": 160.547,
+     "e": 160.727
+    },
+    {
+     "w": "them",
+     "s": 160.727,
+     "e": 160.927
+    },
+    {
+     "w": "up.",
+     "s": 160.927,
+     "e": 161.167
+    }
+   ],
+   "heard": "The next morning the ship Carpathia picked them up."
+  },
+  {
+   "id": "t10",
+   "ch": "c4",
+   "text": "A woman ran over, grabbed the baby, and hurried away.",
+   "s": 161.739,
+   "e": 164.747,
+   "words": [
+    {
+     "w": "A",
+     "s": 161.739,
+     "e": 161.859
+    },
+    {
+     "w": "woman",
+     "s": 161.859,
+     "e": 162.019
+    },
+    {
+     "w": "ran",
+     "s": 162.019,
+     "e": 162.299
+    },
+    {
+     "w": "over,",
+     "s": 162.299,
+     "e": 162.619
+    },
+    {
+     "w": "grabbed",
+     "s": 162.739,
+     "e": 162.939
+    },
+    {
+     "w": "the",
+     "s": 162.939,
+     "e": 163.159
+    },
+    {
+     "w": "baby,",
+     "s": 163.159,
+     "e": 163.419
+    },
+    {
+     "w": "and",
+     "s": 163.679,
+     "e": 163.739
+    },
+    {
+     "w": "hurried",
+     "s": 163.739,
+     "e": 163.999
+    },
+    {
+     "w": "away.",
+     "s": 163.999,
+     "e": 164.279
+    }
+   ],
+   "heard": "A woman ran over, grabbed the baby, and hurried away."
+  },
+  {
+   "id": "t11",
+   "ch": "c4",
+   "text": "Not a word. Not a thank you.",
+   "s": 164.997,
+   "e": 166.512,
+   "words": [
+    {
+     "w": "Not",
+     "s": 164.997,
+     "e": 165.137
+    },
+    {
+     "w": "a",
+     "s": 165.137,
+     "e": 165.257
+    },
+    {
+     "w": "word,",
+     "s": 165.257,
+     "e": 165.397
+    },
+    {
+     "w": "not",
+     "s": 165.557,
+     "e": 165.637
+    },
+    {
+     "w": "a",
+     "s": 165.637,
+     "e": 165.757
+    },
+    {
+     "w": "thank",
+     "s": 165.757,
+     "e": 165.917
+    },
+    {
+     "w": "you.",
+     "s": 165.917,
+     "e": 166.177
+    }
+   ],
+   "heard": "Not a word, not a thank you."
+  },
+  {
+   "id": "t12",
+   "ch": "c4",
+   "text": "Afterwards, Violet had one complaint about the whole thing.",
+   "s": 167.062,
+   "e": 170.241,
+   "words": [
+    {
+     "w": "Afterwards,",
+     "s": 167.062,
+     "e": 167.522
+    },
+    {
+     "w": "Violet",
+     "s": 167.822,
+     "e": 168.042
+    },
+    {
+     "w": "had",
+     "s": 168.042,
+     "e": 168.322
+    },
+    {
+     "w": "one",
+     "s": 168.322,
+     "e": 168.562
+    },
+    {
+     "w": "complaint",
+     "s": 168.562,
+     "e": 168.962
+    },
+    {
+     "w": "about",
+     "s": 168.962,
+     "e": 169.222
+    },
+    {
+     "w": "the",
+     "s": 169.222,
+     "e": 169.342
+    },
+    {
+     "w": "whole",
+     "s": 169.342,
+     "e": 169.502
+    },
+    {
+     "w": "thing.",
+     "s": 169.502,
+     "e": 169.782
+    }
+   ],
+   "heard": "Afterwards, Violet had one complaint about the whole thing."
+  },
+  {
+   "id": "t13",
+   "ch": "c4",
+   "text": "There wasn't a toothbrush to be found.",
+   "s": 170.441,
+   "e": 172.169,
+   "words": [
+    {
+     "w": "There",
+     "s": 170.441,
+     "e": 170.541
+    },
+    {
+     "w": "wasn't",
+     "s": 170.541,
+     "e": 170.821
+    },
+    {
+     "w": "a",
+     "s": 170.821,
+     "e": 170.861
+    },
+    {
+     "w": "toothbrush",
+     "s": 170.861,
+     "e": 171.221
+    },
+    {
+     "w": "to",
+     "s": 171.221,
+     "e": 171.401
+    },
+    {
+     "w": "be",
+     "s": 171.401,
+     "e": 171.521
+    },
+    {
+     "w": "found.",
+     "s": 171.521,
+     "e": 171.781
+    }
+   ],
+   "heard": "There wasn't a toothbrush to be found."
+  },
+  {
+   "id": "t14",
+   "ch": "c4",
+   "text": "Her friends never let her forget it.",
+   "s": 172.469,
+   "e": 174.325,
+   "words": [
+    {
+     "w": "Her",
+     "s": 172.469,
+     "e": 172.609
+    },
+    {
+     "w": "friends",
+     "s": 172.609,
+     "e": 172.889
+    },
+    {
+     "w": "never",
+     "s": 172.889,
+     "e": 173.189
+    },
+    {
+     "w": "let",
+     "s": 173.189,
+     "e": 173.449
+    },
+    {
+     "w": "her",
+     "s": 173.449,
+     "e": 173.569
+    },
+    {
+     "w": "forget",
+     "s": 173.569,
+     "e": 173.829
+    },
+    {
+     "w": "it.",
+     "s": 173.829,
+     "e": 174.069
+    }
+   ],
+   "heard": "Her friends never let her forget it."
+  },
+  {
+   "id": "b1",
+   "ch": "c5",
+   "text": "Then came the First World War.",
+   "s": 175.025,
+   "e": 176.667,
+   "words": [
+    {
+     "w": "Then",
+     "s": 175.025,
+     "e": 175.185
+    },
+    {
+     "w": "came",
+     "s": 175.185,
+     "e": 175.385
+    },
+    {
+     "w": "the",
+     "s": 175.385,
+     "e": 175.545
+    },
+    {
+     "w": "First",
+     "s": 175.545,
+     "e": 175.725
+    },
+    {
+     "w": "World",
+     "s": 175.725,
+     "e": 175.985
+    },
+    {
+     "w": "War.",
+     "s": 175.985,
+     "e": 176.305
+    }
+   ],
+   "heard": "Then came the First World War."
+  },
+  {
+   "id": "b2",
+   "ch": "c5",
+   "text": "Violet trained as a nurse with the British Red Cross.",
+   "s": 176.917,
+   "e": 179.733,
+   "words": [
+    {
+     "w": "Violet",
+     "s": 176.917,
+     "e": 177.237
+    },
+    {
+     "w": "trained",
+     "s": 177.237,
+     "e": 177.577
+    },
+    {
+     "w": "as",
+     "s": 177.577,
+     "e": 177.797
+    },
+    {
+     "w": "a",
+     "s": 177.797,
+     "e": 177.917
+    },
+    {
+     "w": "nurse",
+     "s": 177.917,
+     "e": 178.097
+    },
+    {
+     "w": "with",
+     "s": 178.097,
+     "e": 178.357
+    },
+    {
+     "w": "the",
+     "s": 178.357,
+     "e": 178.457
+    },
+    {
+     "w": "British",
+     "s": 178.457,
+     "e": 178.657
+    },
+    {
+     "w": "Red",
+     "s": 178.657,
+     "e": 178.917
+    },
+    {
+     "w": "Cross.",
+     "s": 178.917,
+     "e": 179.237
+    }
+   ],
+   "heard": "Violet trained as a nurse with the British Red Cross."
+  },
+  {
+   "id": "b3",
+   "ch": "c5",
+   "text": "And her ship? The third sister, Britannic, never carried a single paying passenger.",
+   "s": 180.083,
+   "e": 184.841,
+   "words": [
+    {
+     "w": "And",
+     "s": 180.083,
+     "e": 180.243
+    },
+    {
+     "w": "her",
+     "s": 180.243,
+     "e": 180.363
+    },
+    {
+     "w": "ship,",
+     "s": 180.363,
+     "e": 180.623
+    },
+    {
+     "w": "the",
+     "s": 180.863,
+     "e": 180.903
+    },
+    {
+     "w": "Third",
+     "s": 180.903,
+     "e": 181.103
+    },
+    {
+     "w": "Sister",
+     "s": 181.103,
+     "e": 181.523
+    },
+    {
+     "w": "Britannic,",
+     "s": 181.523,
+     "e": 182.223
+    },
+    {
+     "w": "never",
+     "s": 182.383,
+     "e": 182.523
+    },
+    {
+     "w": "carried",
+     "s": 182.523,
+     "e": 182.863
+    },
+    {
+     "w": "a",
+     "s": 182.863,
+     "e": 183.083
+    },
+    {
+     "w": "single",
+     "s": 183.083,
+     "e": 183.323
+    },
+    {
+     "w": "paying",
+     "s": 183.323,
+     "e": 183.703
+    },
+    {
+     "w": "passenger.",
+     "s": 183.703,
+     "e": 184.203
+    }
+   ],
+   "heard": "And her ship, the Third Sister Britannic, never carried a single paying passenger."
+  },
+  {
+   "id": "b4",
+   "ch": "c5",
+   "text": "It was turned into a hospital ship. White hull, green stripe, big red crosses.",
+   "s": 185.141,
+   "e": 189.941,
+   "words": [
+    {
+     "w": "It",
+     "s": 185.141,
+     "e": 185.241
+    },
+    {
+     "w": "was",
+     "s": 185.241,
+     "e": 185.361
+    },
+    {
+     "w": "turned",
+     "s": 185.361,
+     "e": 185.581
+    },
+    {
+     "w": "into",
+     "s": 185.581,
+     "e": 185.901
+    },
+    {
+     "w": "a",
+     "s": 185.901,
+     "e": 186.081
+    },
+    {
+     "w": "hospital",
+     "s": 186.081,
+     "e": 186.481
+    },
+    {
+     "w": "ship.",
+     "s": 186.481,
+     "e": 186.861
+    },
+    {
+     "w": "White",
+     "s": 187.281,
+     "e": 187.381
+    },
+    {
+     "w": "hull,",
+     "s": 187.381,
+     "e": 187.641
+    },
+    {
+     "w": "green",
+     "s": 187.961,
+     "e": 187.981
+    },
+    {
+     "w": "stripe,",
+     "s": 187.981,
+     "e": 188.361
+    },
+    {
+     "w": "big",
+     "s": 188.541,
+     "e": 188.641
+    },
+    {
+     "w": "red",
+     "s": 188.641,
+     "e": 188.861
+    },
+    {
+     "w": "crosses.",
+     "s": 188.861,
+     "e": 189.281
+    }
+   ],
+   "heard": "It was turned into a hospital ship. White hull, green stripe, big red crosses."
+  },
+  {
+   "id": "b5",
+   "ch": "c5",
+   "text": "On the morning of November twenty-first, nineteen sixteen, near the Greek island of Kea, Violet had just come back from church, and was eating breakfast.",
+   "s": 190.341,
+   "e": 199.45,
+   "words": [
+    {
+     "w": "On",
+     "s": 190.341,
+     "e": 190.521
+    },
+    {
+     "w": "the",
+     "s": 190.521,
+     "e": 190.621
+    },
+    {
+     "w": "morning",
+     "s": 190.621,
+     "e": 190.821
+    },
+    {
+     "w": "of",
+     "s": 190.821,
+     "e": 191.021
+    },
+    {
+     "w": "November",
+     "s": 191.021,
+     "e": 191.361
+    },
+    {
+     "w": "21st,",
+     "s": 191.361,
+     "e": 192.361
+    },
+    {
+     "w": "1916,",
+     "s": 192.481,
+     "e": 193.161
+    },
+    {
+     "w": "near",
+     "s": 193.641,
+     "e": 193.681
+    },
+    {
+     "w": "the",
+     "s": 193.681,
+     "e": 193.861
+    },
+    {
+     "w": "Greek",
+     "s": 193.861,
+     "e": 194.081
+    },
+    {
+     "w": "island",
+     "s": 194.081,
+     "e": 194.501
+    },
+    {
+     "w": "of",
+     "s": 194.501,
+     "e": 194.721
+    },
+    {
+     "w": "Kiau,",
+     "s": 194.721,
+     "e": 195.381
+    },
+    {
+     "w": "Violet",
+     "s": 195.461,
+     "e": 195.741
+    },
+    {
+     "w": "had",
+     "s": 195.741,
+     "e": 196.001
+    },
+    {
+     "w": "just",
+     "s": 196.001,
+     "e": 196.201
+    },
+    {
+     "w": "come",
+     "s": 196.201,
+     "e": 196.421
+    },
+    {
+     "w": "back",
+     "s": 196.421,
+     "e": 196.681
+    },
+    {
+     "w": "from",
+     "s": 196.681,
+     "e": 196.901
+    },
+    {
+     "w": "church",
+     "s": 196.901,
+     "e": 197.241
+    },
+    {
+     "w": "and",
+     "s": 197.241,
+     "e": 197.621
+    },
+    {
+     "w": "was",
+     "s": 197.621,
+     "e": 197.721
+    },
+    {
+     "w": "eating",
+     "s": 197.721,
+     "e": 198.001
+    },
+    {
+     "w": "breakfast.",
+     "s": 198.001,
+     "e": 198.501
+    }
+   ],
+   "heard": "On the morning of November 21st, 1916, near the Greek island of Kiau, Violet had just come back from church and was eating breakfast."
+  },
+  {
+   "id": "b6",
+   "ch": "c5",
+   "text": "The Britannic had hit a German mine.",
+   "s": 199.75,
+   "e": 201.713,
+   "words": [
+    {
+     "w": "The",
+     "s": 199.75,
+     "e": 199.85
+    },
+    {
+     "w": "Britannic",
+     "s": 199.85,
+     "e": 200.35
+    },
+    {
+     "w": "had",
+     "s": 200.35,
+     "e": 200.43
+    },
+    {
+     "w": "hit",
+     "s": 200.43,
+     "e": 200.57
+    },
+    {
+     "w": "a",
+     "s": 200.57,
+     "e": 200.69
+    },
+    {
+     "w": "German",
+     "s": 200.69,
+     "e": 200.93
+    },
+    {
+     "w": "mine.",
+     "s": 200.93,
+     "e": 201.31
+    }
+   ],
+   "heard": "The Britannic had hit a German mine."
+  },
+  {
+   "id": "b7",
+   "ch": "c5",
+   "text": "The order came. Get to the lifeboats.",
+   "s": 202.213,
+   "e": 204.154,
+   "words": [
+    {
+     "w": "The",
+     "s": 202.213,
+     "e": 202.333
+    },
+    {
+     "w": "order",
+     "s": 202.333,
+     "e": 202.513
+    },
+    {
+     "w": "came,",
+     "s": 202.513,
+     "e": 202.873
+    },
+    {
+     "w": "get",
+     "s": 202.993,
+     "e": 203.073
+    },
+    {
+     "w": "to",
+     "s": 203.073,
+     "e": 203.193
+    },
+    {
+     "w": "the",
+     "s": 203.193,
+     "e": 203.293
+    },
+    {
+     "w": "lifeboats.",
+     "s": 203.293,
+     "e": 203.773
+    }
+   ],
+   "heard": "The order came, get to the lifeboats."
+  },
+  {
+   "id": "b8",
+   "ch": "c5",
+   "text": "So Violet did the only sensible thing.",
+   "s": 204.404,
+   "e": 206.729,
+   "words": [
+    {
+     "w": "So",
+     "s": 204.404,
+     "e": 204.544
+    },
+    {
+     "w": "Violet",
+     "s": 204.544,
+     "e": 204.884
+    },
+    {
+     "w": "did",
+     "s": 204.884,
+     "e": 205.124
+    },
+    {
+     "w": "the",
+     "s": 205.124,
+     "e": 205.284
+    },
+    {
+     "w": "only",
+     "s": 205.284,
+     "e": 205.544
+    },
+    {
+     "w": "sensible",
+     "s": 205.544,
+     "e": 205.944
+    },
+    {
+     "w": "thing.",
+     "s": 205.944,
+     "e": 206.324
+    }
+   ],
+   "heard": "So Violet did the only sensible thing."
+  },
+  {
+   "id": "b9",
+   "ch": "c5",
+   "text": "She ran back to her cabin... for her toothbrush.",
+   "s": 207.029,
+   "e": 209.461,
+   "words": [
+    {
+     "w": "She",
+     "s": 207.029,
+     "e": 207.149
+    },
+    {
+     "w": "ran",
+     "s": 207.149,
+     "e": 207.329
+    },
+    {
+     "w": "back",
+     "s": 207.329,
+     "e": 207.569
+    },
+    {
+     "w": "to",
+     "s": 207.569,
+     "e": 207.729
+    },
+    {
+     "w": "her",
+     "s": 207.729,
+     "e": 207.809
+    },
+    {
+     "w": "cabin",
+     "s": 207.809,
+     "e": 208.109
+    },
+    {
+     "w": "for",
+     "s": 208.109,
+     "e": 208.409
+    },
+    {
+     "w": "her",
+     "s": 208.409,
+     "e": 208.529
+    },
+    {
+     "w": "toothbrush.",
+     "s": 208.529,
+     "e": 209.029
+    }
+   ],
+   "heard": "She ran back to her cabin for her toothbrush."
+  },
+  {
+   "id": "b10",
+   "ch": "c5",
+   "text": "The ship sank in just fifty-five minutes.",
+   "s": 210.011,
+   "e": 212.166,
+   "words": [
+    {
+     "w": "The",
+     "s": 210.011,
+     "e": 210.171
+    },
+    {
+     "w": "ship",
+     "s": 210.171,
+     "e": 210.331
+    },
+    {
+     "w": "sank",
+     "s": 210.331,
+     "e": 210.611
+    },
+    {
+     "w": "in",
+     "s": 210.611,
+     "e": 210.791
+    },
+    {
+     "w": "just",
+     "s": 210.791,
+     "e": 210.931
+    },
+    {
+     "w": "55",
+     "s": 210.931,
+     "e": 211.411
+    },
+    {
+     "w": "minutes.",
+     "s": 211.411,
+     "e": 211.731
+    }
+   ],
+   "heard": "The ship sank in just 55 minutes."
+  },
+  {
+   "id": "b11",
+   "ch": "c5",
+   "text": "Some lifeboats were launched while the ship's huge propellers were still turning, and the water dragged them in.",
+   "s": 212.516,
+   "e": 218.575,
+   "words": [
+    {
+     "w": "Some",
+     "s": 212.516,
+     "e": 212.776
+    },
+    {
+     "w": "lifeboats",
+     "s": 212.776,
+     "e": 213.336
+    },
+    {
+     "w": "were",
+     "s": 213.336,
+     "e": 213.536
+    },
+    {
+     "w": "launched",
+     "s": 213.536,
+     "e": 213.856
+    },
+    {
+     "w": "while",
+     "s": 213.856,
+     "e": 214.136
+    },
+    {
+     "w": "the",
+     "s": 214.136,
+     "e": 214.296
+    },
+    {
+     "w": "ship's",
+     "s": 214.296,
+     "e": 214.616
+    },
+    {
+     "w": "huge",
+     "s": 214.616,
+     "e": 214.856
+    },
+    {
+     "w": "propellers",
+     "s": 214.856,
+     "e": 215.416
+    },
+    {
+     "w": "were",
+     "s": 215.416,
+     "e": 215.636
+    },
+    {
+     "w": "still",
+     "s": 215.636,
+     "e": 215.876
+    },
+    {
+     "w": "turning",
+     "s": 215.876,
+     "e": 216.276
+    },
+    {
+     "w": "and",
+     "s": 216.276,
+     "e": 216.716
+    },
+    {
+     "w": "the",
+     "s": 216.716,
+     "e": 216.816
+    },
+    {
+     "w": "water",
+     "s": 216.816,
+     "e": 217.116
+    },
+    {
+     "w": "dragged",
+     "s": 217.116,
+     "e": 217.516
+    },
+    {
+     "w": "them",
+     "s": 217.516,
+     "e": 217.756
+    },
+    {
+     "w": "in.",
+     "s": 217.756,
+     "e": 217.976
+    }
+   ],
+   "heard": "Some lifeboats were launched while the ship's huge propellers were still turning and the water dragged them in."
+  },
+  {
+   "id": "b12",
+   "ch": "c5",
+   "text": "Violet's boat was one of them.",
+   "s": 218.775,
+   "e": 220.396,
+   "words": [
+    {
+     "w": "Violet's",
+     "s": 218.775,
+     "e": 219.275
+    },
+    {
+     "w": "boat",
+     "s": 219.275,
+     "e": 219.455
+    },
+    {
+     "w": "was",
+     "s": 219.455,
+     "e": 219.635
+    },
+    {
+     "w": "one",
+     "s": 219.635,
+     "e": 219.815
+    },
+    {
+     "w": "of",
+     "s": 219.815,
+     "e": 219.935
+    },
+    {
+     "w": "them.",
+     "s": 219.935,
+     "e": 220.075
+    }
+   ],
+   "heard": "Violet's boat was one of them."
+  },
+  {
+   "id": "b13",
+   "ch": "c5",
+   "text": "She jumped into the sea, was pulled under, and hit her head hard.",
+   "s": 220.746,
+   "e": 224.138,
+   "words": [
+    {
+     "w": "She",
+     "s": 220.746,
+     "e": 220.906
+    },
+    {
+     "w": "jumped",
+     "s": 220.906,
+     "e": 221.126
+    },
+    {
+     "w": "into",
+     "s": 221.126,
+     "e": 221.386
+    },
+    {
+     "w": "the",
+     "s": 221.386,
+     "e": 221.506
+    },
+    {
+     "w": "sea,",
+     "s": 221.506,
+     "e": 221.766
+    },
+    {
+     "w": "was",
+     "s": 221.906,
+     "e": 221.986
+    },
+    {
+     "w": "pulled",
+     "s": 221.986,
+     "e": 222.266
+    },
+    {
+     "w": "under,",
+     "s": 222.266,
+     "e": 222.586
+    },
+    {
+     "w": "and",
+     "s": 222.826,
+     "e": 222.866
+    },
+    {
+     "w": "hit",
+     "s": 222.866,
+     "e": 223.026
+    },
+    {
+     "w": "her",
+     "s": 223.026,
+     "e": 223.166
+    },
+    {
+     "w": "head",
+     "s": 223.166,
+     "e": 223.346
+    },
+    {
+     "w": "hard.",
+     "s": 223.346,
+     "e": 223.626
+    }
+   ],
+   "heard": "She jumped into the sea, was pulled under, and hit her head hard."
+  },
+  {
+   "id": "b14",
+   "ch": "c5",
+   "text": "She had fractured her skull.",
+   "s": 224.388,
+   "e": 225.775,
+   "words": [
+    {
+     "w": "She",
+     "s": 224.388,
+     "e": 224.508
+    },
+    {
+     "w": "had",
+     "s": 224.508,
+     "e": 224.608
+    },
+    {
+     "w": "fractured",
+     "s": 224.608,
+     "e": 224.948
+    },
+    {
+     "w": "her",
+     "s": 224.948,
+     "e": 225.128
+    },
+    {
+     "w": "skull.",
+     "s": 225.128,
+     "e": 225.448
+    }
+   ],
+   "heard": "She had fractured her skull."
+  },
+  {
+   "id": "b15",
+   "ch": "c5",
+   "text": "But she was pulled out alive.",
+   "s": 226.175,
+   "e": 227.668,
+   "words": [
+    {
+     "w": "but",
+     "s": 226.175,
+     "e": 226.295
+    },
+    {
+     "w": "she",
+     "s": 226.295,
+     "e": 226.415
+    },
+    {
+     "w": "was",
+     "s": 226.415,
+     "e": 226.515
+    },
+    {
+     "w": "pulled",
+     "s": 226.515,
+     "e": 226.715
+    },
+    {
+     "w": "out",
+     "s": 226.715,
+     "e": 226.895
+    },
+    {
+     "w": "alive.",
+     "s": 226.895,
+     "e": 227.235
+    }
+   ],
+   "heard": "but she was pulled out alive."
+  },
+  {
+   "id": "b16",
+   "ch": "c5",
+   "text": "Of the one thousand and sixty-six people on board, thirty died.",
+   "s": 227.918,
+   "e": 231.865,
+   "words": [
+    {
+     "w": "Of",
+     "s": 227.918,
+     "e": 228.038
+    },
+    {
+     "w": "the",
+     "s": 228.038,
+     "e": 228.158
+    },
+    {
+     "w": "1",
+     "s": 228.158,
+     "e": 228.398
+    },
+    {
+     "w": ",066",
+     "s": 228.398,
+     "e": 229.538
+    },
+    {
+     "w": "people",
+     "s": 229.538,
+     "e": 229.938
+    },
+    {
+     "w": "on",
+     "s": 229.938,
+     "e": 230.138
+    },
+    {
+     "w": "board,",
+     "s": 230.138,
+     "e": 230.438
+    },
+    {
+     "w": "30",
+     "s": 230.838,
+     "e": 230.938
+    },
+    {
+     "w": "died.",
+     "s": 230.938,
+     "e": 231.338
+    }
+   ],
+   "heard": "Of the 1 ,066 people on board, 30 died."
+  },
+  {
+   "id": "b17",
+   "ch": "c5",
+   "text": "Oh, and two other Titanic survivors were on the Britannic too.",
+   "s": 232.365,
+   "e": 236.055,
+   "words": [
+    {
+     "w": "Oh",
+     "s": 232.365,
+     "e": 232.625
+    },
+    {
+     "w": "and",
+     "s": 232.625,
+     "e": 232.865
+    },
+    {
+     "w": "two",
+     "s": 232.865,
+     "e": 233.065
+    },
+    {
+     "w": "other",
+     "s": 233.065,
+     "e": 233.305
+    },
+    {
+     "w": "titanic",
+     "s": 233.305,
+     "e": 233.845
+    },
+    {
+     "w": "survivors",
+     "s": 233.845,
+     "e": 234.265
+    },
+    {
+     "w": "were",
+     "s": 234.265,
+     "e": 234.585
+    },
+    {
+     "w": "on",
+     "s": 234.585,
+     "e": 234.765
+    },
+    {
+     "w": "the",
+     "s": 234.765,
+     "e": 234.865
+    },
+    {
+     "w": "Britannic",
+     "s": 234.865,
+     "e": 235.385
+    },
+    {
+     "w": "2.",
+     "s": 235.385,
+     "e": 235.605
+    }
+   ],
+   "heard": "Oh and two other titanic survivors were on the Britannic 2."
+  },
+  {
+   "id": "b18",
+   "ch": "c5",
+   "text": "They also survived. Apparently it was a club.",
+   "s": 236.255,
+   "e": 238.709,
+   "words": [
+    {
+     "w": "They",
+     "s": 236.255,
+     "e": 236.395
+    },
+    {
+     "w": "also",
+     "s": 236.395,
+     "e": 236.635
+    },
+    {
+     "w": "survived,",
+     "s": 236.635,
+     "e": 237.095
+    },
+    {
+     "w": "apparently",
+     "s": 237.455,
+     "e": 237.675
+    },
+    {
+     "w": "it",
+     "s": 237.675,
+     "e": 237.895
+    },
+    {
+     "w": "was",
+     "s": 237.895,
+     "e": 237.975
+    },
+    {
+     "w": "a",
+     "s": 237.975,
+     "e": 238.095
+    },
+    {
+     "w": "club.",
+     "s": 238.095,
+     "e": 238.295
+    }
+   ],
+   "heard": "They also survived, apparently it was a club."
+  },
+  {
+   "id": "e1",
+   "ch": "c6",
+   "text": "It took her several years to recover.",
+   "s": 239.409,
+   "e": 241.286,
+   "words": [
+    {
+     "w": "It",
+     "s": 239.409,
+     "e": 239.549
+    },
+    {
+     "w": "took",
+     "s": 239.549,
+     "e": 239.629
+    },
+    {
+     "w": "her",
+     "s": 239.629,
+     "e": 239.789
+    },
+    {
+     "w": "several",
+     "s": 239.789,
+     "e": 240.009
+    },
+    {
+     "w": "years",
+     "s": 240.009,
+     "e": 240.309
+    },
+    {
+     "w": "to",
+     "s": 240.309,
+     "e": 240.529
+    },
+    {
+     "w": "recover.",
+     "s": 240.529,
+     "e": 240.829
+    }
+   ],
+   "heard": "It took her several years to recover."
+  },
+  {
+   "id": "e2",
+   "ch": "c6",
+   "text": "Then, in nineteen twenty, she went straight back to sea... on the Olympic. Of course.",
+   "s": 241.536,
+   "e": 246.272,
+   "words": [
+    {
+     "w": "Then",
+     "s": 241.536,
+     "e": 241.756
+    },
+    {
+     "w": "in",
+     "s": 241.756,
+     "e": 241.896
+    },
+    {
+     "w": "1920",
+     "s": 241.896,
+     "e": 242.536
+    },
+    {
+     "w": "she",
+     "s": 242.536,
+     "e": 242.876
+    },
+    {
+     "w": "went",
+     "s": 242.876,
+     "e": 243.036
+    },
+    {
+     "w": "straight",
+     "s": 243.036,
+     "e": 243.316
+    },
+    {
+     "w": "back",
+     "s": 243.316,
+     "e": 243.596
+    },
+    {
+     "w": "to",
+     "s": 243.596,
+     "e": 243.796
+    },
+    {
+     "w": "sea,",
+     "s": 243.796,
+     "e": 244.076
+    },
+    {
+     "w": "on",
+     "s": 244.456,
+     "e": 244.556
+    },
+    {
+     "w": "the",
+     "s": 244.556,
+     "e": 244.696
+    },
+    {
+     "w": "Olympic",
+     "s": 244.696,
+     "e": 244.996
+    },
+    {
+     "w": "of",
+     "s": 244.996,
+     "e": 245.356
+    },
+    {
+     "w": "course.",
+     "s": 245.356,
+     "e": 245.656
+    }
+   ],
+   "heard": "Then in 1920 she went straight back to sea, on the Olympic of course."
+  },
+  {
+   "id": "e3",
+   "ch": "c6",
+   "text": "She later sailed around the world twice, on a ship called the Belgenland.",
+   "s": 246.622,
+   "e": 250.633,
+   "words": [
+    {
+     "w": "She",
+     "s": 246.622,
+     "e": 246.802
+    },
+    {
+     "w": "later",
+     "s": 246.802,
+     "e": 246.942
+    },
+    {
+     "w": "sailed",
+     "s": 246.942,
+     "e": 247.302
+    },
+    {
+     "w": "around",
+     "s": 247.302,
+     "e": 247.622
+    },
+    {
+     "w": "the",
+     "s": 247.622,
+     "e": 247.742
+    },
+    {
+     "w": "world",
+     "s": 247.742,
+     "e": 248.042
+    },
+    {
+     "w": "twice",
+     "s": 248.042,
+     "e": 248.382
+    },
+    {
+     "w": "on",
+     "s": 248.382,
+     "e": 248.842
+    },
+    {
+     "w": "a",
+     "s": 248.842,
+     "e": 248.962
+    },
+    {
+     "w": "ship",
+     "s": 248.962,
+     "e": 249.162
+    },
+    {
+     "w": "called",
+     "s": 249.162,
+     "e": 249.422
+    },
+    {
+     "w": "the",
+     "s": 249.422,
+     "e": 249.562
+    },
+    {
+     "w": "Belgian",
+     "s": 249.562,
+     "e": 249.862
+    },
+    {
+     "w": "Land.",
+     "s": 249.862,
+     "e": 250.182
+    }
+   ],
+   "heard": "She later sailed around the world twice on a ship called the Belgian Land."
+  },
+  {
+   "id": "e4",
+   "ch": "c6",
+   "text": "She married a fellow steward in nineteen twenty-three.",
+   "s": 250.983,
+   "e": 253.628,
+   "words": [
+    {
+     "w": "She",
+     "s": 250.983,
+     "e": 251.103
+    },
+    {
+     "w": "married",
+     "s": 251.103,
+     "e": 251.323
+    },
+    {
+     "w": "a",
+     "s": 251.323,
+     "e": 251.463
+    },
+    {
+     "w": "fellow",
+     "s": 251.463,
+     "e": 251.663
+    },
+    {
+     "w": "steward",
+     "s": 251.663,
+     "e": 252.183
+    },
+    {
+     "w": "in",
+     "s": 252.183,
+     "e": 252.323
+    },
+    {
+     "w": "1923.",
+     "s": 252.323,
+     "e": 253.003
+    }
+   ],
+   "heard": "She married a fellow steward in 1923."
+  },
+  {
+   "id": "e5",
+   "ch": "c6",
+   "text": "It lasted about a year. Some things sink faster than ships.",
+   "s": 253.828,
+   "e": 257.135,
+   "words": [
+    {
+     "w": "It",
+     "s": 253.828,
+     "e": 253.948
+    },
+    {
+     "w": "lasted",
+     "s": 253.948,
+     "e": 254.228
+    },
+    {
+     "w": "about",
+     "s": 254.228,
+     "e": 254.488
+    },
+    {
+     "w": "a",
+     "s": 254.488,
+     "e": 254.628
+    },
+    {
+     "w": "year,",
+     "s": 254.628,
+     "e": 254.848
+    },
+    {
+     "w": "some",
+     "s": 255.108,
+     "e": 255.308
+    },
+    {
+     "w": "things",
+     "s": 255.308,
+     "e": 255.528
+    },
+    {
+     "w": "sink",
+     "s": 255.528,
+     "e": 255.788
+    },
+    {
+     "w": "faster",
+     "s": 255.788,
+     "e": 256.108
+    },
+    {
+     "w": "than",
+     "s": 256.108,
+     "e": 256.348
+    },
+    {
+     "w": "ships.",
+     "s": 256.348,
+     "e": 256.608
+    }
+   ],
+   "heard": "It lasted about a year, some things sink faster than ships."
+  },
+  {
+   "id": "e6",
+   "ch": "c6",
+   "text": "In nineteen fifty, she retired to a small cottage in Great Ashfield, England, and kept chickens.",
+   "s": 257.685,
+   "e": 263.594,
+   "words": [
+    {
+     "w": "In",
+     "s": 257.685,
+     "e": 257.865
+    },
+    {
+     "w": "1950,",
+     "s": 257.865,
+     "e": 258.385
+    },
+    {
+     "w": "she",
+     "s": 258.765,
+     "e": 258.845
+    },
+    {
+     "w": "retired",
+     "s": 258.845,
+     "e": 259.225
+    },
+    {
+     "w": "to",
+     "s": 259.225,
+     "e": 259.485
+    },
+    {
+     "w": "a",
+     "s": 259.485,
+     "e": 259.585
+    },
+    {
+     "w": "small",
+     "s": 259.585,
+     "e": 259.905
+    },
+    {
+     "w": "cottage",
+     "s": 259.905,
+     "e": 260.325
+    },
+    {
+     "w": "in",
+     "s": 260.325,
+     "e": 260.625
+    },
+    {
+     "w": "Great",
+     "s": 260.625,
+     "e": 260.885
+    },
+    {
+     "w": "Ashfield,",
+     "s": 260.885,
+     "e": 261.485
+    },
+    {
+     "w": "England",
+     "s": 261.625,
+     "e": 261.805
+    },
+    {
+     "w": "and",
+     "s": 261.805,
+     "e": 262.285
+    },
+    {
+     "w": "kept",
+     "s": 262.285,
+     "e": 262.485
+    },
+    {
+     "w": "chickens.",
+     "s": 262.485,
+     "e": 262.885
+    }
+   ],
+   "heard": "In 1950, she retired to a small cottage in Great Ashfield, England and kept chickens."
+  },
+  {
+   "id": "e7",
+   "ch": "c6",
+   "text": "There's a famous story that one stormy night, her phone rang, and a woman said: I was that baby. Then she hung up.",
+   "s": 264.044,
+   "e": 270.892,
+   "words": [
+    {
+     "w": "There's",
+     "s": 264.044,
+     "e": 264.264
+    },
+    {
+     "w": "a",
+     "s": 264.264,
+     "e": 264.384
+    },
+    {
+     "w": "famous",
+     "s": 264.384,
+     "e": 264.624
+    },
+    {
+     "w": "story",
+     "s": 264.624,
+     "e": 265.064
+    },
+    {
+     "w": "that",
+     "s": 265.064,
+     "e": 265.324
+    },
+    {
+     "w": "one",
+     "s": 265.324,
+     "e": 265.544
+    },
+    {
+     "w": "stormy",
+     "s": 265.544,
+     "e": 265.984
+    },
+    {
+     "w": "night",
+     "s": 265.984,
+     "e": 266.164
+    },
+    {
+     "w": "her",
+     "s": 266.164,
+     "e": 266.404
+    },
+    {
+     "w": "phone",
+     "s": 266.404,
+     "e": 266.704
+    },
+    {
+     "w": "rang",
+     "s": 266.704,
+     "e": 267.064
+    },
+    {
+     "w": "and",
+     "s": 267.064,
+     "e": 267.304
+    },
+    {
+     "w": "a",
+     "s": 267.304,
+     "e": 267.404
+    },
+    {
+     "w": "woman",
+     "s": 267.404,
+     "e": 267.564
+    },
+    {
+     "w": "said",
+     "s": 267.564,
+     "e": 267.944
+    },
+    {
+     "w": "I",
+     "s": 267.944,
+     "e": 268.284
+    },
+    {
+     "w": "was",
+     "s": 268.284,
+     "e": 268.444
+    },
+    {
+     "w": "that",
+     "s": 268.444,
+     "e": 268.684
+    },
+    {
+     "w": "baby",
+     "s": 268.684,
+     "e": 269.044
+    },
+    {
+     "w": "then",
+     "s": 269.044,
+     "e": 269.604
+    },
+    {
+     "w": "she",
+     "s": 269.604,
+     "e": 269.804
+    },
+    {
+     "w": "hung",
+     "s": 269.804,
+     "e": 269.984
+    },
+    {
+     "w": "up",
+     "s": 269.984,
+     "e": 270.264
+    }
+   ],
+   "heard": "There's a famous story that one stormy night her phone rang and a woman said I was that baby then she hung up"
+  },
+  {
+   "id": "e8",
+   "ch": "c6",
+   "text": "It's probably not true.",
+   "s": 271.292,
+   "e": 272.7,
+   "words": [
+    {
+     "w": "It's",
+     "s": 271.292,
+     "e": 271.472
+    },
+    {
+     "w": "probably",
+     "s": 271.472,
+     "e": 271.732
+    },
+    {
+     "w": "not",
+     "s": 271.732,
+     "e": 272.032
+    },
+    {
+     "w": "true.",
+     "s": 272.032,
+     "e": 272.332
+    }
+   ],
+   "heard": "It's probably not true."
+  },
+  {
+   "id": "e9",
+   "ch": "c6",
+   "text": "Her biographer thought it was local kids playing a prank, and records suggest the baby in boat sixteen was a boy.",
+   "s": 272.95,
+   "e": 279.798,
+   "words": [
+    {
+     "w": "Her",
+     "s": 272.95,
+     "e": 273.11
+    },
+    {
+     "w": "biographer",
+     "s": 273.11,
+     "e": 273.67
+    },
+    {
+     "w": "thought",
+     "s": 273.67,
+     "e": 274.01
+    },
+    {
+     "w": "it",
+     "s": 274.01,
+     "e": 274.15
+    },
+    {
+     "w": "was",
+     "s": 274.15,
+     "e": 274.27
+    },
+    {
+     "w": "local",
+     "s": 274.27,
+     "e": 274.59
+    },
+    {
+     "w": "kids",
+     "s": 274.59,
+     "e": 275.01
+    },
+    {
+     "w": "playing",
+     "s": 275.01,
+     "e": 275.31
+    },
+    {
+     "w": "a",
+     "s": 275.31,
+     "e": 275.53
+    },
+    {
+     "w": "prank,",
+     "s": 275.53,
+     "e": 275.81
+    },
+    {
+     "w": "and",
+     "s": 276.07,
+     "e": 276.17
+    },
+    {
+     "w": "records",
+     "s": 276.17,
+     "e": 276.53
+    },
+    {
+     "w": "suggest",
+     "s": 276.53,
+     "e": 276.99
+    },
+    {
+     "w": "the",
+     "s": 276.99,
+     "e": 277.21
+    },
+    {
+     "w": "baby",
+     "s": 277.21,
+     "e": 277.45
+    },
+    {
+     "w": "in",
+     "s": 277.45,
+     "e": 277.71
+    },
+    {
+     "w": "Boat",
+     "s": 277.71,
+     "e": 277.91
+    },
+    {
+     "w": "16",
+     "s": 277.91,
+     "e": 278.45
+    },
+    {
+     "w": "was",
+     "s": 278.45,
+     "e": 278.67
+    },
+    {
+     "w": "a",
+     "s": 278.67,
+     "e": 278.81
+    },
+    {
+     "w": "boy.",
+     "s": 278.81,
+     "e": 279.07
+    }
+   ],
+   "heard": "Her biographer thought it was local kids playing a prank, and records suggest the baby in Boat 16 was a boy."
+  },
+  {
+   "id": "e10",
+   "ch": "c6",
+   "text": "Violet Jessop died in nineteen seventy-one, at eighty-three. Her memoir came out in nineteen ninety-seven.",
+   "s": 280.298,
+   "e": 287.167,
+   "words": [
+    {
+     "w": "Violet",
+     "s": 280.298,
+     "e": 280.718
+    },
+    {
+     "w": "Jessup",
+     "s": 280.718,
+     "e": 281.198
+    },
+    {
+     "w": "died",
+     "s": 281.198,
+     "e": 281.458
+    },
+    {
+     "w": "in",
+     "s": 281.458,
+     "e": 281.738
+    },
+    {
+     "w": "1971",
+     "s": 281.738,
+     "e": 282.678
+    },
+    {
+     "w": "at",
+     "s": 282.678,
+     "e": 283.218
+    },
+    {
+     "w": "83.",
+     "s": 283.218,
+     "e": 283.818
+    },
+    {
+     "w": "Her",
+     "s": 284.318,
+     "e": 284.398
+    },
+    {
+     "w": "memoir",
+     "s": 284.398,
+     "e": 284.718
+    },
+    {
+     "w": "came",
+     "s": 284.718,
+     "e": 285.038
+    },
+    {
+     "w": "out",
+     "s": 285.038,
+     "e": 285.318
+    },
+    {
+     "w": "in",
+     "s": 285.318,
+     "e": 285.518
+    },
+    {
+     "w": "1997.",
+     "s": 285.518,
+     "e": 286.298
+    }
+   ],
+   "heard": "Violet Jessup died in 1971 at 83. Her memoir came out in 1997."
+  },
+  {
+   "id": "e11",
+   "ch": "c6",
+   "text": "So how did she keep walking away?",
+   "s": 287.567,
+   "e": 289.381,
+   "words": [
+    {
+     "w": "So",
+     "s": 287.567,
+     "e": 287.707
+    },
+    {
+     "w": "how",
+     "s": 287.707,
+     "e": 287.867
+    },
+    {
+     "w": "did",
+     "s": 287.867,
+     "e": 288.007
+    },
+    {
+     "w": "she",
+     "s": 288.007,
+     "e": 288.147
+    },
+    {
+     "w": "keep",
+     "s": 288.147,
+     "e": 288.327
+    },
+    {
+     "w": "walking",
+     "s": 288.327,
+     "e": 288.627
+    },
+    {
+     "w": "away?",
+     "s": 288.627,
+     "e": 288.927
+    }
+   ],
+   "heard": "So how did she keep walking away?"
+  },
+  {
+   "id": "e12",
+   "ch": "c6",
+   "text": "She said it was simple. The will to live, and a lot of faith.",
+   "s": 289.631,
+   "e": 292.831,
+   "words": [
+    {
+     "w": "She",
+     "s": 289.631,
+     "e": 289.791
+    },
+    {
+     "w": "said",
+     "s": 289.791,
+     "e": 289.991
+    },
+    {
+     "w": "it",
+     "s": 289.991,
+     "e": 290.071
+    },
+    {
+     "w": "was",
+     "s": 290.071,
+     "e": 290.191
+    },
+    {
+     "w": "simple,",
+     "s": 290.191,
+     "e": 290.571
+    },
+    {
+     "w": "the",
+     "s": 290.791,
+     "e": 290.891
+    },
+    {
+     "w": "will",
+     "s": 290.891,
+     "e": 291.031
+    },
+    {
+     "w": "to",
+     "s": 291.031,
+     "e": 291.191
+    },
+    {
+     "w": "live",
+     "s": 291.191,
+     "e": 291.491
+    },
+    {
+     "w": "and",
+     "s": 291.491,
+     "e": 291.731
+    },
+    {
+     "w": "a",
+     "s": 291.731,
+     "e": 291.851
+    },
+    {
+     "w": "lot",
+     "s": 291.851,
+     "e": 291.971
+    },
+    {
+     "w": "of",
+     "s": 291.971,
+     "e": 292.111
+    },
+    {
+     "w": "faith.",
+     "s": 292.111,
+     "e": 292.331
+    }
+   ],
+   "heard": "She said it was simple, the will to live and a lot of faith."
+  },
+  {
+   "id": "e13",
+   "ch": "c6",
+   "text": "And, of course, a toothbrush.",
+   "s": 293.181,
+   "e": 294.631,
+   "words": [
+    {
+     "w": "And",
+     "s": 293.181,
+     "e": 293.301
+    },
+    {
+     "w": "of",
+     "s": 293.301,
+     "e": 293.401
+    },
+    {
+     "w": "course",
+     "s": 293.401,
+     "e": 293.641
+    },
+    {
+     "w": "a",
+     "s": 293.641,
+     "e": 293.821
+    },
+    {
+     "w": "toothbrush.",
+     "s": 293.821,
+     "e": 294.261
+    }
+   ],
+   "heard": "And of course a toothbrush."
+  },
+  {
+   "id": "z1",
+   "ch": "c7",
+   "text": "Thanks for watching, if you liked this video make sure to go drop a like and subscribe.",
+   "s": 295.531,
+   "e": 300.417,
+   "words": [
+    {
+     "w": "Thanks",
+     "s": 295.531,
+     "e": 295.751
+    },
+    {
+     "w": "for",
+     "s": 295.751,
+     "e": 295.971
+    },
+    {
+     "w": "watching,",
+     "s": 295.971,
+     "e": 296.431
+    },
+    {
+     "w": "if",
+     "s": 296.571,
+     "e": 296.731
+    },
+    {
+     "w": "you",
+     "s": 296.731,
+     "e": 296.871
+    },
+    {
+     "w": "liked",
+     "s": 296.871,
+     "e": 297.091
+    },
+    {
+     "w": "this",
+     "s": 297.091,
+     "e": 297.351
+    },
+    {
+     "w": "video",
+     "s": 297.351,
+     "e": 297.671
+    },
+    {
+     "w": "make",
+     "s": 297.671,
+     "e": 297.891
+    },
+    {
+     "w": "sure",
+     "s": 297.891,
+     "e": 298.151
+    },
+    {
+     "w": "to",
+     "s": 298.151,
+     "e": 298.271
+    },
+    {
+     "w": "go",
+     "s": 298.271,
+     "e": 298.431
+    },
+    {
+     "w": "drop",
+     "s": 298.431,
+     "e": 298.731
+    },
+    {
+     "w": "a",
+     "s": 298.731,
+     "e": 298.871
+    },
+    {
+     "w": "like",
+     "s": 298.871,
+     "e": 299.051
+    },
+    {
+     "w": "and",
+     "s": 299.051,
+     "e": 299.291
+    },
+    {
+     "w": "subscribe.",
+     "s": 299.291,
+     "e": 299.771
+    }
+   ],
+   "heard": "Thanks for watching, if you liked this video make sure to go drop a like and subscribe."
+  }
+ ],
+ "chapters": [
+  {
+   "id": "c1",
+   "s": 0.25,
+   "e": 19.368
+  },
+  {
+   "id": "c2",
+   "s": 19.368,
+   "e": 78.537
+  },
+  {
+   "id": "c3",
+   "s": 78.537,
+   "e": 124.247
+  },
+  {
+   "id": "c4",
+   "s": 124.247,
+   "e": 175.025
+  },
+  {
+   "id": "c5",
+   "s": 175.025,
+   "e": 239.409
+  },
+  {
+   "id": "c6",
+   "s": 239.409,
+   "e": 295.531
+  },
+  {
+   "id": "c7",
+   "s": 295.531,
+   "e": 301.417
+  }
+ ],
+ "dur": 301.417
+}
